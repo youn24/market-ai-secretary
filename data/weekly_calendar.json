@@ -1,14 +1,21 @@
 {
- "saved_at": "2026-11-23",
+ "saved_at": "2026-11-30",
  "events": [
   {
-   "date": "2026-11-25",
-   "time": "01:20",
-   "country": "world",
-   "category": "天体",
-   "importance": "low",
-   "event": "🌕 満月（ビーバームーン）"
+   "date": "2026-12-04",
+   "time": "",
+   "event": "米雇用統計（夜・原則第1金曜）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
   }
  ],
- "upcoming_earnings": []
+ "upcoming_earnings": [
+  {
+   "date": "2027-01-14",
+   "code": "9983",
+   "name": "ファーストリテイリング",
+   "rev_avg": 1160369765000
+  }
+ ]
 }
