@@ -1,8 +1,8 @@
 {
-  "in_alert": true,
-  "zone": "warm",
-  "pctile": 75.7,
-  "nvi": 28.91,
-  "at": "2026-11-30T15:28:54.786057+09:00",
+  "in_alert": false,
+  "zone": "normal",
+  "pctile": 74.8,
+  "nvi": 28.76,
+  "at": "2026-11-30T19:46:40.915816+09:00",
   "jump_session": "2026-11-09"
 }
