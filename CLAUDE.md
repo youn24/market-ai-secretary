@@ -2946,3 +2946,11 @@ Geminiが動いて `scs` が埋まった瞬間に `NameError` になり、
 - タップで `URLScheme.forRunningScript()` → アプリ内で `presentDetail()`（UITable）。今週・来週の全予定を 分類・予想／前回・`detail` つきで出す
 - 来週分は `week.json` の `nextWeek`（同じ形）を読む。**作る側が未対応のうちは今週分のみ**。`INSTRUCTIONS.md` に「毎日更新・nextWeek・detail は 事実／期待／見立て を書き分け」を追記
 - ⚠️ 「毎日更新」はウィジェットではなく作る側の設定。ウィジェットは iOS の判断で15〜60分ごとに取り直すだけ
+
+### 2026-12-01 week.json を毎朝1回自動更新（クラウドの予約タスク）
+
+オーナー「毎日一度だけ自動更新できるようにしてくれ」。それまで `week.json` は**オーナーが不定期に手で更新**していた（予約の仕組みは無かった）。
+- 予約タスク「経済カレンダー week.json 毎朝更新」（`trig_01Pubyi7fZesswTwiLVCWv4X`）を作成。**毎日 5:41 JST**、毎回新しいクラウドセッションで起動
+- 中身: main を取得 → `econ-week/INSTRUCTIONS.md`（main に無ければ作業ブランチ）を読む → 今週＋来週（`nextWeek`）を調べて更新 → 形を Python で点検 → `econ-week/week.json` だけを main に push
+- 点検に1つでも通らなければ push しない（壊れたJSONでウィジェットが空になるのを防ぐ）
+- 予定・指示を変えるときは claude.ai の予約タスク一覧から（ID: `trig_01Pubyi7fZesswTwiLVCWv4X`）
