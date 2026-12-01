@@ -11,7 +11,8 @@
 //
 // 置ける大きさ:
 //   小 … 次の大きな予定＋今日の件数
-//   中 … 月〜日の7日帯（★の数を色の点で）＋次の予定2つ
+//   中 … 月〜金の5日帯（分類の色の点で）＋次の予定2つ
+//   ※ 土日は出さない（オーナー指定 2026-12-01）
 //   大 … 7日帯＋今日以降の予定一覧（日付ごと）
 //   ロック画面（長方形・1行） … 次の★★★の予定
 //
@@ -101,7 +102,9 @@ function sortKey(e) {
 // 予定が「もう過ぎた」か。時刻のある予定は開始から1時間、時刻の無い予定はその日が終わるまで残す
 function isPast(e, now) {
   if (isClock(e.time)) {
-    const at = new Date(`${e.date}T${e.time.padStart(5, "0")}:00+09:00`);
+    // 金曜の深夜に寄せた予定（下の toWeekday）は、元の日付・時刻で判定する
+    const d = e._origDate || e.date, t = (e._origTime || e.time).padStart(5, "0");
+    const at = new Date(`${d}T${t}:00+09:00`);
     return now.getTime() > at.getTime() + 3600 * 1000;
   }
   return jst(now).ymd > e.date;
@@ -109,6 +112,26 @@ function isPast(e, now) {
 function timeLabel(e) {
   return isClock(e.time) ? e.time.replace(/^0(\d):/, "$1:") : e.time || "";
 }
+// 土日は出さない（オーナー指定 2026-12-01）。ただし JST 土曜 0:00〜6:59 は
+// 米国の金曜の取引時間中の発表（例: ミシガン大学指数 24:00）なので、
+// 捨てずに「金曜 24:00」のように金曜の深夜として出す。それ以外の土日の予定は出さない。
+function toWeekday(e) {
+  const wd = wdOf(e.date);
+  if (wd >= 1 && wd <= 5) return e;
+  if (wd === 6 && isClock(e.time)) {
+    const [h, m] = e.time.split(":").map(Number);
+    if (h < 7) {
+      return Object.assign({}, e, {
+        date: addDays(e.date, -1),
+        time: `${h + 24}:${String(m).padStart(2, "0")}`,
+        _origDate: e.date,
+        _origTime: e.time,
+      });
+    }
+  }
+  return null;
+}
+
 // 「今日 22:30」「明日 0:00」「金 22:30」
 function whenLabel(e, now) {
   const today = jst(now).ymd;
@@ -154,7 +177,12 @@ function header(w, data, now, small) {
   h.centerAlignContent();
   txt(h, small ? "📅 今週の経済" : "📅 今週の経済スケジュール", small ? 12 : 13, C.text, true);
   h.addSpacer();
-  if (!small && data) txt(h, data.weekLabel || data.week_label || "", 10, C.sub);
+  // 見出しの期間は月〜金で作り直す（week.json の weekLabel は日曜までのことがあるため）
+  const st = data && (data.weekStart || data.week_start);
+  if (!small && st) {
+    const fri = addDays(st, 4);
+    txt(h, `${md(st)}(月) 〜 ${md(fri)}(金)`, 10, C.sub);
+  }
 }
 
 // 注意書き（古い週・通信失敗）。黙って古いものを出さない
@@ -171,13 +199,13 @@ function notices(w, data, offline, now) {
   }
 }
 
-// 月〜日の7日帯。その日の予定を重要な順に最大4つ、分類の色の点で出す（★★★は濃い色）
+// 月〜金の5日帯。その日の予定を重要な順に最大4つ、分類の色の点で出す（★★★は濃い色）
 function weekStrip(w, events, data, now, compact) {
   const start = data.weekStart || data.week_start;
   const today = jst(now).ymd;
   const row = w.addStack();
   row.spacing = 4;
-  for (let i = 0; i < 7; i++) {
+  for (let i = 0; i < 5; i++) {
     const day = addDays(start, i);
     const evs = events
       .filter((e) => e.date === day)
@@ -386,7 +414,12 @@ async function createWidget(family, param) {
     return w;
   }
   const showAll = String(param || "").trim().toLowerCase() === "all";
-  const events = (data.events || []).filter((e) => e && e.date && (showAll || visible(e)));
+  // 土日の予定は出さない（オーナー指定 2026-12-01）。all でも出さない。
+  // 土曜の明け方（米国の金曜の取引時間中）だけは金曜の深夜として残す
+  const events = (data.events || [])
+    .filter((e) => e && e.date)
+    .map(toWeekday)
+    .filter((e) => e && (showAll || visible(e)));
 
   if (family === "small") buildSmall(w, data, events, now, offline);
   else if (family === "medium") buildMedium(w, data, events, now, offline);
