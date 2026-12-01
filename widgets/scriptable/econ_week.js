@@ -15,7 +15,8 @@
 //   大 … 7日帯＋今日以降の予定一覧（日付ごと）
 //   ロック画面（長方形・1行） … 次の★★★の予定
 //
-// ウィジェットの「Parameter」に all と書くと ★1 の予定も出す（既定は ★★ 以上）。
+// 表示ルール: 経済指標は日米のみ、ほかの分類は ★★ 以上を世界規模で。
+// ウィジェットの「Parameter」に all と書くと、ルールを外して全部出す。
 
 const DATA_URL =
   "https://raw.githubusercontent.com/youn24/market-ai-secretary/main/econ-week/week.json";
@@ -37,7 +38,35 @@ const C = {
   s1: Color.dynamic(new Color("#9ca3af"), new Color("#5f6672")), // ★
   warn: Color.dynamic(new Color("#b45309"), new Color("#fbbf24")),
 };
-const starColor = (n) => (n >= 3 ? C.s3 : n === 2 ? C.s2 : C.s1);
+
+// ── カテゴリ（7分類・色分け）── オーナー指定 2026-12-01
+//   青=経済指標 / 緑=決算 / 赤=中央銀行 / 黄=政治・政策・市場・入札・商品・エネルギー / ピンク=イベント・休日
+//   ★★★ は同じ色を「濃く」して区別する（★★以下は薄め）。
+//   week.json の category 値 → 表示名と色。知らない値は灰色で出す（黙って消さない）
+const CATS = {
+  indicator: { name: "経済指標", hex: "#2563eb" },
+  earnings: { name: "決算", hex: "#16a34a" },
+  centralbank: { name: "中央銀行", hex: "#dc2626" },
+  politics: { name: "政治・政策", hex: "#ca8a04" },
+  market: { name: "市場・入札", hex: "#ca8a04" },
+  commodity: { name: "商品・エネルギー", hex: "#ca8a04" },
+  holiday: { name: "イベント・休日", hex: "#db2777" },
+};
+const CAT_OTHER = { name: "その他", hex: "#6b7280" };
+const catOf = (e) => CATS[e.category] || CAT_OTHER;
+// ★★★ は不透明（濃い）、それ以外は薄め
+function catColor(e) {
+  return new Color(catOf(e).hex, (e.importance || 1) >= 3 ? 1.0 : 0.55);
+}
+
+// ── 表示ルール（オーナー指定 2026-12-01）──
+//   経済指標は日米のみ（★の数は問わない）。それ以外のカテゴリは ★★ 以上を世界規模で。
+//   ウィジェットの Parameter に all と書くと、このルールを外して全部出す。
+const INDICATOR_COUNTRIES = ["日本", "米国"];
+function visible(e) {
+  if (e.category === "indicator") return INDICATOR_COUNTRIES.includes(e.country);
+  return (e.importance || 1) >= 2;
+}
 
 // ── 日付（端末の時刻設定に左右されないよう、日本時間で計算する） ──
 function jst(d) {
@@ -142,7 +171,7 @@ function notices(w, data, offline, now) {
   }
 }
 
-// 月〜日の7日帯。各日に★★★と★★の件数を色の点で出す
+// 月〜日の7日帯。その日の予定を重要な順に最大4つ、分類の色の点で出す（★★★は濃い色）
 function weekStrip(w, events, data, now, compact) {
   const start = data.weekStart || data.week_start;
   const today = jst(now).ymd;
@@ -150,9 +179,9 @@ function weekStrip(w, events, data, now, compact) {
   row.spacing = 4;
   for (let i = 0; i < 7; i++) {
     const day = addDays(start, i);
-    const evs = events.filter((e) => e.date === day);
-    const n3 = evs.filter((e) => e.importance >= 3).length;
-    const n2 = evs.filter((e) => e.importance === 2).length;
+    const evs = events
+      .filter((e) => e.date === day)
+      .sort((a, b) => (b.importance || 1) - (a.importance || 1));
     const past = day < today;
 
     const col = row.addStack();
@@ -174,11 +203,8 @@ function weekStrip(w, events, data, now, compact) {
     centered(col, String(+day.slice(8, 10)), compact ? 13 : 15, past ? C.s1 : C.text, true);
     const dl = col.addStack();
     dl.addSpacer();
-    if (n3 || n2) {
-      const a = Math.min(n3, 3);
-      if (a) txt(dl, "●".repeat(a), 7, past ? C.s1 : C.s3);
-      const b = Math.min(n2, 3 - a);
-      if (b) txt(dl, "●".repeat(b), 7, past ? C.s1 : C.s2);
+    if (evs.length) {
+      for (const e of evs.slice(0, 4)) txt(dl, "●", 7, past ? C.s1 : catColor(e));
     } else {
       txt(dl, "·", 7, C.s1);
     }
@@ -192,22 +218,52 @@ function centered(stack, s, size, color, bold) {
   r.addSpacer();
 }
 
-// 予定1行: 時刻 ｜ 国旗 名前 ｜ ★
+// 予定1行: 分類の色の帯 ｜ 時刻 ｜ 国旗 名前 ［細ジャンル］ ｜ ★
 function eventRow(w, e, now, showDay) {
   const r = w.addStack();
   r.centerAlignContent();
   r.spacing = 5;
+  const bar = r.addStack();
+  bar.size = new Size(3, 13);
+  bar.cornerRadius = 1.5;
+  bar.backgroundColor = catColor(e);
   const tl = r.addStack();
   tl.size = new Size(showDay ? 62 : 40, 0);
   txt(tl, showDay ? whenLabel(e, now) : timeLabel(e), 10, C.sub);
   tl.addSpacer();
   txt(r, `${e.flag || ""} ${e.shortTitle || e.title}`, 12, C.text, e.importance >= 3);
+  // 細ジャンルのバッジ（祝日・宗教・月・天文・地政学・選挙・企業 など）。week.json の badge をそのまま
+  if (e.badge) {
+    const b = r.addStack();
+    b.setPadding(1, 4, 1, 4);
+    b.cornerRadius = 4;
+    b.backgroundColor = new Color(catOf(e).hex, 0.16);
+    txt(b, String(e.badge), 8, C.text);
+  }
   r.addSpacer();
-  txt(r, stars(e.importance), 9, starColor(e.importance));
+  txt(r, stars(e.importance), 9, catColor(e));
+}
+
+// 色の凡例（大サイズの下に1行）
+function legend(w) {
+  const r = w.addStack();
+  r.centerAlignContent();
+  r.spacing = 6;
+  const items = [
+    ["#2563eb", "指標"], ["#16a34a", "決算"], ["#dc2626", "中銀"],
+    ["#ca8a04", "政策・市場・商品"], ["#db2777", "休日・行事"],
+  ];
+  for (const [hex, name] of items) {
+    const it = r.addStack();
+    it.centerAlignContent();
+    it.spacing = 2;
+    txt(it, "●", 7, new Color(hex));
+    txt(it, name, 8, C.sub);
+  }
 }
 
 // ── 組み立て ─────────────────────────────────────────
-function upcoming(events, now, minImp) {
+function upcoming(events, now, minImp = 1) {
   return events
     .filter((e) => (e.importance || 1) >= minImp && !isPast(e, now))
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
@@ -225,10 +281,10 @@ function buildSmall(w, data, events, now, offline) {
     txt(w, "次の注目", 9, C.sub);
     const t = w.addText(`${nx.flag || ""} ${nx.shortTitle || nx.title}`);
     t.font = Font.boldSystemFont(16);
-    t.textColor = starColor(nx.importance);
+    t.textColor = catColor(nx);
     t.lineLimit = 2;
     t.minimumScaleFactor = 0.6;
-    txt(w, whenLabel(nx, now), 12, C.text, true);
+    txt(w, `${whenLabel(nx, now)}  ${catOf(nx).name}`, 12, C.text, true);
   } else {
     txt(w, "今週の大きな予定は終了", 12, C.sub);
   }
@@ -240,14 +296,16 @@ function buildSmall(w, data, events, now, offline) {
   txt(w, `今日 ★★★${n3}　★★${n2}　全${td.length}件`, 9, C.sub);
 }
 
-function buildMedium(w, data, events, now, offline, minImp) {
+function buildMedium(w, data, events, now, offline) {
   header(w, data, now, false);
   notices(w, data, offline, now);
   w.addSpacer(5);
   weekStrip(w, events, data, now, true);
   w.addSpacer(6);
-  const list = upcoming(events, now, Math.max(minImp, 2)).slice(0, 2);
-  if (!list.length) txt(w, "今週の ★★ 以上の予定は終了しました", 11, C.sub);
+  // ★★ 以上を優先し、足りなければ残りの予定で埋める
+  const big = upcoming(events, now, 2);
+  const list = (big.length >= 2 ? big : big.concat(upcoming(events, now).filter((e) => !big.includes(e)))).slice(0, 2);
+  if (!list.length) txt(w, "今週の予定は終了しました", 11, C.sub);
   for (const e of list) {
     eventRow(w, e, now, true);
     w.addSpacer(2);
@@ -255,16 +313,16 @@ function buildMedium(w, data, events, now, offline, minImp) {
   w.addSpacer();
 }
 
-function buildLarge(w, data, events, now, offline, minImp) {
+function buildLarge(w, data, events, now, offline) {
   header(w, data, now, false);
   notices(w, data, offline, now);
   w.addSpacer(6);
   weekStrip(w, events, data, now, false);
   w.addSpacer(8);
 
-  const MAX_LINES = 14; // 大サイズに収まる行数（日付見出しも1行と数える）
+  const MAX_LINES = 13; // 大サイズに収まる行数（日付見出しも1行と数える。凡例の分を1行空ける）
   let used = 0;
-  const list = upcoming(events, now, minImp);
+  const list = upcoming(events, now);
   let lastDay = null;
   let shown = 0;
   for (const e of list) {
@@ -286,6 +344,8 @@ function buildLarge(w, data, events, now, offline, minImp) {
   if (!list.length) txt(w, "今週の予定はすべて終了しました", 12, C.sub);
   const rest = list.length - shown;
   w.addSpacer();
+  legend(w);
+  w.addSpacer(3);
   const f = w.addStack();
   if (rest > 0) txt(f, `ほか ${rest} 件`, 9, C.sub);
   f.addSpacer();
@@ -325,13 +385,13 @@ async function createWidget(family, param) {
     t.textColor = C.warn;
     return w;
   }
-  const minImp = String(param || "").trim().toLowerCase() === "all" ? 1 : 2;
-  const events = (data.events || []).filter((e) => e && e.date);
+  const showAll = String(param || "").trim().toLowerCase() === "all";
+  const events = (data.events || []).filter((e) => e && e.date && (showAll || visible(e)));
 
   if (family === "small") buildSmall(w, data, events, now, offline);
-  else if (family === "medium") buildMedium(w, data, events, now, offline, minImp);
+  else if (family === "medium") buildMedium(w, data, events, now, offline);
   else if (family && family.startsWith("accessory")) buildAccessory(w, data, events, now, family);
-  else buildLarge(w, data, events, now, offline, minImp); // large / extraLarge / アプリ内
+  else buildLarge(w, data, events, now, offline); // large / extraLarge / アプリ内
   return w;
 }
 
