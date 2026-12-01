@@ -2895,3 +2895,12 @@ Geminiが動いて `scs` が埋まった瞬間に `NameError` になり、
 対象は 日銀・政府・政策／報道が挙げている理由／注目の企業とテーマ／世界の政治とお金／参考にしたニュース。
 束ごとの区画は「束の名前：題名」で先頭1本ずつ。**要約はしない**（題名は取得値のまま、`html.escape` のみ）。
 数字だけの区画（結論・主要指標など）には出さない——作り話を混ぜないため。
+
+### 2026-12-01 iPhoneウィジェット「今週の経済スケジュール」（widgets/scriptable/）
+
+`econ-week/week.json` を Scriptable（無料のiPhoneアプリ）で読み、ホーム画面・ロック画面に出す。
+設置手順は `widgets/scriptable/README.md`。サーバー側の変更は無い（raw.githubusercontent.com の main を直接読む）。
+
+- **`week.json` のキー名（`events` / `date` / `time` / `importance` / `flag` / `shortTitle` / `weekStart` / `checkedAt`）を変えるとウィジェットが静かに空になる。** 変えるときは `econ_week.js` も直す
+- 古い週・通信失敗は必ず画面に出す（古い予定を今週の予定として読ませない）
+- 動作確認は Scriptable の最小モック（Node）でHTMLに描いて Playwright で撮った。実機の見た目とは細部が違いうる
