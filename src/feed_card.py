@@ -856,7 +856,8 @@ def build(prices=None, risk=None, internals=None, ai_summary=None,
                         f"日経VIは{nvi:.1f}（過去3年で上から{100 - nvi_pct:.0f}%）。"
                         "高いほど値動きは荒れますが、**恐怖が極まった後に底を打つ**"
                         "ことも多く、売り一辺倒とは限りません。"
-                        "ただし「いつ」は誰にも分かりません。", "日経公式CSV"))
+                        "ただし「いつ」は誰にも分かりません。",
+                        "数値: 日経公式CSV ／ チャートで確認: 世界の株価"))
         alt_html = ""
         if alt:
             blocks = "".join(
@@ -1062,6 +1063,9 @@ def build(prices=None, risk=None, internals=None, ai_summary=None,
         used = ["株価・為替: Yahoo Finance", "TOPIX: 株探"]
         if internals.get("available"):
             used.append("騰落・売買代金・PER・日経VI: nikkei225jp.com")
+            # 方式B（2026-12-01）: 恐怖指数はチャートを世界の株価で確かめられるよう添える。
+            # 数値は世界の株価から取っていないので「数値の出典」とは書かない
+            used.append("恐怖指数のチャートで確認: 世界の株価（sekai-kabuka.com）")
         if scs or (ai_summary or {}).get("bull_view"):
             used.append("見立て・筋書き: Gemini（AIの生成）")
         if picked:
@@ -1339,7 +1343,11 @@ def build_text(prices=None, risk=None, internals=None, ai_summary=None,
            "*決めた損切りの線は動かさない*ことだけ守ってください。")
     blocks.append(("act", f"🐘 *今日の構え*\n{act}"))
 
+    # 方式B（2026-12-01）: 恐怖指数を出した日は、チャートの確認先（世界の株価）を添える
+    _conf = ("🔎 恐怖指数のチャートで確認: 世界の株価\n"
+             if isinstance(nvi, (int, float)) else "")
     tail = ("📚 出典: 日本経済新聞社・Yahoo Finance・nikkei225jp.com・株探\n"
+            + _conf +
             "📖 グラフ・写真・動画つきの記事は下のボタンから")
 
     # ⚠️ 上から詰めて上限に収める。途中で切らず**ブロックごと落とす**

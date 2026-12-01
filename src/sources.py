@@ -132,6 +132,15 @@ SOURCES = {
         "https://kabuline.com/",
         "日経平均のトレンドライン・節目",
     ),
+    # ⚠️ 2026-12-01 オーナー指示「恐怖指数の出典は世界の株価」（方式B）。
+    #    数値は日経公式CSV／Yahoo から取っており、世界の株価からは**取得していない**。
+    #    なので「数値の出典」には並べず、「チャートで確認」の段に分けて出す
+    #    （取っていない所を数値の出典と書くと、出典が嘘になる）。
+    "sekai_kabuka": (
+        "世界の株価",
+        "https://sekai-kabuka.com/",
+        "恐怖指数（日経VI・VIX）をチャートで確かめる先（数値の取得元ではない）",
+    ),
     "google_news": (
         "Google ニュース",
         "https://news.google.com/",
@@ -147,6 +156,17 @@ _BY_SYMBOL = {
     "^N225": "yahoo",
     "^NKVI": "nikkei_vi",
 }
+
+# 恐怖指数の数値を表す鍵。これが出典に含まれるときは、
+# 「チャートで確認: 世界の株価」の段を必ず添える（方式B・2026-12-01）。
+# 出口（cite 系）で一括して付けるので、各モジュールで書き足す必要はない。
+_FEAR_KEYS = {"nikkei_vi"}
+_FEAR_CONFIRM = "sekai_kabuka"
+
+
+def _confirm_keys(keys) -> list:
+    """恐怖指数が含まれていれば、確認先の鍵を返す。"""
+    return [_FEAR_CONFIRM] if any(k in _FEAR_KEYS for k in keys) else []
 
 
 def _entry(key: str):
@@ -175,7 +195,11 @@ def cite(*keys, label: str = "📚 出典") -> str:
         e = _entry(k)
         if e:
             parts.append(f"[{e[0]}]({e[1]})")
-    return f"{label}: " + "・".join(parts) if parts else ""
+    if not parts:
+        return ""
+    conf = [f"[{e[0]}]({e[1]})" for e in map(_entry, _confirm_keys(keys)) if e]
+    tail = f"\n🔎 恐怖指数のチャートで確認: " + "・".join(conf) if conf else ""
+    return f"{label}: " + "・".join(parts) + tail
 
 
 def cite_plain(*keys, label: str = "出典") -> str:
@@ -185,7 +209,11 @@ def cite_plain(*keys, label: str = "出典") -> str:
         e = _entry(k)
         if e:
             parts.append(e[0])
-    return f"{label}: " + "・".join(parts) if parts else ""
+    if not parts:
+        return ""
+    conf = [e[0] for e in map(_entry, _confirm_keys(keys)) if e]
+    tail = "／恐怖指数のチャートで確認: " + "・".join(conf) if conf else ""
+    return f"{label}: " + "・".join(parts) + tail
 
 
 def cite_image(*keys, drawn: bool = True) -> str:
@@ -204,6 +232,9 @@ def cite_image(*keys, drawn: bool = True) -> str:
     if not parts:
         return ""
     s = "数値の出典: " + "・".join(parts)
+    conf = [e[0] for e in map(_entry, _confirm_keys(keys)) if e]
+    if conf:
+        s += "　／　チャートで確認: " + "・".join(conf)
     return s + "　／　作図: 市場AI秘書" if drawn else s
 
 
@@ -217,12 +248,18 @@ def cite_html(*keys, label: str = "📚 出典", color: str = "#8a99ae") -> str:
                          f'rel="noopener noreferrer" style="color:{color}">{e[0]}</a>')
     if not parts:
         return ""
+    conf = [f'<a href="{e[1]}" target="_blank" rel="noopener noreferrer" '
+            f'style="color:{color}">{e[0]}</a>'
+            for e in map(_entry, _confirm_keys(keys)) if e]
+    tail = "　／　恐怖指数のチャートで確認: " + "・".join(conf) if conf else ""
     return (f'<div style="font-size:10px;color:{color};margin-top:5px">'
-            f'{label}: ' + "・".join(parts) + "</div>")
+            f'{label}: ' + "・".join(parts) + tail + "</div>")
 
 
 if __name__ == "__main__":
     print(cite("yahoo", "nikkei225jp"))
     print(cite_plain("nikkei_vi"))
+    print(cite("nikkei_vi", "yahoo"))
+    print(cite_image("nikkei_vi"))
     print(cite_image("yahoo", "cme"))
     print(f"NIY=F → {source_for_symbol('NIY=F')}")
