@@ -300,6 +300,14 @@ function nextBig(events, now) {
   return upcoming(events, now, 3)[0] || upcoming(events, now, 2)[0] || null;
 }
 
+// 予定が残っていないときの一言。土日は「来週分を待っている」ことを伝える
+function doneText(now) {
+  const wd = jst(now).wd;
+  return wd === 0 || wd === 6
+    ? "今週の予定は終了。来週分は届きしだい表示します"
+    : "今週の予定はすべて終了しました";
+}
+
 function buildSmall(w, data, events, now, offline) {
   header(w, data, now, true);
   notices(w, data, offline, now);
@@ -314,10 +322,14 @@ function buildSmall(w, data, events, now, offline) {
     t.minimumScaleFactor = 0.6;
     txt(w, `${whenLabel(nx, now)}  ${catOf(nx).name}`, 12, C.text, true);
   } else {
-    txt(w, "今週の大きな予定は終了", 12, C.sub);
+    const t = w.addText(doneText(now));
+    t.font = Font.systemFont(11);
+    t.textColor = C.sub;
+    t.lineLimit = 3;
   }
   w.addSpacer();
   const today = jst(now).ymd;
+  if ([0, 6].includes(jst(now).wd)) return; // 土日は「今日の件数」を出さない（常に0件で意味がない）
   const td = events.filter((e) => e.date === today);
   const n3 = td.filter((e) => e.importance >= 3).length;
   const n2 = td.filter((e) => e.importance === 2).length;
@@ -333,7 +345,7 @@ function buildMedium(w, data, events, now, offline) {
   // ★★ 以上を優先し、足りなければ残りの予定で埋める
   const big = upcoming(events, now, 2);
   const list = (big.length >= 2 ? big : big.concat(upcoming(events, now).filter((e) => !big.includes(e)))).slice(0, 2);
-  if (!list.length) txt(w, "今週の予定は終了しました", 11, C.sub);
+  if (!list.length) txt(w, doneText(now), 11, C.sub);
   for (const e of list) {
     eventRow(w, e, now, true);
     w.addSpacer(2);
@@ -369,7 +381,7 @@ function buildLarge(w, data, events, now, offline) {
     used++;
     shown++;
   }
-  if (!list.length) txt(w, "今週の予定はすべて終了しました", 12, C.sub);
+  if (!list.length) txt(w, doneText(now), 12, C.sub);
   const rest = list.length - shown;
   w.addSpacer();
   legend(w);
@@ -384,6 +396,18 @@ function buildAccessory(w, data, events, now, family) {
   const nx = nextBig(events, now);
   if (family === "accessoryInline") {
     w.addText(nx ? `📅 ${nx.shortTitle} ${whenLabel(nx, now)}` : "📅 今週の注目予定は終了");
+    return;
+  }
+  if (family === "accessoryCircular") {
+    // 丸い枠は3行が限界。曜日・時刻・★だけを出す
+    centered(w, "📅", 12, Color.white(), false);
+    if (nx) {
+      const day = whenLabel(nx, now).split(" ")[0];
+      centered(w, day, 13, Color.white(), true);
+      centered(w, timeLabel(nx), 10, Color.white(), false);
+    } else {
+      centered(w, "終了", 12, Color.white(), true);
+    }
     return;
   }
   txt(w, "📅 次の注目", 11, Color.white(), true);
