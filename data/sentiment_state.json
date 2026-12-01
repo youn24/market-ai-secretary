@@ -1,14 +1,14 @@
 {
  "fg": {
-  "idx": 0,
-  "name": "極端な恐怖",
-  "value": 24.9,
-  "streak": 8
+  "idx": 1,
+  "name": "恐怖",
+  "value": 28.8,
+  "streak": 0
  },
  "vix": {
   "idx": 2,
   "name": "警戒",
-  "value": 23.81,
+  "value": 21.27,
   "streak": 0
  }
 }
