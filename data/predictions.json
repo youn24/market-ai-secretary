@@ -1,21 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-07-01",
-      "direction": "bull",
-      "score": 11.52,
-      "fg": 31.2,
-      "nikkei": 69468.1094,
-      "sp500": 7499.3599,
-      "usdjpy": 162.596,
-      "vix": 16.45,
-      "confidence": null,
-      "verified": true,
-      "correct": true,
-      "actual_move": 0.86,
-      "actual_dir": "bull"
-    },
-    {
       "date": "2026-07-02",
       "direction": "bear",
       "score": -7.86,
@@ -1604,6 +1589,23 @@
       "sp500": 7344.73,
       "usdjpy": 159.75,
       "vix": 21.27,
+      "confidence": null,
+      "verified": false,
+      "correct": null,
+      "actual_move": null
+    },
+    {
+      "date": "2026-12-03",
+      "direction": "neutral",
+      "score": 0.71,
+      "adj_score": -0.79,
+      "conf_rank": null,
+      "conf_win_rate": null,
+      "fg": 32.4,
+      "nikkei": 60355.8516,
+      "sp500": 7414.3301,
+      "usdjpy": 160.904,
+      "vix": 18.73,
       "confidence": null,
       "verified": false,
       "correct": null,
