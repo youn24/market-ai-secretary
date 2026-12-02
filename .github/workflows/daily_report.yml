@@ -270,7 +270,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "::error::コミット対象がありません。公開レポートが更新されていない可能性があります"
           else
-            git commit -m "📊 レポート更新 $(date '+%Y-%m-%d %H:%M JST')"
+            git commit -m "📊 レポート更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
           fi
           # 作業中の手動pushなどでリモートが進んでいると push が拒否される。
           # 以前は `|| true` で握りつぶしていたため、予測記録などの学習データが
@@ -305,7 +305,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "gh-pagesに公開する変更はありません"
           else
-            git commit -m "レポート更新 $(date '+%Y-%m-%d %H:%M JST')"
+            git commit -m "レポート更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')"
           fi
           git push origin gh-pages-temp:gh-pages --force
           git checkout main
