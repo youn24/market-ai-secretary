@@ -8,7 +8,7 @@ import json
 import traceback
 from datetime import datetime, timedelta
 from pathlib import Path
-from src.utils import setup_logger, get_jst_now, get_today_str, get_dirs
+from src.utils import setup_logger, get_jst_now, get_today_str, get_dirs, JST
 
 logger = setup_logger("prediction_tracker")
 
@@ -85,6 +85,8 @@ def save_prediction(prices: dict, risk: dict, ai_summary: dict, scenario: dict,
         "verified":     False,          # 翌日に検証済みになる
         "correct":      None,           # True/False/None
         "actual_move":  None,           # 翌日の実際の騰落率
+        # 記録した時刻。予約実行が遅れて寄り付き後に記録された日を見分けるため
+        "recorded_at":  get_jst_now().isoformat(timespec="minutes"),
     }
 
     # 既存の同日レコードを更新
@@ -161,7 +163,7 @@ def _direction_and_score(ai_summary: dict, scenario: dict, risk: dict,
 
 
 # ──────────────────────────────────────────────────────────────
-# 昨日の予測を検証
+# 確信度の書き戻し
 # ──────────────────────────────────────────────────────────────
 
 def update_confidence(date: str, confidence: float):
@@ -179,138 +181,192 @@ def update_confidence(date: str, confidence: float):
     logger.warning(f"update_confidence: {date} のレコードが見つからない")
 
 
-def verify_yesterday(prices: dict):
+# ──────────────────────────────────────────────────────────────
+# 予測の採点（公式終値どうしで比べる）
+#
+# 2026-12-03 に作り直した。それまでは
+#   ・当日検証: 「予測を記録した瞬間の日経」→「翌日の実行で取った日経」
+#   ・遡り検証: 「予測を記録した瞬間の日経」→「次の営業日の終値」
+# を比べていた。GitHub Actions の予約が数時間〜19時間遅れるため、9月以降は
+# 62件中60件が東証の取引時間中に記録されており、起点が「前日終値」だったり
+# 「場中の値」だったり「当日の終値」だったりとバラバラだった。
+# 朝のシグナル（前夜の米国株）が既に織り込まれた後の値から採点される日が多く、
+# 寄り付き前に記録できた日（言い切り的中73%）と場中に記録された日（60%）で
+# 物差しそのものが違っていた。
+#
+# 今の定義:
+#   対象の立会日 = 予測日「以降」で最初に取引があった日（休日の予測は次の営業日）
+#   起点         = 対象の立会日の「直前の営業日」の終値
+#   答え         = 対象の立会日の終値
+# 何時に記録されたかに関係なく、同じ予測は同じ値動きで採点される。
+# バックテスト（src/backtest_predictions.py の終値→翌終値）とも同じ物差しになる。
+# ──────────────────────────────────────────────────────────────
+
+SCORING = "close_v1"      # この方式で採点したレコードに付ける印
+FLAT_BAND = 0.3           # ±0.3%以内は中立（従来と同じ）
+_SESSION_FINAL = (16, 0)  # JST。大引け15:30＋余裕。これより前は当日の終値を確定扱いしない
+
+
+def _fetch_n225_closes(start: str) -> dict:
+    """日経225の日足終値を {YYYY-MM-DD(JST): 終値} で返す。取れなければ {}。
+
+    yfinance を先に試し、だめなら Yahoo のチャートAPIを直接叩く
+    （backtest_predictions / price_history と同じ二段構え）。
     """
-    昨日の予測が当たったか検証する。
-    日経平均の実際の値動きと予測方向を比較。
-    """
-    data     = _load()
-    yesterday = (get_jst_now() - timedelta(days=1)).strftime("%Y-%m-%d")
-    nk_now   = prices.get("^N225", {}).get("latest")
-    if not nk_now:
-        logger.warning("日経平均データなし → 検証スキップ")
-        return
-
-    updated = False
-    for pred in data["predictions"]:
-        if pred["date"] == yesterday and not pred["verified"]:
-            nk_then = pred.get("nikkei")
-            if not nk_then:
-                continue
-
-            actual_move = (nk_now - nk_then) / nk_then * 100
-            direction   = pred["direction"]
-
-            # 正解判定（±0.3%以内は中立とみなす）
-            if actual_move > 0.3:    actual_dir = "bull"
-            elif actual_move < -0.3: actual_dir = "bear"
-            else:                    actual_dir = "neutral"
-
-            correct = (direction == actual_dir)
-
-            pred["verified"]    = True
-            pred["correct"]     = correct
-            pred["actual_move"] = round(actual_move, 2)
-            pred["actual_dir"]  = actual_dir
-            updated = True
-
-            result_emoji = "✅" if correct else "❌"
-            logger.info(
-                f"{result_emoji} 検証: {yesterday} 予測={direction} "
-                f"実際={actual_dir}({actual_move:+.2f}%) → {'正解' if correct else '不正解'}"
-            )
-
-    # 「昨日ちょうど」に当てはまらなかった予測をまとめて拾う
-    if _backfill(data):
-        updated = True
-
-    if updated:
-        _save(data)
-
-    return data
-
-
-def _backfill(data: dict) -> bool:
-    """検証されないまま取り残された予測を、過去の実際の値動きで検証する。
-
-    なぜ必要か:
-      上の verify_yesterday() は「予測日 == 今日の1日前」しか見ていない。
-      そのため次の2つが**永久に検証されない**まま捨てられていた。
-
-        ① 金曜の予測。検証されるのは土曜だが土曜は動かない。
-           月曜になると「1日前＝日曜」となり、どの予測とも一致しない。
-        ② 翌日の実行が落ちた日の予測。
-           （2026-09-02・09-03 のように朝の実行が失敗した日）
-
-      2026-09-09時点で47件中14件（うち金曜6件・土曜2件）がこの形で
-      未検証のまま残っていた。**成績表から3割が抜け落ちていた**ことになる。
-
-      予測日の「次の営業日の終値」は後からでも分かるので、遡って検証できる。
-      判定式は verify_yesterday() と同じ（予測時に記録した日経の値を起点にする）。
-    """
-    pend = [p for p in data.get("predictions", [])
-            if not p.get("verified") and p.get("nikkei")]
-    if not pend:
-        return False
-
-    today = get_jst_now().strftime("%Y-%m-%d")
-    # 今日の予測はまだ答えが出ていない。除く。
-    pend = [p for p in pend if p.get("date", "") < today]
-    if not pend:
-        return False
-
     try:
         import warnings
         warnings.filterwarnings("ignore")
         import yfinance as yf
-        oldest = min(p["date"] for p in pend)
-        hist = yf.Ticker("^N225").history(start=oldest, interval="1d")
-        if hist is None or hist.empty:
-            logger.warning("日経の過去データを取得できず、遡り検証を見送ります")
-            return False
-        closes = {d.strftime("%Y-%m-%d"): float(v)
-                  for d, v in zip(hist.index, hist["Close"])}
+        hist = yf.Ticker("^N225").history(start=start, interval="1d", auto_adjust=False)
+        if hist is not None and not hist.empty:
+            idx = hist.index
+            try:
+                idx = idx.tz_convert("Asia/Tokyo")
+            except Exception:
+                pass
+            out = {d.strftime("%Y-%m-%d"): float(c)
+                   for d, c in zip(idx, hist["Close"]) if c == c}
+            if out:
+                return out
     except Exception:
         logger.debug(traceback.format_exc())
-        return False
 
+    try:
+        import requests
+        days = (get_jst_now().date() - datetime.strptime(start, "%Y-%m-%d").date()).days + 10
+        rng = "6mo" if days <= 180 else "1y" if days <= 365 else "2y"
+        url = f"https://query1.finance.yahoo.com/v8/finance/chart/%5EN225?interval=1d&range={rng}"
+        r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+        r.raise_for_status()
+        res = r.json()["chart"]["result"][0]
+        ts = res.get("timestamp", []) or []
+        cl = res["indicators"]["quote"][0]["close"]
+        return {datetime.fromtimestamp(t, JST).strftime("%Y-%m-%d"): float(c)
+                for t, c in zip(ts, cl) if c is not None}
+    except Exception:
+        logger.debug(traceback.format_exc())
+    return {}
+
+
+def _final_closes(closes: dict, now: datetime) -> dict:
+    """確定した終値だけを残す。
+
+    Yahoo は寄り付き前でも「今日」の行を前日と同じ値で返すことがある。
+    それを今日の終値と読むと、値動き0%の偽の答えで採点してしまう。
+    今日の行は大引け後（_SESSION_FINAL 以降）だけ使う。
+    """
+    today = now.strftime("%Y-%m-%d")
+    after_close = (now.hour, now.minute) >= _SESSION_FINAL
+    return {d: c for d, c in closes.items()
+            if d < today or (d == today and after_close)}
+
+
+def _score_one(pred: dict, closes: dict) -> dict | None:
+    """1件の予測を終値どうしで採点する。答えがまだ無ければ None。
+
+    closes は確定した終値だけを渡すこと（_final_closes 済み）。
+    """
     days = sorted(closes)
-    updated = False
-    for pred in pend:
-        d = pred["date"]
-        # 予測日より後の、最初に取引があった日を探す
-        nxt = next((x for x in days if x > d), None)
-        if nxt is None:
-            continue          # まだ答えが出ていない（今日の分など）
-        nk_then = pred.get("nikkei")
+    d = pred.get("date", "")
+    target = next((x for x in days if x >= d), None)
+    if target is None:
+        return None
+    i = days.index(target)
+    if i == 0:
+        return None                     # 起点の終値が取れていない
+    base = days[i - 1]
+    try:
+        move = (closes[target] - closes[base]) / closes[base] * 100
+    except (TypeError, ZeroDivisionError):
+        return None
+
+    if move > FLAT_BAND:
+        actual_dir = "bull"
+    elif move < -FLAT_BAND:
+        actual_dir = "bear"
+    else:
+        actual_dir = "neutral"
+
+    # 寄り付き(9:00)以降に記録された予測は、その日の判断には使えなかった。
+    # 採点はするが、印を付けて見分けられるようにする。記録時刻の無い古い分は None。
+    late = None
+    rec = pred.get("recorded_at")
+    if rec:
         try:
-            actual_move = (closes[nxt] - float(nk_then)) / float(nk_then) * 100
-        except (TypeError, ValueError, ZeroDivisionError):
+            rec_dt = datetime.fromisoformat(rec)
+            if rec_dt.tzinfo is None:
+                rec_dt = rec_dt.replace(tzinfo=JST)
+            open_dt = datetime.strptime(target, "%Y-%m-%d").replace(hour=9, tzinfo=JST)
+            late = rec_dt >= open_dt
+        except ValueError:
+            late = None
+
+    return {
+        "actual_move": round(move, 2),
+        "actual_dir": actual_dir,
+        "correct": pred.get("direction") == actual_dir,
+        "base_date": base,
+        "verified_against": target,
+        "late": late,
+    }
+
+
+def _rescore(data: dict, closes: dict) -> int:
+    """未検証の予測と、旧方式で採点された予測を終値どうしで採点し直す。
+
+    旧方式の結果は legacy に残す（過去の通知・週報と数字が変わるため、
+    何がどう変わったかを後から追えるようにする）。
+    返り値: 採点した件数
+    """
+    n = 0
+    for pred in data.get("predictions", []):
+        if pred.get("verified") and pred.get("scoring") == SCORING:
             continue
-
-        if actual_move > 0.3:
-            actual_dir = "bull"
-        elif actual_move < -0.3:
-            actual_dir = "bear"
-        else:
-            actual_dir = "neutral"
-
+        r = _score_one(pred, closes)
+        if r is None:
+            continue
+        if pred.get("verified") and "legacy" not in pred:
+            pred["legacy"] = {k: pred.get(k) for k in
+                              ("correct", "actual_move", "actual_dir",
+                               "verified_by", "verified_against")}
+        pred.pop("verified_by", None)
+        pred.update(r)
         pred["verified"] = True
-        pred["correct"] = (pred.get("direction") == actual_dir)
-        pred["actual_move"] = round(actual_move, 2)
-        pred["actual_dir"] = actual_dir
-        # 後から拾った分と当日検証した分を見分けられるようにしておく。
-        # 起点は同じだが、比較先が「終値」なので厳密には同一条件ではない。
-        pred["verified_by"] = "backfill"
-        pred["verified_against"] = nxt
-        updated = True
-        logger.info(f"{'✅' if pred['correct'] else '❌'} 遡り検証: {d} "
-                    f"予測={pred.get('direction')} → {nxt}の終値で "
-                    f"{actual_move:+.2f}%（{actual_dir}）")
+        pred["scoring"] = SCORING
+        n += 1
+        logger.info(f"{'✅' if r['correct'] else '❌'} 採点: {pred['date']} "
+                    f"予測={pred.get('direction')} → {r['base_date']}終値→"
+                    f"{r['verified_against']}終値 {r['actual_move']:+.2f}%"
+                    f"（{r['actual_dir']}）{' ※寄り付き後に記録' if r['late'] else ''}")
+    return n
 
-    if updated:
-        logger.info(f"📌 取り残されていた予測 {sum(1 for p in pend if p.get('verified'))}件を検証しました")
-    return updated
+
+def verify_yesterday(prices: dict = None):
+    """答えの出た予測を採点する（関数名は呼び出し側との互換のため残している）。
+
+    prices は使わない。場中の値で採点すると起点がぶれるため、
+    必ず確定した終値を取り直して比べる。
+    """
+    data = _load()
+    need = [p for p in data.get("predictions", [])
+            if not (p.get("verified") and p.get("scoring") == SCORING)]
+    if not need:
+        return data
+
+    now = get_jst_now()
+    oldest = min(p["date"] for p in need)
+    # 起点（対象日の前営業日）を拾うため、連休を見込んで10日前から取る
+    start = (datetime.strptime(oldest, "%Y-%m-%d") - timedelta(days=10)).strftime("%Y-%m-%d")
+    closes = _final_closes(_fetch_n225_closes(start), now)
+    if not closes:
+        logger.warning("日経の終値を取得できず、今回の採点は見送ります（次回の実行でまとめて採点）")
+        return data
+
+    n = _rescore(data, closes)
+    if n:
+        _save(data)
+        logger.info(f"📌 終値どうしで {n}件を採点しました")
+    return data
 
 
 # ──────────────────────────────────────────────────────────────
@@ -585,7 +641,7 @@ def run(prices: dict, risk: dict, fear_greed: dict, news: list,
     """予測トラッカーのメイン処理"""
     logger.info("=== 予測トラッカー開始 ===")
 
-    # Step 1: 昨日の予測を検証
+    # Step 1: 答えの出た予測を終値どうしで採点
     verify_yesterday(prices)
 
     # Step 2: 正解率を計算
