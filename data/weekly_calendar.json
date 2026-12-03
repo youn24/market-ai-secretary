@@ -2,30 +2,6 @@
  "saved_at": "2026-11-30",
  "events": [
   {
-   "date": "2026-12-03",
-   "time": "",
-   "event": "新規失業保険申請件数（22:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "",
-   "event": "11月S&Pグローバルサービス業PMI（改定値）（23:45）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-03",
-   "time": "",
-   "event": "11月ISM非製造業景況指数（総合）（24:00）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
    "date": "2026-12-04",
    "time": "",
    "event": "米雇用統計（夜・原則第1金曜）",
@@ -55,7 +31,7 @@
    "date": "2027-01-14",
    "code": "9983",
    "name": "ファーストリテイリング",
-   "rev_avg": 1160369765000
+   "rev_avg": 1168224988400
   }
  ]
 }

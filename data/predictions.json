@@ -1,21 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-07-02",
-      "direction": "bear",
-      "score": -7.86,
-      "fg": 31.9,
-      "nikkei": 70062.3203,
-      "sp500": 7483.23,
-      "usdjpy": 162.527,
-      "vix": 16.59,
-      "confidence": null,
-      "verified": true,
-      "correct": false,
-      "actual_move": 0.59,
-      "actual_dir": "bull"
-    },
-    {
       "date": "2026-07-03",
       "direction": "bear",
       "score": -4.22,
@@ -26,11 +11,20 @@
       "vix": 16.15,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.05,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-07-06"
+      "correct": false,
+      "actual_move": 1.47,
+      "actual_dir": "bull",
+      "verified_against": "2026-07-03",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.05,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-07-06"
+      },
+      "base_date": "2026-07-02",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-07",
@@ -44,8 +38,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -0.01,
-      "actual_dir": "neutral"
+      "actual_move": -2.12,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.01,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-06",
+      "verified_against": "2026-07-07",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-08",
@@ -59,8 +64,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -2.12,
-      "actual_dir": "bear"
+      "actual_move": -2.11,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.12,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-07",
+      "verified_against": "2026-07-08",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-09",
@@ -74,8 +90,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -2.11,
-      "actual_dir": "bear"
+      "actual_move": 1.38,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -2.11,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-08",
+      "verified_against": "2026-07-09",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-10",
@@ -89,10 +116,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 0.63,
+      "actual_move": 1.2,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-07-13"
+      "verified_against": "2026-07-10",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.63,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-07-13"
+      },
+      "base_date": "2026-07-09",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-13",
@@ -105,9 +141,20 @@
       "vix": 15.03,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": -1.92,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-10",
+      "verified_against": "2026-07-13",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-14",
@@ -120,9 +167,20 @@
       "vix": 17.16,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.92,
-      "actual_dir": "bear"
+      "correct": false,
+      "actual_move": 0.74,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.92,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-13",
+      "verified_against": "2026-07-14",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-15",
@@ -135,9 +193,20 @@
       "vix": 16.31,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.47,
-      "actual_dir": "bear"
+      "correct": false,
+      "actual_move": 1.49,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.47,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-14",
+      "verified_against": "2026-07-15",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-16",
@@ -151,8 +220,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 1.49,
-      "actual_dir": "bull"
+      "actual_move": -2.79,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.49,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-15",
+      "verified_against": "2026-07-16",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-17",
@@ -166,10 +246,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -3.66,
+      "actual_move": -4.03,
       "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-07-21"
+      "verified_against": "2026-07-17",
+      "legacy": {
+        "correct": true,
+        "actual_move": -3.66,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-07-21"
+      },
+      "base_date": "2026-07-16",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-21",
@@ -182,9 +271,20 @@
       "vix": 18.65,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": 3.26,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-17",
+      "verified_against": "2026-07-21",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-22",
@@ -197,9 +297,20 @@
       "vix": 17.05,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 3.26,
-      "actual_dir": "bull"
+      "correct": false,
+      "actual_move": -0.18,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": true,
+        "actual_move": 3.26,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-07-21",
+      "verified_against": "2026-07-22",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-07-23",
@@ -213,10 +324,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -2.45,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-07-24"
+      "actual_move": 0.46,
+      "actual_dir": "bull",
+      "verified_against": "2026-07-23",
+      "legacy": {
+        "correct": false,
+        "actual_move": -2.45,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-07-24"
+      },
+      "base_date": "2026-07-22",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-03",
@@ -230,10 +350,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -0.63,
+      "actual_move": -0.94,
       "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-08-04"
+      "verified_against": "2026-08-03",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.63,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-08-04"
+      },
+      "base_date": "2026-07-31",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-12",
@@ -247,8 +376,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 3.83,
-      "actual_dir": "bull"
+      "actual_move": 0.83,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 3.83,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-10",
+      "verified_against": "2026-08-12",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-13",
@@ -262,10 +402,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 2.6,
+      "actual_move": 1.16,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-08-14"
+      "verified_against": "2026-08-13",
+      "legacy": {
+        "correct": false,
+        "actual_move": 2.6,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-08-14"
+      },
+      "base_date": "2026-08-12",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-19",
@@ -282,8 +431,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -2.54,
-      "actual_dir": "bear"
+      "actual_move": -3.16,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.54,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-18",
+      "verified_against": "2026-08-19",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-20",
@@ -300,8 +460,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -3.16,
-      "actual_dir": "bear"
+      "actual_move": 1.36,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -3.16,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-19",
+      "verified_against": "2026-08-20",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-21",
@@ -317,11 +488,20 @@
       "vix": 16.01,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 0.31,
-      "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-08-24"
+      "correct": true,
+      "actual_move": -0.3,
+      "actual_dir": "bear",
+      "verified_against": "2026-08-21",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.31,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-08-24"
+      },
+      "base_date": "2026-08-20",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-24",
@@ -337,9 +517,20 @@
       "vix": 15.13,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": -0.74,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-21",
+      "verified_against": "2026-08-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-25",
@@ -355,9 +546,20 @@
       "vix": 15.85,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -0.74,
-      "actual_dir": "bear"
+      "correct": false,
+      "actual_move": 0.5,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": -0.74,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-24",
+      "verified_against": "2026-08-25",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-26",
@@ -374,8 +576,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.97,
-      "actual_dir": "bull"
+      "actual_move": 0.62,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.97,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-25",
+      "verified_against": "2026-08-26",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-27",
@@ -391,11 +604,20 @@
       "vix": 15.21,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 0.36,
-      "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-08-28"
+      "correct": true,
+      "actual_move": -0.2,
+      "actual_dir": "neutral",
+      "verified_against": "2026-08-27",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.36,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-08-28"
+      },
+      "base_date": "2026-08-26",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-08-31",
@@ -412,8 +634,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 1.22,
-      "actual_dir": "bull"
+      "actual_move": -0.14,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.22,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-08-28",
+      "verified_against": "2026-08-31",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-01",
@@ -429,11 +662,20 @@
       "vix": 14.92,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -2.77,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-09-02"
+      "correct": false,
+      "actual_move": -0.15,
+      "actual_dir": "neutral",
+      "verified_against": "2026-09-01",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.77,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-09-02"
+      },
+      "base_date": "2026-08-31",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-04",
@@ -450,10 +692,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 2.95,
+      "actual_move": 1.26,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-09-07"
+      "verified_against": "2026-09-04",
+      "legacy": {
+        "correct": true,
+        "actual_move": 2.95,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-09-07"
+      },
+      "base_date": "2026-09-03",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-07",
@@ -470,8 +721,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 2.0,
-      "actual_dir": "bull"
+      "actual_move": 2.12,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 2.0,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-04",
+      "verified_against": "2026-09-07",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-08",
@@ -488,8 +750,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -1.35,
-      "actual_dir": "bear"
+      "actual_move": -1.7,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.35,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-07",
+      "verified_against": "2026-09-08",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-09",
@@ -505,9 +778,20 @@
       "vix": 15.72,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": -0.96,
-      "actual_dir": "bear"
+      "correct": true,
+      "actual_move": -0.19,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.96,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-08",
+      "verified_against": "2026-09-09",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-10",
@@ -523,9 +807,20 @@
       "vix": 16.46,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.65,
-      "actual_dir": "bear"
+      "correct": false,
+      "actual_move": 0.2,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.65,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-09",
+      "verified_against": "2026-09-10",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-11",
@@ -541,11 +836,20 @@
       "vix": 17.84,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": -0.18,
-      "actual_dir": "neutral",
-      "verified_by": "backfill",
-      "verified_against": "2026-09-14"
+      "correct": true,
+      "actual_move": -1.93,
+      "actual_dir": "bear",
+      "verified_against": "2026-09-11",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.18,
+        "actual_dir": "neutral",
+        "verified_by": "backfill",
+        "verified_against": "2026-09-14"
+      },
+      "base_date": "2026-09-10",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-14",
@@ -562,8 +866,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "actual_move": -0.81,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-11",
+      "verified_against": "2026-09-14",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-15",
@@ -579,9 +894,20 @@
       "vix": 17.1,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -0.81,
-      "actual_dir": "bear"
+      "correct": false,
+      "actual_move": -0.01,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": true,
+        "actual_move": -0.81,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-14",
+      "verified_against": "2026-09-15",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-16",
@@ -598,8 +924,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -0.01,
-      "actual_dir": "neutral"
+      "actual_move": 0.69,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.01,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-15",
+      "verified_against": "2026-09-16",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-17",
@@ -616,8 +953,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.69,
-      "actual_dir": "bull"
+      "actual_move": 0.33,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.69,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-16",
+      "verified_against": "2026-09-17",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-18",
@@ -634,10 +982,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 2.49,
+      "actual_move": 1.38,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-09-24"
+      "verified_against": "2026-09-18",
+      "legacy": {
+        "correct": true,
+        "actual_move": 2.49,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-09-24"
+      },
+      "base_date": "2026-09-17",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-21",
@@ -653,9 +1010,20 @@
       "vix": 14.81,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": 0.76,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-18",
+      "verified_against": "2026-09-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-22",
@@ -671,9 +1039,20 @@
       "vix": 14.87,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": 0.76,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-18",
+      "verified_against": "2026-09-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-23",
@@ -689,9 +1068,20 @@
       "vix": 14.21,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": 0.76,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-18",
+      "verified_against": "2026-09-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-24",
@@ -708,8 +1098,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.0,
-      "actual_dir": "neutral"
+      "actual_move": 0.76,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.0,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-18",
+      "verified_against": "2026-09-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-25",
@@ -726,10 +1127,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.4,
+      "actual_move": 1.3,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-09-29"
+      "verified_against": "2026-09-25",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.4,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-09-29"
+      },
+      "base_date": "2026-09-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-28",
@@ -746,8 +1156,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -1.6,
-      "actual_dir": "bear"
+      "actual_move": -0.73,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -1.6,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-25",
+      "verified_against": "2026-09-28",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-29",
@@ -763,9 +1184,20 @@
       "vix": 16.07,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 1.68,
-      "actual_dir": "bull"
+      "correct": true,
+      "actual_move": -0.6,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.68,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-28",
+      "verified_against": "2026-09-29",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-09-30",
@@ -782,8 +1214,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 1.47,
-      "actual_dir": "bull"
+      "actual_move": 1.94,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.47,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-29",
+      "verified_against": "2026-09-30",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-01",
@@ -800,8 +1243,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 1.61,
-      "actual_dir": "bull"
+      "actual_move": 3.3,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.61,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-09-30",
+      "verified_against": "2026-10-01",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-02",
@@ -818,10 +1272,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 2.18,
-      "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-10-05"
+      "actual_move": -0.94,
+      "actual_dir": "bear",
+      "verified_against": "2026-10-02",
+      "legacy": {
+        "correct": false,
+        "actual_move": 2.18,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-10-05"
+      },
+      "base_date": "2026-10-01",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-05",
@@ -838,8 +1301,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 2.69,
-      "actual_dir": "bull"
+      "actual_move": 2.4,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 2.69,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-02",
+      "verified_against": "2026-10-05",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-06",
@@ -856,8 +1330,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.77,
-      "actual_dir": "bull"
+      "actual_move": 1.05,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.77,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-05",
+      "verified_against": "2026-10-06",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-07",
@@ -874,8 +1359,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -1.95,
-      "actual_dir": "bear"
+      "actual_move": -0.92,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -1.95,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-06",
+      "verified_against": "2026-10-07",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-08",
@@ -892,8 +1388,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -1.38,
-      "actual_dir": "bear"
+      "actual_move": -1.42,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -1.38,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-07",
+      "verified_against": "2026-10-08",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-09",
@@ -909,11 +1416,20 @@
       "vix": 15.41,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.51,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-10-13"
+      "correct": false,
+      "actual_move": -0.02,
+      "actual_dir": "neutral",
+      "verified_against": "2026-10-09",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.51,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-10-13"
+      },
+      "base_date": "2026-10-08",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-12",
@@ -930,8 +1446,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -2.56,
-      "actual_dir": "bear"
+      "actual_move": -1.82,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -2.56,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-09",
+      "verified_against": "2026-10-13",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-13",
@@ -947,9 +1474,20 @@
       "vix": 15.21,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 0.99,
-      "actual_dir": "bull"
+      "correct": true,
+      "actual_move": -1.82,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.99,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-09",
+      "verified_against": "2026-10-13",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-14",
@@ -966,8 +1504,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -0.23,
-      "actual_dir": "neutral"
+      "actual_move": -0.05,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": true,
+        "actual_move": -0.23,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-13",
+      "verified_against": "2026-10-14",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-15",
@@ -983,9 +1532,20 @@
       "vix": 16.87,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": -0.05,
-      "actual_dir": "neutral"
+      "correct": true,
+      "actual_move": -4.9,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.05,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-14",
+      "verified_against": "2026-10-15",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-16",
@@ -1002,10 +1562,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -4.82,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-10-20"
+      "actual_move": 1.39,
+      "actual_dir": "bull",
+      "verified_against": "2026-10-16",
+      "legacy": {
+        "correct": false,
+        "actual_move": -4.82,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-10-20"
+      },
+      "base_date": "2026-10-15",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-19",
@@ -1022,8 +1591,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -1.22,
-      "actual_dir": "bear"
+      "actual_move": -0.62,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.22,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-16",
+      "verified_against": "2026-10-19",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-20",
@@ -1039,9 +1619,20 @@
       "vix": 18.44,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.6,
-      "actual_dir": "bull"
+      "correct": false,
+      "actual_move": -1.3,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.6,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-19",
+      "verified_against": "2026-10-20",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-21",
@@ -1058,8 +1649,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -1.3,
-      "actual_dir": "bear"
+      "actual_move": 0.85,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -1.3,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-20",
+      "verified_against": "2026-10-21",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-22",
@@ -1076,8 +1678,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.85,
-      "actual_dir": "bull"
+      "actual_move": -2.65,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.85,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-21",
+      "verified_against": "2026-10-22",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-23",
@@ -1094,10 +1707,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -2.0,
+      "actual_move": -0.34,
       "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-10-27"
+      "verified_against": "2026-10-23",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.0,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-10-27"
+      },
+      "base_date": "2026-10-22",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-26",
@@ -1113,9 +1735,20 @@
       "vix": 19.45,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 0.98,
-      "actual_dir": "bull"
+      "correct": true,
+      "actual_move": -0.8,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.98,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-23",
+      "verified_against": "2026-10-26",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-27",
@@ -1132,8 +1765,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 1.19,
-      "actual_dir": "bull"
+      "actual_move": 1.73,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 1.19,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-26",
+      "verified_against": "2026-10-27",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-28",
@@ -1150,8 +1794,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 0.88,
-      "actual_dir": "bull"
+      "actual_move": 1.08,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.88,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-27",
+      "verified_against": "2026-10-28",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-29",
@@ -1168,8 +1823,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -1.96,
-      "actual_dir": "bear"
+      "actual_move": 1.1,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -1.96,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-28",
+      "verified_against": "2026-10-29",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-10-30",
@@ -1186,10 +1852,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -0.44,
+      "actual_move": -2.12,
       "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-11-02"
+      "verified_against": "2026-10-30",
+      "legacy": {
+        "correct": true,
+        "actual_move": -0.44,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-11-02"
+      },
+      "base_date": "2026-10-29",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-02",
@@ -1205,9 +1880,20 @@
       "vix": 19.42,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": -0.12,
-      "actual_dir": "neutral"
+      "correct": true,
+      "actual_move": -0.33,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -0.12,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-10-30",
+      "verified_against": "2026-11-02",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-03",
@@ -1224,8 +1910,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -2.2,
-      "actual_dir": "bear"
+      "actual_move": -1.42,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.2,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-02",
+      "verified_against": "2026-11-04",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-04",
@@ -1241,9 +1938,20 @@
       "vix": 20.83,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.11,
-      "actual_dir": "neutral"
+      "correct": false,
+      "actual_move": -1.42,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.11,
+        "actual_dir": "neutral",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-02",
+      "verified_against": "2026-11-04",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-05",
@@ -1260,8 +1968,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -7.99,
-      "actual_dir": "bear"
+      "actual_move": -1.79,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": -7.99,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-04",
+      "verified_against": "2026-11-05",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-06",
@@ -1277,11 +1996,20 @@
       "vix": 28.18,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 3.01,
-      "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-11-09"
+      "correct": true,
+      "actual_move": -5.96,
+      "actual_dir": "bear",
+      "verified_against": "2026-11-06",
+      "legacy": {
+        "correct": false,
+        "actual_move": 3.01,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-11-09"
+      },
+      "base_date": "2026-11-05",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-09",
@@ -1298,8 +2026,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 2.62,
-      "actual_dir": "bull"
+      "actual_move": 2.33,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 2.62,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-06",
+      "verified_against": "2026-11-09",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-10",
@@ -1316,8 +2055,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 1.22,
-      "actual_dir": "bull"
+      "actual_move": 2.87,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 1.22,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-09",
+      "verified_against": "2026-11-10",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-11",
@@ -1334,8 +2084,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 1.5,
-      "actual_dir": "bull"
+      "actual_move": 1.31,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.5,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-10",
+      "verified_against": "2026-11-11",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-12",
@@ -1351,9 +2112,20 @@
       "vix": 17.49,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": 0.4,
-      "actual_dir": "bull"
+      "correct": false,
+      "actual_move": -0.7,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": 0.4,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-11",
+      "verified_against": "2026-11-12",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-13",
@@ -1369,11 +2141,20 @@
       "vix": 18.7,
       "confidence": null,
       "verified": true,
-      "correct": true,
-      "actual_move": -1.86,
-      "actual_dir": "bear",
-      "verified_by": "backfill",
-      "verified_against": "2026-11-16"
+      "correct": false,
+      "actual_move": 0.53,
+      "actual_dir": "bull",
+      "verified_against": "2026-11-13",
+      "legacy": {
+        "correct": true,
+        "actual_move": -1.86,
+        "actual_dir": "bear",
+        "verified_by": "backfill",
+        "verified_against": "2026-11-16"
+      },
+      "base_date": "2026-11-12",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-16",
@@ -1390,8 +2171,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -2.76,
-      "actual_dir": "bear"
+      "actual_move": -2.42,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -2.76,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-13",
+      "verified_against": "2026-11-16",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-17",
@@ -1408,8 +2200,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": -0.61,
-      "actual_dir": "bear"
+      "actual_move": -1.34,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": true,
+        "actual_move": -0.61,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-16",
+      "verified_against": "2026-11-17",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-18",
@@ -1426,8 +2229,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.78,
-      "actual_dir": "bull"
+      "actual_move": 0.28,
+      "actual_dir": "neutral",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.78,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-17",
+      "verified_against": "2026-11-18",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-19",
@@ -1444,8 +2258,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": -4.03,
-      "actual_dir": "bear"
+      "actual_move": 0.71,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -4.03,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-18",
+      "verified_against": "2026-11-19",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-20",
@@ -1461,11 +2286,20 @@
       "vix": 28.44,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 3.58,
-      "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-11-24"
+      "correct": true,
+      "actual_move": -5.06,
+      "actual_dir": "bear",
+      "verified_against": "2026-11-20",
+      "legacy": {
+        "correct": false,
+        "actual_move": 3.58,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-11-24"
+      },
+      "base_date": "2026-11-19",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-23",
@@ -1482,8 +2316,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 4.14,
-      "actual_dir": "bull"
+      "actual_move": 3.91,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 4.14,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-20",
+      "verified_against": "2026-11-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-24",
@@ -1499,9 +2344,20 @@
       "vix": 26.62,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": -3.11,
-      "actual_dir": "bear"
+      "correct": true,
+      "actual_move": 3.91,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": -3.11,
+        "actual_dir": "bear",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-20",
+      "verified_against": "2026-11-24",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-25",
@@ -1517,9 +2373,20 @@
       "vix": 26.36,
       "confidence": null,
       "verified": true,
-      "correct": false,
-      "actual_move": 1.66,
-      "actual_dir": "bull"
+      "correct": true,
+      "actual_move": -2.78,
+      "actual_dir": "bear",
+      "legacy": {
+        "correct": false,
+        "actual_move": 1.66,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-24",
+      "verified_against": "2026-11-25",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-26",
@@ -1536,8 +2403,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 0.49,
-      "actual_dir": "bull"
+      "actual_move": 0.86,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": false,
+        "actual_move": 0.49,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-25",
+      "verified_against": "2026-11-26",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-27",
@@ -1554,10 +2432,19 @@
       "confidence": null,
       "verified": true,
       "correct": false,
-      "actual_move": 2.22,
+      "actual_move": 2.11,
       "actual_dir": "bull",
-      "verified_by": "backfill",
-      "verified_against": "2026-11-30"
+      "verified_against": "2026-11-27",
+      "legacy": {
+        "correct": false,
+        "actual_move": 2.22,
+        "actual_dir": "bull",
+        "verified_by": "backfill",
+        "verified_against": "2026-11-30"
+      },
+      "base_date": "2026-11-26",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-11-30",
@@ -1574,8 +2461,19 @@
       "confidence": null,
       "verified": true,
       "correct": true,
-      "actual_move": 1.5,
-      "actual_dir": "bull"
+      "actual_move": 2.32,
+      "actual_dir": "bull",
+      "legacy": {
+        "correct": true,
+        "actual_move": 1.5,
+        "actual_dir": "bull",
+        "verified_by": null,
+        "verified_against": null
+      },
+      "base_date": "2026-11-27",
+      "verified_against": "2026-11-30",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-12-01",
@@ -1590,9 +2488,14 @@
       "usdjpy": 159.75,
       "vix": 21.27,
       "confidence": null,
-      "verified": false,
-      "correct": null,
-      "actual_move": null
+      "verified": true,
+      "correct": false,
+      "actual_move": 0.47,
+      "actual_dir": "bull",
+      "base_date": "2026-11-30",
+      "verified_against": "2026-12-01",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-12-03",
@@ -1610,6 +2513,24 @@
       "verified": false,
       "correct": null,
       "actual_move": null
+    },
+    {
+      "date": "2026-12-04",
+      "direction": "neutral",
+      "score": 3.69,
+      "adj_score": 3.69,
+      "conf_rank": null,
+      "conf_win_rate": null,
+      "fg": 46.9,
+      "nikkei": 60632.7305,
+      "sp500": 7405.9399,
+      "usdjpy": 160.866,
+      "vix": 18.6,
+      "confidence": null,
+      "verified": false,
+      "correct": null,
+      "actual_move": null,
+      "recorded_at": "2026-12-04T06:06+09:00"
     }
   ],
   "accuracy": {}
