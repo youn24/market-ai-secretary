@@ -1551,9 +1551,16 @@ def run(mode: str):
         if ng:
             logger.warning(f"⚠️ データ取得できず: {', '.join(ng)}")
         _module_status = _modules
+        # 失敗理由（reasonキーを持つモジュールのみ）。last_run_report.json に積めるよう保持する
+        # （ログが認証なしで読めない環境でも、次回の点検で一次原因まで追えるようにする）
+        _module_reasons = {
+            "PTS夜間": (pts or {}).get("reason"),
+            "政策金利": (policy or {}).get("reason"),
+        }
     except Exception:
         logger.debug(traceback.format_exc())
         _module_status = []
+        _module_reasons = {}
 
     # Step DIAG: 自己診断（成果物が本当に届いているかをシステム自身が点検する）
     try:
@@ -1569,7 +1576,8 @@ def run(mode: str):
     try:
         from src.run_recorder import record as _rec3, save as _save_rec
         for _n, _v in (_module_status or []):
-            _rec3(_n, ok=bool(_v))
+            _detail = "" if _v else (_module_reasons.get(_n) or "")
+            _rec3(_n, ok=bool(_v), detail=_detail)
         _save_rec(mode=mode)
     except Exception:
         logger.debug(traceback.format_exc())

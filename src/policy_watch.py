@@ -129,10 +129,14 @@ def run() -> dict:
         logger.error(f"政策金利ウォッチエラー: {type(e).__name__}: {e}")
         logger.debug(traceback.format_exc())
         fed = boj = None
+        _fetch_reason = f"{type(e).__name__}: {str(e)[:150]}"
+    else:
+        _fetch_reason = None
 
     if not fed and not boj:
-        logger.error("政策金利: FRB・日銀とも取得できませんでした（FRED接続不可の可能性）")
-        return {"available": False, "events": []}
+        reason = _fetch_reason or "FRB・日銀とも取得できませんでした（FRED接続不可の可能性）"
+        logger.error(f"政策金利: FRB・日銀とも取得できませんでした（{reason}）")
+        return {"available": False, "events": [], "reason": reason}
 
     st = _load_state()
     events = []

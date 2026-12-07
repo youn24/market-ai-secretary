@@ -128,15 +128,18 @@ def run(*_args, **_kwargs) -> dict:
             time.sleep(1.0)  # サイトへの負荷配慮
 
         if not result["up"] and not result["down"]:
-            logger.warning("PTS: データ取得できず → " + " ／ ".join(why or ["理由不明"]))
+            reason = " ／ ".join(why or ["理由不明"])
+            logger.warning("PTS: データ取得できず → " + reason)
+            result["reason"] = reason
             return result
 
         result["available"] = True
         result["telegram_block"] = _build_telegram_block(result)
         logger.info(f"✅ PTS取得完了（急騰{len(result['up'])}件・急落{len(result['down'])}件）")
         return result
-    except Exception:
+    except Exception as e:
         logger.error("PTSエラー", exc_info=True)
+        result["reason"] = f"{type(e).__name__}: {str(e)[:150]}"
         return result
 
 
