@@ -1,32 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-07-03",
-      "direction": "bear",
-      "score": -4.22,
-      "fg": 31.4,
-      "nikkei": 70474.9609,
-      "sp500": 7483.2402,
-      "usdjpy": 161.303,
-      "vix": 16.15,
-      "confidence": null,
-      "verified": true,
-      "correct": false,
-      "actual_move": 1.47,
-      "actual_dir": "bull",
-      "verified_against": "2026-07-03",
-      "legacy": {
-        "correct": true,
-        "actual_move": -1.05,
-        "actual_dir": "bear",
-        "verified_by": "backfill",
-        "verified_against": "2026-07-06"
-      },
-      "base_date": "2026-07-02",
-      "late": null,
-      "scoring": "close_v1"
-    },
-    {
       "date": "2026-07-07",
       "direction": "bull",
       "score": 6.83,
@@ -2510,9 +2484,14 @@
       "usdjpy": 160.904,
       "vix": 18.73,
       "confidence": null,
-      "verified": false,
-      "correct": null,
-      "actual_move": null
+      "verified": true,
+      "correct": false,
+      "actual_move": 1.61,
+      "actual_dir": "bull",
+      "base_date": "2026-12-02",
+      "verified_against": "2026-12-03",
+      "late": null,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-12-04",
@@ -2527,10 +2506,33 @@
       "usdjpy": 160.866,
       "vix": 18.6,
       "confidence": null,
+      "verified": true,
+      "correct": false,
+      "actual_move": -2.7,
+      "recorded_at": "2026-12-04T06:06+09:00",
+      "actual_dir": "bear",
+      "base_date": "2026-12-03",
+      "verified_against": "2026-12-04",
+      "late": false,
+      "scoring": "close_v1"
+    },
+    {
+      "date": "2026-12-07",
+      "direction": "bear",
+      "score": -26.0,
+      "adj_score": -26.0,
+      "conf_rank": "S",
+      "conf_win_rate": 82.9,
+      "fg": 39.8,
+      "nikkei": 59961.2812,
+      "sp500": 7297.0698,
+      "usdjpy": 160.918,
+      "vix": 21.67,
+      "confidence": null,
       "verified": false,
       "correct": null,
       "actual_move": null,
-      "recorded_at": "2026-12-04T06:06+09:00"
+      "recorded_at": "2026-12-07T11:44+09:00"
     }
   ],
   "accuracy": {}

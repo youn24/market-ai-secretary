@@ -1,29 +1,37 @@
 {
- "saved_at": "2026-11-30",
+ "saved_at": "2026-12-07",
  "events": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-09",
    "time": "",
-   "event": "米雇用統計（夜・原則第1金曜）",
+   "event": "FOMC結果発表（日本時間は翌朝未明）",
+   "country": "",
+   "importance": "high",
+   "category": "FRB"
+  },
+  {
+   "date": "2026-12-09",
+   "time": "",
+   "event": "🌑 新月（19:42）",
+   "country": "",
+   "importance": "low",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "",
+   "event": "メジャーSQ",
    "country": "",
    "importance": "high",
    "category": "指標"
   },
   {
-   "date": "2026-12-04",
-   "time": "",
-   "event": "11月米雇用統計（非農業部門雇用者数・失業率）（22:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-04",
-   "time": "",
-   "event": "11月カナダ雇用統計（22:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
+   "date": "2026-12-09",
+   "time": "19:42",
+   "country": "world",
+   "category": "天体",
+   "importance": "low",
+   "event": "🌑 新月"
   }
  ],
  "upcoming_earnings": [
@@ -31,7 +39,7 @@
    "date": "2027-01-14",
    "code": "9983",
    "name": "ファーストリテイリング",
-   "rev_avg": 1168224988400
+   "rev_avg": 1167737490330
   }
  ]
 }
