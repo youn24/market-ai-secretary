@@ -11,6 +11,7 @@ FRB（米）と日銀の政策金利について「今いくらか」だけで�
 run() → {"available", "fed": {...}, "boj": {...}, "events": [...], "telegram_block"}
 """
 import json
+import os
 import traceback
 from datetime import datetime
 from src.utils import setup_logger, get_jst_now, BASE_DIR
@@ -134,7 +135,16 @@ def run() -> dict:
         _fetch_reason = None
 
     if not fed and not boj:
-        reason = _fetch_reason or "FRB・日銀とも取得できませんでした（FRED接続不可の可能性）"
+        # ⚠️ 2026-12-08判明: CIのログを直接確認すると FRED_API_KEY が空で渡っており、
+        # 公式APIを使えずCSV口（タイムアウトしやすい）に落ちて失敗していた。
+        # 以前はここが常に汎用文言になり、本当の原因（鍵の未設定）が
+        # last_run_report.json にも出てこなかった（原因調査にログの手動確認が必要だった）。
+        if _fetch_reason:
+            reason = _fetch_reason
+        elif not (os.getenv("FRED_API_KEY") or "").strip():
+            reason = "FRED_API_KEYが未設定（GitHub SecretsにFRED_API_KEYの登録が必要）"
+        else:
+            reason = "FRED接続不可（CSV口のタイムアウトの可能性）"
         logger.error(f"政策金利: FRB・日銀とも取得できませんでした（{reason}）")
         return {"available": False, "events": [], "reason": reason}
 
