@@ -2,13 +2,13 @@
  "fg": {
   "idx": 1,
   "name": "恐怖",
-  "value": 32.0,
+  "value": 30.6,
   "streak": 0
  },
  "vix": {
   "idx": 2,
   "name": "警戒",
-  "value": 23.26,
+  "value": 21.83,
   "streak": 0
  }
 }
