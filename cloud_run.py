@@ -1556,6 +1556,7 @@ def run(mode: str):
         _module_reasons = {
             "PTS夜間": (pts or {}).get("reason"),
             "政策金利": (policy or {}).get("reason"),
+            "要因分析": (market_driver or {}).get("reason"),
         }
     except Exception:
         logger.debug(traceback.format_exc())

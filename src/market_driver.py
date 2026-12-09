@@ -110,7 +110,8 @@ def run(prices: dict = None, news: list = None,
     movers = _movers(prices)
     if not movers:
         logger.info("市場要因分析: 大きな変動なし（分析はスキップ）")
-        return {"available": False, "drivers": []}
+        return {"available": False, "drivers": [],
+                "reason": "大きな変動なし（意図的スキップ・失敗ではない）"}
 
     key_events = _key_events(news)
     headlines = _relevant_news(news)
