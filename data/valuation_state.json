@@ -1,22 +1,7 @@
 {
- "per": {
-  "zone": 2,
-  "name": "標準",
-  "value": 15.34
- },
- "pbr": {
-  "zone": 3,
-  "name": "高評価",
-  "value": 1.78
- },
  "dividend_yield": {
   "zone": 2,
   "name": "妙味あり",
-  "value": 2.68
- },
- "spread": {
-  "zone": 2,
-  "name": "株が割安",
-  "value": 4.53
+  "value": 2.635
  }
 }

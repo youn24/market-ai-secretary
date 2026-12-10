@@ -2,25 +2,65 @@
  "saved_at": "2026-12-07",
  "events": [
   {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "time": "",
-   "event": "FOMC結果発表（日本時間は翌朝未明）",
+   "event": "欧州中央銀行（ECB）政策金利発表（21:15）",
    "country": "",
    "importance": "high",
-   "category": "FRB"
+   "category": "指標"
   },
   {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "time": "",
-   "event": "🌑 新月（19:42）",
+   "event": "ECBラガルド総裁 記者会見（21:45）",
    "country": "",
-   "importance": "low",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "",
+   "event": "新規失業保険申請件数（22:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-10",
+   "time": "",
+   "event": "10月月次GDP（16:00）",
+   "country": "",
+   "importance": "medium",
    "category": "指標"
   },
   {
    "date": "2026-12-11",
    "time": "",
    "event": "メジャーSQ",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "",
+   "event": "日銀短観（12月調査・全国企業短期経済観測）（08:50）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "",
+   "event": "11月米生産者物価指数（PPI）（22:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-11",
+   "time": "",
+   "event": "12月ミシガン大学消費者態度指数（速報値）（24:00）",
    "country": "",
    "importance": "high",
    "category": "指標"
@@ -39,7 +79,7 @@
    "date": "2027-01-14",
    "code": "9983",
    "name": "ファーストリテイリング",
-   "rev_avg": 1167737490330
+   "rev_avg": 1168234492750
   }
  ]
 }
