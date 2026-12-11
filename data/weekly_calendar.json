@@ -2,38 +2,6 @@
  "saved_at": "2026-12-07",
  "events": [
   {
-   "date": "2026-12-10",
-   "time": "",
-   "event": "欧州中央銀行（ECB）政策金利発表（21:15）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "",
-   "event": "ECBラガルド総裁 記者会見（21:45）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "",
-   "event": "新規失業保険申請件数（22:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-10",
-   "time": "",
-   "event": "10月月次GDP（16:00）",
-   "country": "",
-   "importance": "medium",
-   "category": "指標"
-  },
-  {
    "date": "2026-12-11",
    "time": "",
    "event": "メジャーSQ",
@@ -80,6 +48,12 @@
    "code": "9983",
    "name": "ファーストリテイリング",
    "rev_avg": 1168234492750
+  },
+  {
+   "date": "2027-01-25",
+   "code": "6954",
+   "name": "ファナック",
+   "rev_avg": 265528749599
   }
  ]
 }
