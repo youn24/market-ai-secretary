@@ -163,7 +163,9 @@ def run(*_args, **_kwargs) -> dict:
                     quotes.append(q)
 
         if not quotes:
-            logger.info("米国時間外: 時間外データなし（通常取引中 or 週末）")
+            reason = f"監視{len(WATCHLIST)}銘柄中 時間外データ取得0件（通常取引中/週末、またはyfinance取得失敗）"
+            logger.info(f"米国時間外: {reason}")
+            result["reason"] = reason
             return result
 
         # 大きく動いた順（絶対値）
@@ -190,9 +192,10 @@ def run(*_args, **_kwargs) -> dict:
         result["telegram_block"] = _build_telegram_block(movers, result["session_label"])
         logger.info(f"✅ 米国時間外: {len(movers)}銘柄が大きく変動")
         return result
-    except Exception:
-        logger.error("米国時間外エラー")
+    except Exception as e:
+        logger.error(f"米国時間外エラー: {type(e).__name__}: {e}")
         logger.debug(traceback.format_exc())
+        result["reason"] = f"{type(e).__name__}: {e}"
         return result
 
 

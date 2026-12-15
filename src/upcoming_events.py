@@ -92,7 +92,9 @@ def _calendar_events(today: date, horizon: int) -> list[dict]:
 
 def run(horizon: int = 10, max_events: int = 8) -> dict:
     today = get_jst_now().date()
-    events = _builtin_events(today, horizon) + _calendar_events(today, horizon)
+    builtin_events = _builtin_events(today, horizon)
+    calendar_events = _calendar_events(today, horizon)
+    events = builtin_events + calendar_events
 
     # 重複除去（同日・類似ラベル）＋ high優先・日付順
     seen, uniq = set(), []
@@ -107,7 +109,9 @@ def run(horizon: int = 10, max_events: int = 8) -> dict:
     picked = sorted((highs + rest)[:max_events], key=lambda x: x["date"])
 
     if not picked:
-        return {"available": False, "events": []}
+        reason = (f"確定計算イベント・週次カレンダーとも{horizon}日以内に該当なし"
+                  f"（builtin={len(builtin_events)}件 calendar={len(calendar_events)}件）")
+        return {"available": False, "events": [], "reason": reason}
 
     lines = ["📅 *今後の注目イベント*"]
     for e in picked:
