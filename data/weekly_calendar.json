@@ -1,6 +1,71 @@
 {
  "saved_at": "2026-12-14",
- "events": [],
+ "events": [
+  {
+   "date": "2026-12-17",
+   "time": "",
+   "event": "豪・雇用統計 (11月)（09:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "",
+   "event": "欧州中央銀行（ECB）政策金利発表（17:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "",
+   "event": "ラガルドECB総裁 記者会見（18:15）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "",
+   "event": "英中銀（BOE）政策金利発表（21:00）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-17",
+   "time": "",
+   "event": "米・フィラデルフィア連銀製造業景況指数 (12月)（22:30）",
+   "country": "",
+   "importance": "medium",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "event": "日本銀行 金融政策決定会合 政策金利発表（未定）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "event": "植田日銀総裁 記者会見（15:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-18",
+   "time": "",
+   "event": "加・小売売上高 (10月)（22:30）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  }
+ ],
  "upcoming_earnings": [
   {
    "date": "2027-01-14",
@@ -30,19 +95,13 @@
    "date": "2027-01-28",
    "code": "6501",
    "name": "日立製作所",
-   "rev_avg": 2981309295000
+   "rev_avg": 2996309295000
   },
   {
    "date": "2027-01-28",
    "code": "285A",
    "name": "キオクシア",
    "rev_avg": 2574375799350
-  },
-  {
-   "date": "2027-01-28",
-   "code": "9202",
-   "name": "ANAホールディングス",
-   "rev_avg": 764161029350
   },
   {
    "date": "2027-01-28",
