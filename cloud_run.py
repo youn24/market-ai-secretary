@@ -982,8 +982,9 @@ def run(mode: str):
         if kabudragon.get("available"):
             _n_kd = sum(1 for v in kabudragon.get("rankings", {}).values() if v.get("items"))
             logger.info(f"✅ 株ドラゴン: {_n_kd}ランキング取得")
-    except Exception:
-        logger.error("株ドラゴンエラー"); logger.debug(traceback.format_exc())
+    except Exception as e:
+        logger.error(f"株ドラゴンエラー: {type(e).__name__}: {e}")
+        logger.debug(traceback.format_exc())
 
     # Step STW: 米国個人投資家の感情（Stocktwits・Gemini不使用）
     #   投稿者自身がBullish/Bearishタグを付けるため推測不要。
@@ -1559,6 +1560,7 @@ def run(mode: str):
             "要因分析": (market_driver or {}).get("reason"),
             "米時間外": (us_ah or {}).get("reason"),
             "今後のイベント": (upcoming or {}).get("reason"),
+            "株ドラゴン": (kabudragon or {}).get("reason"),
         }
     except Exception:
         logger.debug(traceback.format_exc())

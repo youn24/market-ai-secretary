@@ -95,47 +95,62 @@ def _parse_ranking(html: str) -> list[dict]:
     return items
 
 
-def _fetch_ranking(key: str) -> list[dict]:
+def _fetch_ranking(key: str) -> tuple[list[dict], str | None]:
+    """ランキング1件を取得。戻り値: (items, 失敗理由 or None)"""
     try:
         r = requests.get(BASE_URL.format(key=key), headers=HEADERS, timeout=15)
         if r.status_code != 200:
-            logger.warning(f"株ドラゴン {key}: status={r.status_code}")
-            return []
+            why = f"{key}: HTTP {r.status_code}"
+            logger.warning(f"株ドラゴン {why}")
+            return [], why
         r.encoding = r.apparent_encoding
-        return _parse_ranking(r.text)
-    except Exception:
-        logger.debug(traceback.format_exc())
-        return []
+        items = _parse_ranking(r.text)
+        if not items:
+            why = f"{key}: 0件（ページ構造が変わった可能性）"
+            logger.warning(f"株ドラゴン {why}")
+            return [], why
+        return items, None
+    except Exception as e:
+        why = f"{key}: {type(e).__name__}: {str(e)[:150]}"
+        logger.warning(f"株ドラゴン {why}")
+        return [], why
 
 
 def run(*_args, **_kwargs) -> dict:
     """
     株ドラゴンのランキングを取得。
-    返り値: {available, rankings: {key: {label, icon, note, items}}, telegram_block}
+    返り値: {available, rankings: {key: {label, icon, note, items}}, telegram_block, reason}
     """
     result = {"available": False, "rankings": {}}
     try:
         got = 0
+        reasons = []
         for key, label, icon, note in RANKINGS:
-            items = _fetch_ranking(key)
+            items, why = _fetch_ranking(key)
             result["rankings"][key] = {
                 "label": label, "icon": icon, "note": note, "items": items,
             }
             if items:
                 got += 1
+            elif why:
+                reasons.append(why)
             time.sleep(1.0)  # サイトへの負荷配慮
 
         if got == 0:
-            logger.warning("株ドラゴン: 全ランキング取得失敗")
+            reason = " ／ ".join(reasons) if reasons else "理由不明"
+            logger.warning("株ドラゴン: 全ランキング取得失敗 → " + reason)
+            result["reason"] = reason
             return result
 
         result["available"] = True
         result["telegram_block"] = _build_telegram_block(result["rankings"])
         logger.info(f"✅ 株ドラゴン取得完了（{got}/{len(RANKINGS)}ランキング）")
         return result
-    except Exception:
-        logger.error("株ドラゴンエラー")
+    except Exception as e:
+        reason = f"{type(e).__name__}: {str(e)[:150]}"
+        logger.error(f"株ドラゴンエラー: {reason}")
         logger.debug(traceback.format_exc())
+        result["reason"] = reason
         return result
 
 
