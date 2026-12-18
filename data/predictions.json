@@ -1,32 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-07-16",
-      "direction": "neutral",
-      "score": 2.65,
-      "fg": 46.3,
-      "nikkei": 67743.5,
-      "sp500": 7572.3999,
-      "usdjpy": 162.089,
-      "vix": 15.67,
-      "confidence": null,
-      "verified": true,
-      "correct": false,
-      "actual_move": -2.79,
-      "actual_dir": "bear",
-      "legacy": {
-        "correct": false,
-        "actual_move": 1.49,
-        "actual_dir": "bull",
-        "verified_by": null,
-        "verified_against": null
-      },
-      "base_date": "2026-07-15",
-      "verified_against": "2026-07-16",
-      "late": null,
-      "scoring": "close_v1"
-    },
-    {
       "date": "2026-07-17",
       "direction": "bear",
       "score": -12.06,
@@ -2485,10 +2459,15 @@
       "usdjpy": 161.95,
       "vix": 25.53,
       "confidence": null,
-      "verified": false,
-      "correct": null,
-      "actual_move": null,
-      "recorded_at": "2026-12-16T00:37+09:00"
+      "verified": true,
+      "correct": false,
+      "actual_move": -0.28,
+      "recorded_at": "2026-12-16T00:37+09:00",
+      "actual_dir": "neutral",
+      "base_date": "2026-12-15",
+      "verified_against": "2026-12-16",
+      "late": false,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-12-17",
@@ -2507,6 +2486,24 @@
       "correct": null,
       "actual_move": null,
       "recorded_at": "2026-12-17T10:55+09:00"
+    },
+    {
+      "date": "2026-12-18",
+      "direction": "bull",
+      "score": 28.3,
+      "adj_score": 26.8,
+      "conf_rank": "S",
+      "conf_win_rate": 86.7,
+      "fg": 32.0,
+      "nikkei": 60725.5898,
+      "sp500": 7196.6001,
+      "usdjpy": 161.521,
+      "vix": 20.38,
+      "confidence": null,
+      "verified": false,
+      "correct": null,
+      "actual_move": null,
+      "recorded_at": "2026-12-18T09:51+09:00"
     }
   ],
   "accuracy": {}

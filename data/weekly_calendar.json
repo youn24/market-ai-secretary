@@ -2,46 +2,6 @@
  "saved_at": "2026-12-14",
  "events": [
   {
-   "date": "2026-12-17",
-   "time": "",
-   "event": "豪・雇用統計 (11月)（09:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "",
-   "event": "欧州中央銀行（ECB）政策金利発表（17:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "",
-   "event": "ラガルドECB総裁 記者会見（18:15）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "",
-   "event": "英中銀（BOE）政策金利発表（21:00）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-17",
-   "time": "",
-   "event": "米・フィラデルフィア連銀製造業景況指数 (12月)（22:30）",
-   "country": "",
-   "importance": "medium",
-   "category": "指標"
-  },
-  {
    "date": "2026-12-18",
    "time": "",
    "event": "日本銀行 金融政策決定会合 政策金利発表（未定）",
@@ -108,6 +68,12 @@
    "code": "4661",
    "name": "オリエンタルランド",
    "rev_avg": 233501250000
+  },
+  {
+   "date": "2027-02-01",
+   "code": "6762",
+   "name": "TDK",
+   "rev_avg": 777157780000
   }
  ]
 }
