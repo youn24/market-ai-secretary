@@ -1,32 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-07-17",
-      "direction": "bear",
-      "score": -12.06,
-      "fg": 41.7,
-      "nikkei": 68751.5078,
-      "sp500": 7533.77,
-      "usdjpy": 162.357,
-      "vix": 16.73,
-      "confidence": null,
-      "verified": true,
-      "correct": true,
-      "actual_move": -4.03,
-      "actual_dir": "bear",
-      "verified_against": "2026-07-17",
-      "legacy": {
-        "correct": true,
-        "actual_move": -3.66,
-        "actual_dir": "bear",
-        "verified_by": "backfill",
-        "verified_against": "2026-07-21"
-      },
-      "base_date": "2026-07-16",
-      "late": null,
-      "scoring": "close_v1"
-    },
-    {
       "date": "2026-07-21",
       "direction": "neutral",
       "score": 1.73,
@@ -2482,10 +2456,15 @@
       "usdjpy": 162.049,
       "vix": 23.77,
       "confidence": null,
-      "verified": false,
-      "correct": null,
-      "actual_move": null,
-      "recorded_at": "2026-12-17T10:55+09:00"
+      "verified": true,
+      "correct": true,
+      "actual_move": 2.99,
+      "recorded_at": "2026-12-17T10:55+09:00",
+      "actual_dir": "bull",
+      "base_date": "2026-12-16",
+      "verified_against": "2026-12-17",
+      "late": true,
+      "scoring": "close_v1"
     },
     {
       "date": "2026-12-18",
@@ -2500,10 +2479,33 @@
       "usdjpy": 161.521,
       "vix": 20.38,
       "confidence": null,
+      "verified": true,
+      "correct": true,
+      "actual_move": 1.2,
+      "recorded_at": "2026-12-18T09:51+09:00",
+      "actual_dir": "bull",
+      "base_date": "2026-12-17",
+      "verified_against": "2026-12-18",
+      "late": true,
+      "scoring": "close_v1"
+    },
+    {
+      "date": "2026-12-21",
+      "direction": "bull",
+      "score": 16.89,
+      "adj_score": 16.89,
+      "conf_rank": "S",
+      "conf_win_rate": 86.7,
+      "fg": 40.4,
+      "nikkei": 61186.4805,
+      "sp500": 7301.3301,
+      "usdjpy": 161.623,
+      "vix": 17.39,
+      "confidence": null,
       "verified": false,
       "correct": null,
       "actual_move": null,
-      "recorded_at": "2026-12-18T09:51+09:00"
+      "recorded_at": "2026-12-21T09:38+09:00"
     }
   ],
   "accuracy": {}
