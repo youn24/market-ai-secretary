@@ -4,9 +4,57 @@
   {
    "date": "2026-12-24",
    "time": "",
-   "event": "🌕 満月（コールドムーン）（14:04）",
+   "event": "日本銀行・金融政策決定会合における主な意見（12月開催分）（08:50）",
+   "country": "",
+   "importance": "medium",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "",
+   "event": "ドイツ市場・クリスマスイブのため短縮取引（または休場）（15:00）",
    "country": "",
    "importance": "low",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-24",
+   "time": "",
+   "event": "米国債券市場・株式市場（短縮取引・午後1時閉場）",
+   "country": "",
+   "importance": "medium",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "",
+   "event": "米国市場・クリスマス休日により休場",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "",
+   "event": "欧州市場（ユーロ圏）・クリスマス休日により休場",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "",
+   "event": "英国市場・クリスマス休日により休場（ボクシングデー前日）",
+   "country": "",
+   "importance": "high",
+   "category": "指標"
+  },
+  {
+   "date": "2026-12-25",
+   "time": "",
+   "event": "カナダ市場・クリスマス休日により休場",
+   "country": "",
+   "importance": "high",
    "category": "指標"
   },
   {

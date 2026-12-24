@@ -2,20 +2,20 @@
  "skew": {
   "zone": 3,
   "name": "強い警戒",
-  "value": 152.34
+  "value": 154.8
  },
  "vvix": {
-  "zone": 1,
-  "name": "標準",
-  "value": 87.35
+  "zone": 0,
+  "name": "安定",
+  "value": 81.53
  },
  "dxy": {
   "zone": 2,
   "name": "ドル高",
-  "value": 106.166
+  "value": 106.31
  },
  "sox": {
-  "value": 9662.6348,
-  "chg": -4.57
+  "value": 9831.2646,
+  "chg": 1.75
  }
 }
