@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="theme-color" content="#06080f">
+<title>市場AI秘書 — 2026-12-01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Sans JP','Outfit',sans-serif;
+  background:#06080f;
+  color:#f0f4ff;
+  font-size:14px;
+  line-height:1.65;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  position:relative;
+}
+
+/* ── プレミアム・タイポグラフィ ── */
+.num{font-family:'Outfit','Noto Sans JP',sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.5px;font-weight:800}
+.display{font-family:'Outfit','Noto Sans JP',sans-serif;letter-spacing:-.3px}
+.sect-title{font-family:'Outfit','Noto Sans JP',sans-serif;font-size:16px;font-weight:800;letter-spacing:.2px;color:#f0f4ff;display:flex;align-items:center;gap:7px;margin:0 2px 9px}
+.sect-title::before{content:"";width:4px;height:16px;border-radius:3px;background:linear-gradient(180deg,#b06eff,#00b4ff);display:inline-block}
+
+/* ── 動くオーロラ背景（固定・最背面）── */
+.aurora{
+  position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none;
+}
+.aurora::before,.aurora::after{
+  content:"";position:absolute;border-radius:50%;
+  filter:blur(70px);opacity:.30;mix-blend-mode:screen;
+}
+.aurora::before{
+  width:60vw;height:60vw;top:-15vw;left:-12vw;
+  background:radial-gradient(circle,#b06eff,transparent 65%);
+  animation:auroraA 22s ease-in-out infinite alternate;
+}
+.aurora::after{
+  width:55vw;height:55vw;top:25vh;right:-15vw;
+  background:radial-gradient(circle,#00b4ff,transparent 65%);
+  animation:auroraB 26s ease-in-out infinite alternate;
+}
+.aurora i{
+  position:absolute;width:45vw;height:45vw;bottom:-12vw;left:20vw;border-radius:50%;
+  filter:blur(80px);opacity:.18;mix-blend-mode:screen;
+  background:radial-gradient(circle,#00ff87,transparent 65%);
+  animation:auroraC 30s ease-in-out infinite alternate;
+}
+@keyframes auroraA{from{transform:translate(0,0) scale(1)}to{transform:translate(8vw,6vh) scale(1.15)}}
+@keyframes auroraB{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-7vw,-5vh) scale(.9)}}
+@keyframes auroraC{from{transform:translate(0,0) scale(1)}to{transform:translate(-6vw,-7vh) scale(1.2)}}
+@media(prefers-reduced-motion:reduce){
+  .aurora::before,.aurora::after,.aurora i{animation:none}
+}
+
+/* グラスカード */
+.glass{
+  background:linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.025));
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.10);
+  border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 30px rgba(0,0,0,0.35);
+}
+.glass-sm{
+  background:linear-gradient(160deg,rgba(255,255,255,0.055),rgba(255,255,255,0.02));
+  border:1px solid rgba(255,255,255,0.09);
+  border-radius:13px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 16px rgba(0,0,0,0.28);
+}
+
+/* ネオングロー */
+.glow-green { box-shadow:0 0 20px rgba(0,255,135,.20), 0 0 60px rgba(0,255,135,.08); }
+.glow-red   { box-shadow:0 0 20px rgba(255,61,90,.20),  0 0 60px rgba(255,61,90,.08); }
+.glow-yellow{ box-shadow:0 0 20px rgba(255,200,55,.20), 0 0 60px rgba(255,200,55,.08); }
+
+/* ラベル共通 */
+.label{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;letter-spacing:1.7px;color:#5a6a85;text-transform:uppercase;margin-bottom:9px;font-family:'Outfit','Noto Sans JP',sans-serif;padding-bottom:5px;border-bottom:2px solid rgba(255,255,255,.06)}
+.label::before{content:'';width:4px;height:15px;border-radius:3px;background:currentColor;box-shadow:0 0 10px currentColor;opacity:.9}
+.cat-mkt{color:#7aa2ff;border-bottom-color:rgba(122,162,255,.28)}
+.cat-news{color:#35d6c6;border-bottom-color:rgba(53,214,198,.28)}
+.cat-ai{color:#b98cff;border-bottom-color:rgba(185,140,255,.28)}
+.cat-heat{color:#ff8a4c;border-bottom-color:rgba(255,138,76,.28)}
+.cat-cal{color:#4fd67a;border-bottom-color:rgba(79,214,122,.28)}
+.cat-stock{color:#ffc837;border-bottom-color:rgba(255,200,55,.28)}
+
+/* フェードイン */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to  {opacity:1;transform:translateY(0)}
+}
+.fade{animation:fadeUp .5s ease forwards;opacity:0}
+
+/* ティッカー */
+.ticker-wrap{position:sticky;top:0;z-index:100;background:#06080f;border-bottom:1px solid rgba(255,255,255,0.09)}
+
+/* スクロールバー非表示 */
+.scroll-x{overflow-x:auto;scrollbar-width:none}
+.scroll-x::-webkit-scrollbar{display:none}
+
+/* バッジ */
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;white-space:nowrap}
+
+/* シグナルバー */
+.sig-bar{height:3px;border-radius:2px;margin-top:4px}
+
+/* ニュースアイテム */
+.news-item{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09);display:flex;align-items:flex-start;gap:8px}
+.news-item:last-child{border-bottom:none}
+
+/* カレンダー */
+.cal-row{padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.09);display:flex;align-items:flex-start;gap:8px}
+.cal-row:last-child{border-bottom:none}
+
+/* デバイスの幅に合わせてmax-width */
+@media(min-width:540px){
+  .wrap{max-width:520px;margin:0 auto}
+}
+
+/* ── キャラクター（立体アバター＋しっぽ付き吹き出し） ── */
+.char-card{
+  display:flex;align-items:center;gap:11px;
+  margin-bottom:13px;overflow:visible;
+}
+.char-avatar{
+  flex-shrink:0;text-align:center;position:relative;z-index:3;
+}
+.char-sprite{
+  width:86px;height:86px;margin:0 auto;border-radius:50%;
+  background-repeat:no-repeat;background-size:400% 900%;
+  box-shadow:0 13px 24px rgba(0,0,0,.6), 0 3px 8px rgba(0,0,0,.5), 0 0 0 3px rgba(255,255,255,.10);
+}
+.char-ganesha .char-sprite{box-shadow:0 13px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),0 0 0 3px rgba(255,215,0,.30)}
+.char-otter   .char-sprite{box-shadow:0 13px 24px rgba(0,0,0,.6),0 3px 8px rgba(0,0,0,.5),0 0 0 3px rgba(196,149,106,.30)}
+.char-name-g{font-size:9.5px;font-weight:800;color:#FFD700;margin-top:6px;white-space:nowrap;text-shadow:0 1px 3px #000}
+.char-name-o{font-size:9.5px;font-weight:800;color:#C4956A;margin-top:6px;white-space:nowrap;text-shadow:0 1px 3px #000}
+.char-bubble,.char-bubble-r{
+  flex:1;min-width:0;position:relative;padding:12px 15px;border-radius:15px;
+}
+.char-bubble{
+  background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.30);border-bottom-left-radius:5px;
+}
+.char-bubble::before{
+  content:'';position:absolute;left:-9px;top:26px;width:0;height:0;
+  border-top:8px solid transparent;border-bottom:8px solid transparent;
+  border-right:10px solid rgba(255,215,0,.32);
+}
+.char-bubble-r{
+  background:rgba(196,149,106,.10);border:1px solid rgba(196,149,106,.30);border-bottom-right-radius:5px;
+}
+.char-bubble-r::after{
+  content:'';position:absolute;right:-9px;top:26px;width:0;height:0;
+  border-top:8px solid transparent;border-bottom:8px solid transparent;
+  border-left:10px solid rgba(196,149,106,.32);
+}
+.char-badge-g{
+  font-size:9px;font-weight:800;color:#FFD700;letter-spacing:.6px;
+  background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.28);
+  border-radius:10px;padding:2px 9px;display:inline-block;margin-bottom:6px;
+}
+.char-badge-o{
+  font-size:9px;font-weight:800;color:#C4956A;letter-spacing:.6px;
+  background:rgba(196,149,106,.12);border:1px solid rgba(196,149,106,.28);
+  border-radius:10px;padding:2px 9px;display:inline-block;margin-bottom:6px;
+}
+.char-text{font-size:11.5px;line-height:1.8;word-break:break-word}
+@media(max-width:400px){
+  .char-card{gap:8px}
+  .char-sprite{width:70px;height:70px}
+  .char-bubble::before,.char-bubble-r::after{display:none}
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── 動くオーロラ背景 ── -->
+<div class="aurora"><i></i></div>
+
+<!-- ── トップグラデーションライン ── -->
+<div style="height:3px;background:linear-gradient(90deg,#b06eff,#00b4ff,#00e5ff,#00ff87);background-size:300% 100%;animation:topbar 8s linear infinite"></div>
+<style>@keyframes topbar{0%{background-position:0% 0}100%{background-position:300% 0}}</style>
+
+<!-- ── ティッカーテープ（リアルタイム）── -->
+<div class="ticker-wrap">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {"symbols":[
+      {"proName":"TVC:NI225","title":"日経225"},{"proName":"FX:USDJPY","title":"ドル円"},
+      {"proName":"SP:SPX","title":"S&P500"},{"proName":"TVC:GOLD","title":"金"},
+      {"proName":"TVC:USOIL","title":"原油"},{"proName":"CBOE:VIX","title":"VIX"},
+      {"proName":"BITSTAMP:BTCUSD","title":"BTC"},{"proName":"FX:EURJPY","title":"EUR/JPY"}
+    ],"showSymbolLogo":false,"isTransparent":true,"displayMode":"adaptive","colorTheme":"dark","locale":"ja","width":"100%","height":44}
+    </script>
+  </div>
+</div>
+
+<!-- ── ヘッダー ── -->
+
+<div style="background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.09);padding:14px 16px">
+  <div class="wrap" style="display:flex;align-items:center;justify-content:space-between">
+    <div style="display:flex;align-items:center;gap:11px">
+      <div style="width:38px;height:38px;background:linear-gradient(135deg,#b06eff,#00b4ff);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:0 4px 14px #b06eff44">📊</div>
+      <div>
+        <div class="display" style="font-size:19px;font-weight:900;color:#f0f4ff;line-height:1.05">市場AI秘書</div>
+        <div style="font-size:11px;color:#5a6a85;margin-top:1px">2026-12-01</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:7px;background:#00ff8715;border:1px solid #00ff8740;border-radius:20px;padding:6px 13px">
+      <div style="width:8px;height:8px;border-radius:50%;background:#00ff87;box-shadow:0 0 8px #00ff87"></div>
+      <span style="font-size:13px;font-weight:800;color:#00ff87">やや強気</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── メインコンテンツ ── -->
+<div class="wrap" style="padding:12px 13px 36px" id="main">
+
+  <article style="margin-bottom:18px;background:#0a0d13;border:1px solid rgba(255,255,255,0.10);border-radius:16px;padding:20px 18px 22px"><div style="display:flex;align-items:center;gap:9px"><span style="font-size:19px">🐘</span><span style="font-size:14px;font-weight:900;letter-spacing:.06em;color:#eaf0fa">GANESHA MARKET FEED</span><span style="margin-left:auto;font-size:10px;font-weight:800;color:#8a99ae;background:#8a99ae1f;border-radius:6px;padding:3px 8px;white-space:nowrap">重要度 1/5</span></div><div style="font-size:10.5px;color:#8a99ae;margin-top:10px">12月1日（火）　検証 ｜ 日本株・米国株</div><h1 style="font-size:17.5px;font-weight:700;color:#eaf0fa;line-height:1.5;margin:11px 0 0;letter-spacing:-.01em">📊 今日の市場まとめ（日経 +0.50%）</h1><nav style="margin:18px 0 0"><div style="font-size:15px;font-weight:800;color:#eaf0fa;margin-bottom:9px">🧭 今日の目次</div><div style="display:grid;gap:7px"><a href="#s3458db34" style="display:block;text-decoration:none;color:#eaf0fa;font-size:13.5px;line-height:1.5;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10)">📌 3秒で結論<span style="float:right;color:#8a99ae">›</span></a><a href="#s8601c746" style="display:block;text-decoration:none;color:#eaf0fa;font-size:13.5px;line-height:1.5;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10)">📈 主要指標（この1ヶ月の形）<span style="float:right;color:#8a99ae">›</span></a><a href="#s0f9653f1" style="display:block;text-decoration:none;color:#eaf0fa;font-size:13.5px;line-height:1.5;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10)">🐘 最後のおさらい<span style="float:right;color:#8a99ae">›</span></a><a href="#s389bde35" style="display:block;text-decoration:none;color:#eaf0fa;font-size:13.5px;line-height:1.5;padding:9px 10px;border-radius:9px;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10)">🔍 この記事の作られ方<span style="float:right;color:#8a99ae">›</span></a></div><div style="font-size:11.5px;color:#8a99ae;margin-top:8px">項目をタップすると、その場所へ飛びます。</div></nav><section style="margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)"><h2 id="s3458db34" style="font-size:17px;font-weight:800;color:#eaf0fa;margin:0 0 10px;letter-spacing:.01em;scroll-margin-top:12px">📌 3秒で結論</h2><div style="background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:12px 14px"><div style="font-size:13.5px;line-height:1.9;color:#eaf0fa">日経平均は+0.50%。</div></div><div style="margin-top:5px"><span style="display:inline-block;vertical-align:middle;font-size:9px;color:#8a99ae;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,0.10);border-radius:20px;padding:1.5px 7px;margin-left:5px;white-space:nowrap">当日の数値から自動生成</span></div></section><section style="margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)"><h2 id="s8601c746" style="font-size:17px;font-weight:800;color:#eaf0fa;margin:0 0 10px;letter-spacing:.01em;scroll-margin-top:12px">📈 主要指標（この1ヶ月の形）</h2><div style="display:flex;gap:7px"><div style="flex:1;min-width:0;background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10);border-radius:11px;padding:8px 9px"><div style="font-size:9.5px;color:#8a99ae">日経平均</div><div class="num" style="font-size:13.5px;font-weight:900;color:#eaf0fa;margin-top:1px">39,000.00円</div><div class="num" style="font-size:11px;font-weight:800;color:#2fd98a">+0.50%</div><div style="margin-top:5px"></div></div></div><div style="font-size:12.5px;color:#8a99ae;margin-top:8px;line-height:1.9">小さなグラフは<b>1ヶ月の値動きの形</b>です。数字は最新値と前日比を表しています。</div><div style="margin-top:5px"><span style="display:inline-block;vertical-align:middle;font-size:9px;color:#8a99ae;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,0.10);border-radius:20px;padding:1.5px 7px;margin-left:5px;white-space:nowrap">日経平均・ドル円: Yahoo Finance ／ TOPIX: 株探</span></div></section><section style="margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)"><h2 id="s0f9653f1" style="font-size:17px;font-weight:800;color:#eaf0fa;margin:0 0 10px;letter-spacing:.01em;scroll-margin-top:12px">🐘 最後のおさらい</h2><div style="background:rgba(255,255,255,0.045);border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:12px 14px"><div style="font-size:12px;color:#eaf0fa;line-height:2">・日経平均は <b>39,000.00円（+0.50%）</b></div><div style="font-size:11px;color:#ffc24d;line-height:1.9;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,0.10)">大きく荒れてはいません。いつもどおりの株数で構いませんが、<b>決めた損切りの線は動かさない</b>ことだけ守ってください。</div></div></section><section style="margin:24px 0 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.10)"><h2 id="s389bde35" style="font-size:17px;font-weight:800;color:#eaf0fa;margin:0 0 10px;letter-spacing:.01em;scroll-margin-top:12px">🔍 この記事の作られ方</h2><div style="font-size:10px;color:#8a99ae;line-height:1.9">株価・為替: Yahoo Finance／TOPIX: 株探<br><b style="color:#ffc24d">グラフはすべて自前で描いています。</b>よそのチャート画像を借りると、相手のサーバーに負担をかけるうえ、先方のURLが変わった日に壊れ、本文の数字と食い違っても気づけません。<br><b style="color:#ffc24d">写真はWikimedia Commonsから引用しています。</b>作者とライセンスを写真ごとに明記しています。ただし<b>その日の相場の写真ではありません</b>（建物などの一般写真です）。いつ撮られた何の写真かを必ず添えているのはそのためです。<br><b style="color:#ffc24d">動画は題名をそのまま載せています。</b>中身は見ていないので要約は付けません。<br>数字は自動取得したもので、取引所の一次データとの全項目照合はしていません。</div></section></article>
+  
+<div class="glass fade glow-green" style="border-color:#00ff8733;padding:18px 18px 14px;margin-bottom:14px;position:relative;overflow:hidden">
+  <!-- 背景グラデーション -->
+  <div style="position:absolute;top:-50px;right:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,#00ff8722,transparent 70%);pointer-events:none"></div>
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:13px">
+    <div>
+      <div class="label cat-mkt">今日の相場まとめ</div>
+      <div class="display" style="font-size:28px;font-weight:900;color:#00ff87;line-height:1.15">📗 やや強気</div>
+    </div>
+    <div style="text-align:right">
+      <div class="num" style="font-size:42px;font-weight:900;color:#00ff87;line-height:1;text-shadow:0 0 24px #00ff8755">+1.00</div>
+      <div style="font-size:10px;color:#5a6a85;margin-top:2px">AIスコア / −3〜+3</div>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-size:19px;flex-shrink:0;margin-top:1px">📊</span><div style="font-size:13.5px;line-height:1.8;color:#ffc837">日経平均 <b class="num" style="font-size:16px">—円</b> <span style="color:#5a6a85">前日比</span> <b style="color:#ffc837">+0.5%</b> — ほぼ横ばいです。</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-size:19px;flex-shrink:0;margin-top:1px">💴</span><div style="font-size:13.5px;line-height:1.8;color:#5a6a85">ドル円データを取得中...</div></div><div style="display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.09)"><span style="font-size:19px;flex-shrink:0;margin-top:1px">😨</span><div style="font-size:13.5px;line-height:1.8;color:#ffc837">恐怖指数VIX <b class="num" style="font-size:16px">18.0</b> <span style="background:rgba(255,255,255,.07);border-radius:4px;padding:1px 6px;font-size:10px;font-weight:700;color:#ffc837">注 意</span> — VIXは普通。大きな動きへの備えを。</div></div>
+
+  <div style="margin-top:8px;font-size:9px;color:#5a6a85;text-align:right">2026-12-01 08:45 JST 更新</div>
+</div>
+  
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px"><div class="glass-sm fade" style="padding:15px 13px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:#00ff87;opacity:.85"></div>
+  <div style="font-size:11px;color:#5a6a85;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:600"><span style="font-size:14px">🇯🇵</span>日経225</div>
+  <div class="num" style="font-size:27px;font-weight:900;color:#00ff87;line-height:1.05">—</div>
+  <div style="font-size:12px;color:#00ff87;font-weight:800;margin-top:3px">▲ 0.50%</div>
+  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:7px"><div style="width:10.0%;height:100%;background:#00ff87;border-radius:2px;box-shadow:0 0 8px #00ff8766"></div></div>
+  <div style="font-size:10px;color:#5a6a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">円建て / 前日終値比</div>
+</div><div class="glass-sm fade" style="padding:15px 13px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:#5a6a85;opacity:.85"></div>
+  <div style="font-size:11px;color:#5a6a85;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:600"><span style="font-size:14px">💴</span>ドル円</div>
+  <div class="num" style="font-size:27px;font-weight:900;color:#5a6a85;line-height:1.05">0.00円</div>
+  <div style="font-size:12px;color:#5a6a85;font-weight:800;margin-top:3px">━ 0.00%</div>
+  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:7px"><div style="width:0%;height:100%;background:#5a6a85;border-radius:2px;box-shadow:0 0 8px #5a6a8566"></div></div>
+  <div style="font-size:10px;color:#5a6a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">1ドル = 0.00円</div>
+</div><div class="glass-sm fade" style="padding:15px 13px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:#ffc837;opacity:.85"></div>
+  <div style="font-size:11px;color:#5a6a85;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:600"><span style="font-size:14px">😨</span>VIX 恐怖指数</div>
+  <div class="num" style="font-size:27px;font-weight:900;color:#ffc837;line-height:1.05">18.0</div>
+  <div style="font-size:12px;color:#5a6a85;font-weight:800;margin-top:3px">━ 0.00%</div>
+  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:7px"><div style="width:0%;height:100%;background:#5a6a85;border-radius:2px;box-shadow:0 0 8px #5a6a8566"></div></div>
+  <div style="font-size:10px;color:#5a6a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">低いほど市場は安定</div>
+</div><div class="glass-sm fade" style="padding:15px 13px;position:relative;overflow:hidden">
+  <div style="position:absolute;top:0;left:0;width:100%;height:3px;background:#ffc837;opacity:.85"></div>
+  <div style="font-size:11px;color:#5a6a85;margin-bottom:6px;display:flex;align-items:center;gap:6px;font-weight:600"><span style="font-size:14px">🎭</span>Fear & Greed</div>
+  <div class="num" style="font-size:27px;font-weight:900;color:#ffc837;line-height:1.05">50</div>
+  <div style="font-size:12px;color:#5a6a85;font-weight:800;margin-top:3px">━ 0.00%</div>
+  <div style="height:3px;background:rgba(255,255,255,.06);border-radius:2px;margin-top:7px"><div style="width:0%;height:100%;background:#5a6a85;border-radius:2px;box-shadow:0 0 8px #5a6a8566"></div></div>
+  <div style="font-size:10px;color:#5a6a85;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">中 立</div>
+</div></div>
+  
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-mkt" style="padding:0 2px;margin-bottom:6px">📈 リアルタイムチャート</div>
+  <div class="glass" style="overflow:hidden;margin-bottom:8px;padding:0">
+    <div style="padding:8px 12px 4px;font-size:10px;font-weight:700;color:#5a6a85">🇯🇵 日経225</div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+      {"symbol":"TVC:NI225","width":"100%","height":160,"locale":"ja","dateRange":"1D","colorTheme":"dark","isTransparent":true}
+      </script>
+    </div>
+  </div>
+  <div class="glass" style="overflow:hidden;padding:0">
+    <div style="padding:8px 12px 4px;font-size:10px;font-weight:700;color:#5a6a85">💴 ドル円（USD/JPY）</div>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+      {"symbol":"FX:USDJPY","width":"100%","height":140,"locale":"ja","dateRange":"1D","colorTheme":"dark","isTransparent":true}
+      </script>
+    </div>
+  </div>
+</div>
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-ai" style="padding:0 2px;margin-bottom:6px">🤖 AIチーム分析</div>
+  <div class="glass" style="border-color:#00ff8733;padding:14px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-30px;left:-30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,#00ff8715,transparent 70%);pointer-events:none"></div>
+
+    <!-- スコアヘッダー -->
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,0.09)">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#b06eff,#00b4ff);display:flex;align-items:center;justify-content:center;font-size:18px">📗</div>
+      <div>
+        <div style="font-size:10px;color:#5a6a85">AIチームの総合判断</div>
+        <div style="font-size:15px;font-weight:900;color:#00ff87">やや強気</div>
+      </div>
+      <div style="margin-left:auto;font-size:22px;font-weight:900;color:#00ff87;text-shadow:0 0 15px #00ff8755">+1.00</div>
+    </div>
+
+    <!-- メインコメント -->
+    <div style="background:rgba(255,255,255,.03);border-left:3px solid #00ff87;border-radius:0 8px 8px 0;padding:10px 12px;font-size:12px;line-height:1.8;color:#f0f4ff;margin-bottom:0">現在のAIシグナルは「やや強気」（スコア +1.00）です。</div>
+
+    <!-- ガネーシャ & カワウソ -->
+    
+
+    <!-- 3視点バブル -->
+    
+  </div>
+</div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-mkt" style="padding:0 2px;margin-bottom:6px">💹 マーケットデータ詳細</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px"><div class="glass-sm fade" style="padding:10px">
+  <div style="font-size:9px;color:#5a6a85;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">🇯🇵 日経225</div>
+  <div style="font-size:16px;font-weight:800;color:#f0f4ff">39,000</div>
+  <div style="font-size:10px;color:#00ff87;font-weight:700;margin-top:1px">▲ 0.50%</div>
+  
+</div></div>
+  <div style="font-size:9px;color:#5a6a85;margin-top:5px;padding:0 2px">RSI: 70↑＝買われすぎ注意 / 30↓＝売られすぎ・反発期待</div>
+</div>
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-stock" style="padding:0 2px;margin-bottom:6px">💴 ドル円の見方（はじめての方へ）</div>
+  <div class="glass" style="padding:13px 14px">
+    <div style="font-size:12px;line-height:1.7;color:#f0f4ff;margin-bottom:10px">
+      <b style="color:#5a6a85">ドル円</b>は「1ドル＝何円か」。
+      <b>数字が大きい＝円安</b>（円の価値が下がる）、<b>小さい＝円高</b>です。
+    </div>
+    <div style="background:#5a6a8514;border:1px solid #5a6a8544;border-radius:9px;padding:8px 11px;font-size:12px;font-weight:700;color:#5a6a85;margin-bottom:11px">📍 現在値を取得中…</div>
+
+    <div style="font-size:11px;font-weight:800;color:#5a6a85;margin-bottom:2px">何で動く？（3つの力）</div>
+    <div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:18px;flex-shrink:0">📊</span>
+  <div>
+    <div style="font-size:12px;font-weight:800;color:#00b4ff;margin-bottom:2px">日米の金利差</div>
+    <div style="font-size:11px;line-height:1.7;color:#f0f4ff">アメリカの金利が日本より高いほど、利息の高いドルが買われて<b>円安</b>に。「米金利↑＝ドル円↑（円安）」が基本。</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:18px;flex-shrink:0">🌊</span>
+  <div>
+    <div style="font-size:12px;font-weight:800;color:#b06eff;margin-bottom:2px">リスクオン・オフ</div>
+    <div style="font-size:11px;line-height:1.7;color:#f0f4ff">世界が強気（リスクオン）だと円が売られ<b>円安</b>、不安（リスクオフ）だと安全資産の円が買われ<b>円高</b>になりやすい。</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:18px;flex-shrink:0">🏛</span>
+  <div>
+    <div style="font-size:12px;font-weight:800;color:#ff3d5a;margin-bottom:2px">為替介入</div>
+    <div style="font-size:11px;line-height:1.7;color:#f0f4ff">急激な円安が進むと、日本の財務省・日銀が<b>円買い介入</b>することがある。155〜160円超は要警戒ゾーン。</div>
+  </div>
+</div>
+
+    <div style="margin-top:10px;font-size:11px;line-height:1.7;color:#00b4ff;background:rgba(0,180,255,.07);padding:8px 11px;border-radius:8px">
+      🧭 <b>プロのコツ</b>：まず週足で大きな方向を見て、日足で「節目（過去に何度も止まった価格）」を確認。
+      指標発表の直前直後は動きが荒れるので、無理に飛び込まないこと。
+    </div>
+  </div>
+</div>
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-mkt" style="padding:0 2px;margin-bottom:6px">🌍 世界の主要市場（リアルタイム）</div>
+  <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.09)">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+      {"colorTheme":"dark","dateRange":"1D","showChart":false,"locale":"ja","width":"100%","height":300,"isTransparent":true,
+        "tabs":[
+          {"title":"株・指数","symbols":[
+            {"s":"TVC:NI225","d":"日経225"},{"s":"TSE:TOPIX","d":"TOPIX"},
+            {"s":"SP:SPX","d":"S&P500"},{"s":"NASDAQ:NDX","d":"Nasdaq100"},{"s":"INDEX:DAX","d":"DAX"}
+          ]},
+          {"title":"FX・商品","symbols":[
+            {"s":"FX:USDJPY","d":"ドル円"},{"s":"FX:EURJPY","d":"ユーロ円"},
+            {"s":"TVC:GOLD","d":"金"},{"s":"TVC:USOIL","d":"原油"},{"s":"BITSTAMP:BTCUSD","d":"BTC"}
+          ]}
+        ]}
+      </script>
+    </div>
+  </div>
+</div>
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-heat" style="padding:0 2px;margin-bottom:6px">🔥 通貨の強弱ヒートマップ（リアルタイム）</div>
+  <div class="glass" style="overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,0.09)">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-forex-heat-map.js" async>
+      {"width":"100%","height":340,"currencies":["EUR","USD","JPY","GBP","AUD","CAD","CHF","CNY"],"isTransparent":true,"colorTheme":"dark","locale":"ja"}
+      </script>
+    </div>
+  </div>
+  <div style="font-size:9px;color:#5a6a85;margin:4px 2px 12px">緑＝その通貨が強い／赤＝弱い。<b style="color:#f0f4ff">JPY（円）の行が赤いほど円安</b>、緑なら円高です。</div>
+
+  <div class="label cat-cal" style="padding:0 2px;margin-bottom:6px">📅 経済指標カレンダー（重要イベント）</div>
+  <div class="glass" style="overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,0.09)">
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+      {"width":"100%","height":380,"colorTheme":"dark","isTransparent":true,"locale":"ja","importanceFilter":"0,1","countryFilter":"us,jp,eu,gb"}
+      </script>
+    </div>
+  </div>
+  <div style="font-size:9px;color:#5a6a85;margin:4px 2px 0">★が多い指標ほど相場が動きやすい。<b style="color:#f0f4ff">発表の前後はトレードを控えめに</b>するのがプロの基本です。</div>
+</div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<div style="margin-bottom:12px">
+  <div class="label cat-heat" style="padding:0 2px;margin-bottom:6px">🔥 業種別ヒートマップ（リアルタイム）</div>
+  <div style="display:flex;gap:6px;margin-bottom:8px">
+    <button type="button" onclick="shmTab(this,'jp')" class="shm-btn shm-on">🇯🇵 日本株（東証）</button>
+    <button type="button" onclick="shmTab(this,'us')" class="shm-btn">🇺🇸 米国セクター</button>
+  </div>
+  <div id="shm-jp" style="border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.09)"><div class="tradingview-widget-container" style="height:420px">
+      <div class="tradingview-widget-container__widget" style="height:100%"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+      {"dataSource":"NIKKEI225","blockSize":"market_cap_basic","blockColor":"change","grouping":"sector","locale":"ja","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isMonoSize":false,"width":"100%","height":"100%"}
+      </script>
+    </div></div>
+  <div id="shm-us" style="display:none;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.09)"><div class="tradingview-widget-container" style="height:420px">
+      <div class="tradingview-widget-container__widget" style="height:100%"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+      {"dataSource":"SPX500","blockSize":"market_cap_basic","blockColor":"change","grouping":"sector","locale":"ja","colorTheme":"dark","hasTopBar":false,"isDataSetEnabled":false,"isZoomEnabled":true,"hasSymbolTooltip":true,"isMonoSize":false,"width":"100%","height":"100%"}
+      </script>
+    </div></div>
+  <div style="font-size:10px;color:#5a6a85;margin-top:6px">💡 タイルの色＝今の上がり下がり（緑=上昇・赤=下落）／ 大きさ＝会社の規模。緑が多い業種に今お金が集まっています</div>
+</div>
+<style>
+.shm-btn{flex:1;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,0.09);color:#5a6a85;border-radius:9px;padding:8px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s}
+.shm-btn.shm-on{background:rgba(0,180,255,.12);border-color:#00b4ff;color:#00b4ff}
+</style>
+<script>
+function shmTab(btn, which){
+  document.getElementById('shm-jp').style.display = (which==='jp')?'block':'none';
+  document.getElementById('shm-us').style.display = (which==='us')?'block':'none';
+  document.querySelectorAll('.shm-btn').forEach(function(b){b.classList.remove('shm-on');});
+  btn.classList.add('shm-on');
+  window.dispatchEvent(new Event('resize'));
+}
+</script>
+  
+  
+  
+  
+  
+<details style="margin-bottom:12px">
+  <summary style="cursor:pointer;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,0.09);border-radius:12px;padding:10px 14px;font-size:12px;font-weight:700;color:#f0f4ff;list-style:none;display:flex;align-items:center;gap:8px;user-select:none;-webkit-user-select:none">
+    <span style="font-size:14px">📖</span>
+    <span>用語がわからない方はこちら</span>
+    <span style="margin-left:auto;font-size:9px;color:#5a6a85">タップして開く ▼</span>
+  </summary>
+  <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,0.09);border-top:none;border-radius:0 0 12px 12px;padding:0 12px 8px">
+    <div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">📊</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">AIスコア（−3〜+3）</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">複数の指標を総合した市場の強弱スコア。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">+1以上=強気 / ±0=中立 / −1以下=弱気</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">😨</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">VIX（恐怖指数）</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">市場の荒れを予想しているかの度合い。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">30↑=パニック / 20前後=警戒 / 15↓=安定</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">📈</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">RSI（相対力指数）</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">買われすぎ・売られすぎを0〜100で表示。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">70↑=買われすぎ注意 / 30↓=売られすぎ反発期待</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">🎭</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">Fear & Greed</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">市場参加者の心理状態を0〜100で数値化。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">25↓=極度の恐怖 / 75↑=極度の欲望</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">💴</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">ドル円（USD/JPY）</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">1ドル＝何円かを示す。大きい数字ほど円安。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">155円↑=円安警戒 / 140円台=比較的安定</div>
+  </div>
+</div><div style="display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.09)">
+  <span style="font-size:16px;flex-shrink:0;margin-top:1px">📉</span>
+  <div>
+    <div style="font-size:11px;font-weight:700;color:#f0f4ff;margin-bottom:2px">CME先物</div>
+    <div style="font-size:10px;color:#5a6a85;line-height:1.5">夜間に米国で売買される翌日の日経の予約価格。</div>
+    <div style="font-size:9px;color:#00b4ff;margin-top:3px;background:rgba(0,180,255,.07);padding:2px 8px;border-radius:4px;display:inline-block">高い→翌朝高く始まる / 低い→翌朝安く始まる</div>
+  </div>
+</div>
+  </div>
+</details>
+<style>details[open] > summary { border-radius:12px 12px 0 0; }</style>
+
+  <!-- フッター -->
+  <div style="text-align:center;padding:18px 0 10px;color:#5a6a85;font-size:10px;border-top:1px solid rgba(255,255,255,0.09)">
+    <div style="font-size:13px;margin-bottom:4px;color:#f0f4ff">📊 市場AI秘書 / ミセスワタナベ</div>
+    <div>AIチーム自動生成 · 2026-12-01 08:45 JST</div>
+    <div style="margin-top:4px;background:linear-gradient(90deg,#b06eff,#00b4ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700">Powered by Gemini AI</div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  /* フェードインアニメーション */
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, {threshold: 0.05});
+
+  document.querySelectorAll('.fade').forEach((el, i) => {
+    el.style.cssText += ';opacity:0;transform:translateY(14px);transition:opacity .45s ease '+(i*.05)+'s,transform .45s ease '+(i*.05)+'s';
+    io.observe(el);
+  });
+
+  /* summary の arrow をトグル */
+  document.querySelectorAll('details').forEach(d => {
+    d.addEventListener('toggle', () => {
+      const arrow = d.querySelector('summary span:last-child');
+      if (arrow) arrow.textContent = d.open ? 'タップして閉じる ▲' : 'タップして開く ▼';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
