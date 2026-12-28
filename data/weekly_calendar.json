@@ -1,45 +1,13 @@
 {
- "saved_at": "2026-12-21",
+ "saved_at": "2026-12-28",
  "events": [
   {
-   "date": "2026-12-25",
+   "date": "2027-01-01",
    "time": "",
-   "event": "米国市場・クリスマス休日により休場",
+   "event": "米雇用統計（夜・原則第1金曜）",
    "country": "",
    "importance": "high",
    "category": "指標"
-  },
-  {
-   "date": "2026-12-25",
-   "time": "",
-   "event": "欧州市場（ユーロ圏）・クリスマス休日により休場",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-25",
-   "time": "",
-   "event": "英国市場・クリスマス休日により休場（ボクシングデー前日）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-25",
-   "time": "",
-   "event": "カナダ市場・クリスマス休日により休場",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-24",
-   "time": "14:04",
-   "country": "world",
-   "category": "天体",
-   "importance": "low",
-   "event": "🌕 満月（コールドムーン）"
   }
  ],
  "upcoming_earnings": [
@@ -156,6 +124,30 @@
    "code": "7012",
    "name": "川崎重工業",
    "rev_avg": 627950650000
+  },
+  {
+   "date": "2027-02-09",
+   "code": "5803",
+   "name": "フジクラ",
+   "rev_avg": 449359159860
+  },
+  {
+   "date": "2027-02-10",
+   "code": "7013",
+   "name": "IHI",
+   "rev_avg": 486488138380
+  },
+  {
+   "date": "2027-02-10",
+   "code": "3436",
+   "name": "SUMCO",
+   "rev_avg": 114111500000
+  },
+  {
+   "date": "2027-02-11",
+   "code": "9984",
+   "name": "ソフトバンクグループ",
+   "rev_avg": 2170073416670
   }
  ]
 }
