@@ -2,13 +2,13 @@
  "fg": {
   "idx": 2,
   "name": "中立",
-  "value": 52.3,
+  "value": 49.2,
   "streak": 0
  },
  "vix": {
   "idx": 1,
   "name": "標準",
-  "value": 15.43,
+  "value": 15.55,
   "streak": 0
  }
 }

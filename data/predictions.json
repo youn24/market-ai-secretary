@@ -1,35 +1,6 @@
 {
   "predictions": [
     {
-      "date": "2026-08-19",
-      "direction": "bear",
-      "score": -11.06,
-      "adj_score": -11.06,
-      "conf_rank": "B",
-      "conf_win_rate": 69.2,
-      "fg": 54.4,
-      "nikkei": 69220.25,
-      "sp500": 7691.7598,
-      "usdjpy": 159.585,
-      "vix": 15.84,
-      "confidence": null,
-      "verified": true,
-      "correct": true,
-      "actual_move": -3.16,
-      "actual_dir": "bear",
-      "legacy": {
-        "correct": true,
-        "actual_move": -2.54,
-        "actual_dir": "bear",
-        "verified_by": null,
-        "verified_against": null
-      },
-      "base_date": "2026-08-18",
-      "verified_against": "2026-08-19",
-      "late": null,
-      "scoring": "close_v1"
-    },
-    {
       "date": "2026-08-20",
       "direction": "neutral",
       "score": 3.5,
@@ -2488,6 +2459,24 @@
       "correct": null,
       "actual_move": null,
       "recorded_at": "2026-12-29T12:50+09:00"
+    },
+    {
+      "date": "2026-12-30",
+      "direction": "bear",
+      "score": -4.28,
+      "adj_score": -4.28,
+      "conf_rank": "C",
+      "conf_win_rate": 54.1,
+      "fg": 49.2,
+      "nikkei": 61128.9219,
+      "sp500": 7393.3999,
+      "usdjpy": 162.742,
+      "vix": 15.55,
+      "confidence": null,
+      "verified": false,
+      "correct": null,
+      "actual_move": null,
+      "recorded_at": "2026-12-30T11:01+09:00"
     }
   ],
   "accuracy": {}
