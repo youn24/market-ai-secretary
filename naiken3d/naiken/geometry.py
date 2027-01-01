@@ -13,6 +13,7 @@ from shapely.ops import unary_union
 from .spec import frame_of, opening_poly, wall_poly
 
 EPS = 1e-6
+RAIL_BASE = .12
 
 
 def polys(g):
@@ -90,10 +91,13 @@ def slabs(s):
         zs |= {o["sill"], o["sill"] + o["h"]}
     zs = sorted(zs)
     out = []
+    if any(w.get("rail") for w in s["walls"]):
+        zs = sorted({*zs, RAIL_BASE})
+    top = lambda w: RAIL_BASE if w.get("rail") else w["h"] or H       # 手すり区間は立ち上がりだけが壁
     for z0, z1 in zip(zs, zs[1:]):
         if z1 - z0 < EPS:
             continue
-        solid = unary_union([wall_poly(w) for w in s["walls"] if (w["h"] or H) > z0 + EPS])
+        solid = unary_union([wall_poly(w) for w in s["walls"] if top(w) > z0 + EPS])
         holes = [opening_poly(o) for o in s["openings"]
                  if max(o["sill"], 0) <= z0 + EPS and o["sill"] + o["h"] >= z1 - EPS
                  or (z1 <= EPS and o["sill"] <= EPS)]
@@ -193,6 +197,7 @@ def colliders(s, footprints):
     """人がぶつかる線分と、三人称カメラをさえぎる線分。"""
     sl = slabs(s)
     body = unary_union([p for z0, z1, p in sl if z1 > .15 and z0 < 1.7])
+    body = unary_union([body, *[wall_poly(w) for w in s["walls"] if w.get("rail")]])
     low = [(g, h) for g, h in footprints]
     walk = unary_union([body, *[g for g, _ in low]])
     cam = unary_union([body, *[g for g, h in low if h > 1.25]])
@@ -234,6 +239,6 @@ def doors(s):
                 leaves.append({"type": "slide", "pivot": P(x0, tr), "vec": [u[0] * (half + .02), u[1] * (half + .02)],
                                "slide": [u[0] * mv, u[1] * mv] if moves else [0, 0]})
         out.append({"id": o["id"], "name": o.get("name", "ドア"), "kind": o["type"], "locked": o.get("locked", False),
-                    "center": P((a + b) / 2), "u": u, "n": n, "h": o["h"] - J - .006, "leaf": o.get("leaf", "door_white"),
+                    "center": P((a + b) / 2), "u": u, "n": n, "h": o["h"] - J - .006, "leaf": o.get("leaf", "door_white"), "louver": o.get("louver", False),
                     "leaves": leaves})
     return out

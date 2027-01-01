@@ -17,6 +17,9 @@ naiken/build.py（Blender = bpy）          Cyclesで光を計算し、画像に
       ▼
 build/<物件>/ model.glb・光の画像・manifest.json
       ▼
+naiken/photo.py（任意）                   撮影点ごとに360°画像を計算。ビューアが3Dの形へ投影する
+        │
+        ▼
 naiken/site.py ──► dist/<物件>/（Web公開用）・dist/<物件>.html（1ファイル版）・QR
       ├─ viewer/core/physics.js   移動・当たり判定・扉・カメラ（描画と分離）
       └─ viewer/app.js            three.jsでの描画と操作
@@ -36,6 +39,7 @@ npm install --no-save playwright; npx playwright install chromium   # 試験・�
 
 python -m naiken.build specs/testfield_1ldk.json --samples 24 --size 1024   # 下見
 python -m naiken.build specs/testfield_1ldk.json --samples 64 --size 2048   # 仕上げ
+python -m naiken.photo specs/testfield_1ldk.json                            # 写真品質の360°画像（specに panos がある物件だけ。CPUで1点4〜6分）
 python -m naiken.site testfield_1ldk --url https://公開先のURL/              # Web一式とQR
 node tools/export.cjs testfield_1ldk                                        # 画像と動画
 ```
@@ -88,6 +92,10 @@ node tools/export.cjs testfield_1ldk                                        # �
 7. 図面と写真を使ってよいという書面の許可
 
 `specs/private/` は公開リポジトリに入りません。許可の取れていない実在物件はここに置いてください。
+
+### 写真品質の表示について
+
+`specs` の `panos`（撮影点）がある物件は、Cyclesで計算した360°画像を3Dの形に投影して表示します。本物の写真ではなく計算画像です。撮影点から見えない隙間は、焼き付けた光の粗い表示になります。GPUには同時に3枚だけ載せます。光や材質、窓を変えたら全点を計算し直してください（一部だけだと部屋の中に明るさの段差が出ます）。`naiken.build` をやり直したときは `naiken.photo --develop-only` も実行します。人形（三人称）は `"avatar": true` の物件だけで使えます。
 
 ## いまの限界
 

@@ -1,5 +1,5 @@
 // 実ブラウザ(Chromium)での通し試験。iPhoneは「画面サイズとタッチの模擬」で、Safari実機ではない。
-//   node tests/e2e.cjs [pc|phone|landscape|single]  引数なしなら全部を並列実行
+//   node tests/e2e.cjs [photo|pc|phone|landscape|single]  引数なしなら全部を並列実行
 const assert = require("node:assert/strict"), fs = require("fs"), path = require("path"), cp = require("child_process");
 const { serve, open, devices, ROOT } = require("./browser.cjs");
 const id = process.env.NAIKEN_ID || "testfield_1ldk", which = process.argv[2];
@@ -16,6 +16,20 @@ const fits = async (p) => {
   assert.deepEqual(r, []);
 };
 const T = {
+  async photo(url) {     // 写真の投影: 読み込み・枚数の上限・歩いたときの差し替え・扉を開けても破綻しないこと
+    const { b, p, errors } = await open(url, { viewport: { width: 640, height: 400 } });
+    if (!(await p.evaluate(() => !!window.__naiken.man.photo))) { await b.close(); return; }
+    const settle = () => p.waitForFunction(() => window.__naiken.photoReady(), null, { timeout: 30000 });
+    await settle(); await p.evaluate(() => window.__naiken.manual(true));
+    const look = () => p.evaluate(() => { const n = window.__naiken, c = document.getElementById("c"), q = document.createElement("canvas"); q.width = 64; q.height = 40; n.draw(); const g = q.getContext("2d"); g.drawImage(c, 0, 0, 64, 40); const d = g.getImageData(0, 0, 64, 40).data; let s = 0, k = 0; for (let i = 0; i < d.length; i += 4) { const v = d[i] + d[i + 1] + d[i + 2]; s += v / 765; if (v < 6) k++; } return [s / 2560, k / 2560]; });
+    for (const r of ["ldk", "yo", "wa1", "wa2", "kitchen"]) {
+      await p.evaluate((r) => { const n = window.__naiken, q = n.man.panos.find((a) => a.room === r); n.pose(q.at, [q.at[0] + 1, q.at[1] + 0.3], 70); }, r);
+      await settle(); const [mean, black] = await look();
+      assert.ok(mean > 0.35 && mean < 0.97, r + " の明るさがおかしい " + mean); assert.ok(black < 0.2, r + " に黒い抜けが多い " + black);
+      assert.ok(await p.evaluate(() => window.__naiken.S.photo.slot.filter(Boolean).length <= 3));
+    }
+    assert.deepEqual(errors, []); await b.close();
+  },
   async pc(url) {
     const { b, p, errors } = await open(url, { viewport: { width: 1280, height: 720 } });
     const a = await st(p); await fits(p);
@@ -23,11 +37,14 @@ const T = {
     const c = await st(p); assert.ok(c.z > a.z + 0.3, "Wで前進しない"); assert.ok(c.clear >= 0.215);
     await p.mouse.move(640, 300); await p.mouse.down(); await p.mouse.move(740, 330, { steps: 4 }); await p.mouse.up();
     const d = await st(p); assert.ok(!near(d.yaw, c.yaw, 0.05), "ドラッグで見回せない");
-    await p.evaluate(() => { const n = window.__naiken, d = n.world.doors.find((q) => !q.locked && q.kind === "swing"); window.__d = d.id; n.player.x = d.center[0]; n.player.z = d.center[1]; const q = n.world.leafSeg(d.leaves[0], 1), out = (q[2] - d.center[0]) * d.n[0] + (q[3] - d.center[1]) * d.n[1] > 0 ? -1 : 1; for (const s of [out, -out]) { const x = d.center[0] + d.n[0] * 0.8 * s, z = d.center[1] + d.n[1] * 0.8 * s; if (n.go(x, z)) { n.player.yaw = Math.atan2(d.center[0] - x, -(d.center[1] - z)); n.apply(); if (n.S.near) break; } } });
+    await p.evaluate(() => { const n = window.__naiken, d = n.world.doors.find((q) => !q.locked && q.kind === "swing"); window.__d = d.id; n.player.x = d.center[0]; n.player.z = d.center[1]; const q = n.world.leafSeg(d.leaves[0], 1), out = (q[2] - d.center[0]) * d.n[0] + (q[3] - d.center[1]) * d.n[1] > 0 ? -1 : 1; for (const s of [0.8 * out, -0.8 * out, 0.5 * out, -0.5 * out]) { const x = d.center[0] + d.n[0] * s, z = d.center[1] + d.n[1] * s; if (n.go(x, z)) { n.player.yaw = Math.atan2(d.center[0] - x, -(d.center[1] - z)); n.apply(); if (n.S.near && n.S.near.id === d.id && !n.S.near.blocked) break; } } });
     assert.match((await st(p)).act || "", /開ける/); await p.keyboard.press("KeyE"); 
     await p.waitForFunction(() => window.__naiken.world.doors.some((d) => d.t === 1), null, { timeout: 20000 }).catch(() => assert.fail("Eで扉が開かない"));
-    await p.keyboard.press("KeyV"); assert.equal((await st(p)).mode, "tp");
-    assert.ok(near(await p.evaluate(() => window.__naiken.personHeight()), 1.7, 0.03), "人形の身長が1.70mでない");
+    await p.keyboard.press("KeyV");
+    if (await p.evaluate(() => window.__naiken.man.avatar)) {
+      assert.equal((await st(p)).mode, "tp");
+      assert.ok(near(await p.evaluate(() => window.__naiken.personHeight()), 1.7, 0.03), "人形の身長が1.70mでない");
+    } else { assert.equal((await st(p)).mode, "fp", "人形なしの物件で三人称に入ってしまう"); assert.equal(await p.locator('[data-mode="tp"]').count(), 0); }
     await p.keyboard.down("KeyW"); await p.evaluate(() => window.dispatchEvent(new Event("blur"))); await p.waitForTimeout(600);
     const e = await st(p); await p.waitForTimeout(500); const f = await st(p); assert.ok(near(e.x, f.x, 0.01) && near(e.z, f.z, 0.01), "画面を離れても歩き続ける");
     await p.waitForTimeout(400); const n0 = await p.evaluate(() => window.__naiken.S.frames); await p.waitForTimeout(500);

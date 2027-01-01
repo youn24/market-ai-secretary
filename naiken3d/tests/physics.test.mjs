@@ -93,6 +93,21 @@ test("閉まる扉は人を壁に押し込まず、離れると閉まりきる",
   }
 });
 
+test("手の届く所から開けた扉は、自分に当たっても開ききる", () => {
+  let ok = 0; const stuck = {};
+  for (const c of man.doors.filter((d) => !d.locked)) for (let dx = -1.2; dx <= 1.2; dx += 0.15) for (let dz = -1.2; dz <= 1.2; dz += 0.15) {
+    const w = new World(man), d = w.doors.find((q) => q.id === c.id), p = { x: c.center[0] + dx, z: c.center[1] + dz };
+    if (!w.canStand(p.x, p.z)) continue;
+    const r = w.reachable(p.x, p.z, Math.atan2(-dx, dz));
+    if (!r || r.id !== c.id) continue;
+    w.toggle(c.id);
+    for (let i = 0; i < 120; i++) { w.updateDoors(1 / 60, p); assert.ok(w.canStand(p.x, p.z), c.id + " で壁に押し込まれた"); }
+    if (d.t === 1) ok++; else stuck[c.id] = (stuck[c.id] || 0) + 1;
+  }
+  // 壁際でよける場所がないときは扉が止まり、画面に「少し離れてください」と出す
+  const n = Object.values(stuck).reduce((a, b) => a + b, 0);
+  assert.ok(ok > 50 && n / (ok + n) < 0.08, JSON.stringify({ ok, stuck }));
+});
 test("施錠した玄関ドアは開かない", () => {
   const w = new World(man);
   for (const d of w.doors.filter((q) => q.locked)) assert.equal(w.toggle(d.id), false);

@@ -40,6 +40,51 @@ class Solid:
                               matrix=Matrix.Translation((cx, cy, z0 + h / 2)) @ Matrix.Diagonal((1, sy, 1, 1)))
         self._take(bm, mat)
 
+    def loft(self, rings, mat, cap0=False, cap1=False, n=5):
+        """角丸長方形 (cx, cy, z, 半幅, 半奥行, 角R) を順につなぐ。上へ積めば外側、下へ続ければ内側（浴槽やシンク）になる。"""
+        R = []
+        for cx, cy, z, hw, hd, r in rings:
+            r = max(1e-4, min(r, hw, hd))
+            R.append([(cx + sx * (hw - r) + r * math.cos(a0 + math.pi / 2 * i / n), cy + sy * (hd - r) + r * math.sin(a0 + math.pi / 2 * i / n), z)
+                      for sx, sy, a0 in ((1, 1, 0), (-1, 1, math.pi / 2), (-1, -1, math.pi), (1, -1, 1.5 * math.pi)) for i in range(n + 1)])
+        m = f"{mat}|{self.room}"
+        for a, b in zip(R, R[1:]):
+            for j in range(len(a)):
+                k = (j + 1) % len(a)
+                self.faces.append(([a[j], a[k], b[k], b[j]], m))
+        if cap0:
+            self.faces.append((R[0][::-1], m))
+        if cap1:
+            self.faces.append((R[-1], m))
+
+    def tube(self, pts, r, mat, n=8):
+        """曲がった管（水栓・ホース・パイプ）。"""
+        P, rings = [Vector(q) for q in pts], []
+        for i, q in enumerate(P):
+            d = (P[min(i + 1, len(P) - 1)] - P[max(i - 1, 0)]).normalized()
+            u = d.cross(Vector((0, 0, 1)) if abs(d.z) < .9 else Vector((1, 0, 0))).normalized()
+            v = d.cross(u)
+            rings.append([tuple(q + (u * math.cos(2 * math.pi * k / n) + v * math.sin(2 * math.pi * k / n)) * r) for k in range(n)])
+        m = f"{mat}|{self.room}"
+        for a, b in zip(rings, rings[1:]):
+            for j in range(n):
+                k = (j + 1) % n
+                self.faces.append(([a[j], a[k], b[k], b[j]], m))
+        self.faces += [(rings[0][::-1], m), (rings[-1], m)]
+
+    def slab(self, poly, z0, z1, mat):
+        """任意の平面形（穴あき可）を立ち上げる。"""
+        g = geometry.Mesh()
+        g.extrude(poly, z0, z1, f"{mat}|{self.room}")
+        g.flat(poly, z0, False, f"{mat}|{self.room}")
+        self.faces += g.finish().faces
+
+    def sub(self):
+        return Solid(self.room)
+
+    def add(self, other, at, rot=0, z=0.0):
+        self.faces += place(other.faces, at, rot, z)
+
     def leaf(self, cx, cy, z, a, L, w, mat):
         c, s = math.cos(a), math.sin(a)
         p = lambda t, k, dz: (cx + c * t * L - s * k * w, cy + s * t * L + c * k * w, z + dz)
@@ -54,23 +99,53 @@ def place(faces, at, rot, z=0.0):
 
 
 def frames(s):
-    """建具枠・窓サッシ（動かない部分）。"""
+    """建具枠・窓サッシ・出窓（動かない部分）。"""
+    from shapely.geometry import Point
     out = []
+    inside = [(specmod.Polygon(r["polygon"]), r["id"]) for r in s["rooms"] if r["kind"] != "outdoor"]
     for o in s["openings"]:
         w = o["_wall"]
         u, n, _ = specmod.frame_of(w)
         rot = math.degrees(math.atan2(u[1], u[0]))
         mid = o["at"] + o["w"] / 2
         c = (w["from"][0] + u[0] * mid, w["from"][1] + u[1] * mid)
-        b = Solid(o["id"])
-        mat = o.get("frame", "sash_black" if o["type"] == "window2" or o.get("leaf") == "glass" else "frame_white")
-        D, W, H, J = w["t"] + .024, o["w"], o["h"], .03
+        room_at = lambda sg: next((i for p, i in inside if p.contains(Point(c[0] + n[0] * sg * .25, c[1] + n[1] * sg * .25))), None)
+        sides = [sg for sg in (1, -1) if room_at(sg)]
+        glass = o["type"] == "window2" or o.get("leaf") == "glass"
+        b = Solid(room_at(sides[0]) if glass and sides else o["id"])
+        mat = o.get("frame", "sash_black" if glass else "frame_white")
+        D, W, H, J, bay = w["t"] + .024, o["w"], o["h"], .03, o.get("bay", 0) / 1000
+        lining = "frame_white" if bay else mat
         for sg in (-1, 1):
-            b.box(sg * (W / 2 - J / 2), 0, 0, J, D, H, mat)
-        b.box(0, 0, H - J, W - 2 * J, D, J, mat)
+            b.box(sg * (W / 2 - J / 2), 0, 0, J, D, H, lining)
+        b.box(0, 0, H - J, W - 2 * J, D, J, lining)
         if o["sill"] > 0:
-            b.box(0, 0, 0, W - 2 * J, D, J, mat)
-        if o["type"] == "window2":
+            b.box(0, 0, 0, W - 2 * J, D, J, lining)
+        low = min([r["floor_z"] for r in s["rooms"] if r["id"] in [room_at(sg) for sg in sides]] + [0])
+        if low < 0 and not o["sill"]:              # 土間側の下枠
+            b.box(0, 0, low, W - 2 * J, D, .008 - low, "steel")
+        if glass and sides:                        # 室内側の額縁
+            cs, e = o.get("casing", "frame_white"), .035
+            y = sides[0] * (D / 2 + .004)
+            for sg in (-1, 1):
+                b.box(sg * (W / 2 + e / 2), y, 0, e, .016, H + e, cs, .002)
+            b.box(0, y, H, W, .016, e, cs, .002)
+        if bay:                                    # 出窓: 外へ張り出す箱と、正面・両脇のガラス
+            sg = -sides[0]
+            y0, y1 = sg * D / 2, sg * (D / 2 + bay)
+            ym = (y0 + y1) / 2
+            for z in (0, H - J):
+                b.box(0, ym, z, W, bay + .04, J, "frame_white")
+            for x in (-1, 1):
+                b.box(x * (W / 2 - .02), y1, J, .05, .05, H - 2 * J, "sash_black")
+                b.box(x * (W / 2 - .02), y0 + sg * .02, J, .04, .04, H - 2 * J, "sash_black")
+                b.box(x * (W / 2 - .02), ym, J, .006, bay - .08, H - 2 * J, "glass")
+                for z in (J, H - J - .04):
+                    b.box(x * (W / 2 - .02), ym, z, .04, bay, .04, "sash_black")
+            q = b.sub()
+            glazed(q, W - .07, H - 2 * J, J, "sash_black")
+            b.add(q, (0, y1))
+        elif o["type"] == "window2":
             glazed(b, W - 2 * J, H - 2 * J, J, mat)
         out += place(b.faces, c, rot, o["sill"])
     return out
@@ -82,15 +157,53 @@ def glazed(b, W, H, z0, mat):
         sash(b, (-1 if i == 0 else 1) * (W / 2 - half / 2), tr, z0, half, H, mat)
 
 
-def sash(b, cx, cy, z0, w, h, mat, rail=False):
+def sash(b, cx, cy, z0, w, h, mat, rail=False, pane="glass"):
     k = .045
     for sg in (-1, 1):
         b.box(cx + sg * (w / 2 - k / 2), cy, z0, k, .03, h, mat)
     b.box(cx, cy, z0, w - 2 * k, .03, k, mat)
     b.box(cx, cy, z0 + h - k, w - 2 * k, .03, k, mat)
-    if rail:
-        b.box(cx, cy, z0 + h * .45, w - 2 * k, .03, .04, mat)
-    b.box(cx, cy, z0 + k, w - 2 * k, .005, h - 2 * k, "glass")
+    if not rail:
+        b.box(cx, cy, z0 + k, w - 2 * k, .005, h - 2 * k, pane)
+        return
+    m = h * .48                                     # 掃き出し窓: 中桟から下は曇りガラス
+    b.box(cx, cy, z0 + m, w - 2 * k, .03, .04, mat)
+    b.box(cx, cy, z0 + k, w - 2 * k, .005, m - k, "frost")
+    b.box(cx, cy, z0 + m + .04, w - 2 * k, .005, h - m - k - .04, pane)
+
+
+def railing(s):
+    """外周の手すり（格子＋ガラスブロック）と屋根。壁に rail を付けた区間だけ。"""
+    from shapely.geometry import LineString
+    b = Solid("balcony")
+    walls = [w for w in s["walls"] if w.get("rail")]
+    for w in walls:
+        u, n, L = specmod.frame_of(w)
+        q, k = b.sub(), max(1, round(L / 1.05))
+        for i in range(k):
+            q.box(-L / 2 + L * i / k, 0, .10, .06, .06, 1.0 if i else 2.28, "sash_black")
+            span, c = L / k - .06, -L / 2 + L * (i + .5) / k
+            m = max(1, int(span / .195))
+            for j in range(m):
+                for z in range(3):
+                    q.box(c + (j - (m - 1) / 2) * .195, 0, .24 + z * .2, .178, .07, .182, "glassblock", .012)
+        for z, h, dd in ((1.08, .05, .09), (.88, .04, .05), (.18, .04, .05), (2.33, .09, .07)):
+            q.box(0, 0, z, L + .04, dd, h, "sash_black")
+        b.add(q, ((w["from"][0] + w["to"][0]) / 2, (w["from"][1] + w["to"][1]) / 2), math.degrees(math.atan2(u[1], u[0])))
+    for r in s["rooms"] if walls else []:
+        if r["kind"] != "outdoor":
+            continue
+        P = specmod.Polygon(r["polygon"])
+        b.slab(P.buffer(-.02), 2.43, 2.436, "pergola")
+        x0, y0, x1, y1 = P.bounds
+        rafters = [LineString([(x0, y), (x1, y)]) for y in np.arange(y0 + .4, y1, .9)] + [LineString([(x, y0), (x, y1)]) for x in np.arange(x0 + .4, x1, .9)]
+        for l in rafters:
+            for g in getattr(l.intersection(P), "geoms", [l.intersection(P)]):
+                if .2 < g.length < 2:
+                    (ax, ay), (bx, by) = g.coords[0], g.coords[-1]
+                    b.box((ax + bx) / 2, (ay + by) / 2, 2.35, max(.05, abs(bx - ax)), max(.05, abs(by - ay)), .07, "sash_black")
+        b.slab(P.buffer(-.055).difference(P.buffer(-.15)), .0005, .002, "balcony_edge")
+    return b.faces
 
 
 def leaf_faces(d, i):
@@ -114,14 +227,30 @@ def leaf_faces(d, i):
         b.box(w / 2, 0, .03, w - .05, .003, h - .06, "shoji")
     elif m == "fusuma":
         b.box(w / 2, 0, .004, w - .03, .02, h - .008, "fusuma")
-        for x in (.0075, w - .0075):
-            b.box(x, 0, .004, .015, .026, h - .004, "wood_trim")
-        for z in (.004, h - .015):
-            b.box(w / 2, 0, z, w - .03, .026, .015, "wood_trim")
-        for sg in (-1, 1):
-            b.box(w - .07 if i == 0 else .07, sg * .011, .88, .05, .004, .07, "sash_black", .0015)
+        for x in (.009, w - .009):
+            b.box(x, 0, .004, .018, .026, h - .004, "wood_dark")
+        for z in (.004, h - .018):
+            b.box(w / 2, 0, z, w - .036, .026, .018, "wood_dark")
+        for sg in (-1, 1):                          # 丸い引手
+            for r, e, m2 in ((.034, .0125, "pull_dark"), (.024, .0135, "steel")):
+                P = [(w - .075 if i == 0 else .075) + r * math.cos(k * math.pi / 10) * -sg for k in range(20)]
+                b.faces.append(([(x, sg * e, .90 + r * 1.15 * math.sin(k * math.pi / 10)) for k, x in enumerate(P)], f"{m2}|move"))
+    elif m == "bath_door":
+        sash(b, w / 2, 0, .004, w, h - .004, "sash_silver", pane="frost_in")
+        b.box(w / 2, 0, .9, w - .09, .03, .04, "sash_silver")
     else:
         b.box(w / 2, 0, .006, w, .035, h - .006, m, .002)
+        if m == "door_white" and d["kind"] in ("swing", "slide1", "slide2"):      # 縦長の額縁
+            for sg in (-1, 1):
+                for x in (.11, w - .16):
+                    b.box(x, sg * .019, .16, .012, .007, h - .32, m, .002)
+                for z in (.16, h - .172):
+                    b.box((w - .05) / 2, sg * .019, z, w - .27, .007, .012, m, .002)
+        if d.get("louver"):                         # 靴箱の通気がらり
+            for sg in (-1, 1):
+                b.box(w / 2, sg * .018, .16, w * .55, .004, .24, "frame_white", .001)
+                for k in range(6):
+                    b.box(w / 2, sg * .021, .18 + k * .034, w * .46, .004, .012, "plastic_grey")
         if d["kind"] == "swing":
             for sg in (-1, 1):
                 b.cyl(w - .06, sg * .028, .985, .026, .012, "chrome")
@@ -315,8 +444,8 @@ def encode_all(s, out):
     return {k: encode(v, norm, out, f"lm_{k}.jpg") for k, v in raw.items()}
 
 
-def build(path, samples=256, size=2048, bake_light=True):
-    t0 = time.time()
+def assemble(path):
+    """形・建具・照明を置いた Blender の場面を作る（build と photo の共通部分）。"""
     s = specmod.load(path)
     out = ROOT / "build" / s["id"]
     out.mkdir(parents=True, exist_ok=True)
@@ -330,7 +459,7 @@ def build(path, samples=256, size=2048, bake_light=True):
     _LIB = materials.export_lib(out)
 
     planks = {r["id"]: r.get("plank", "x") for r in s["rooms"]}
-    faces = list(geometry.shell(s).faces) + frames(s) + lighting(s)
+    faces = list(geometry.shell(s).faces) + frames(s) + railing(s) + lighting(s)
     rooms = [(specmod.Polygon(r["polygon"]), r) for r in s["rooms"]]
     for f in s.get("fixtures", []):
         w, d, h = parts.size_of(f)
@@ -350,6 +479,12 @@ def build(path, samples=256, size=2048, bake_light=True):
             leaves.append((ob, d))
     cut = make_object("cut", geometry.cut_cap(s).faces)
     cut.hide_render = True
+    return s, out, static, leaves, dlist, cut
+
+
+def build(path, samples=256, size=2048, bake_light=True):
+    t0 = time.time()
+    s, out, static, leaves, dlist, cut = assemble(path)
     lm = {}
     if bake_light:
         bpy.context.view_layer.update()
@@ -380,7 +515,7 @@ def build(path, samples=256, size=2048, bake_light=True):
                    "floor_z": r["floor_z"], "kind": r["kind"], "declared_jo": r.get("declared_jo"),
                    "area": specmod.Polygon(r["polygon"]).area} for r in s["rooms"]],
         "colliders": geometry.colliders(s, parts.footprints(s)), "doors": dlist, "spawn": s["spawn"], "shots": s.get("shots", []),
-        "tour": s.get("tour", []), "provenance": specmod.provenance(s), "jo_report": specmod.jo_report(s), "scale": s.get("scale_result"),
+        "tour": s.get("tour", []), "panos": s["panos"], "avatar": s.get("avatar", False), "provenance": specmod.provenance(s), "jo_report": specmod.jo_report(s), "scale": s.get("scale_result"),
         "blender": bpy.app.version_string, "samples": samples if bake_light else 0,
     }
     (out / "manifest.json").write_text(json.dumps(man, ensure_ascii=False, indent=1))
@@ -401,7 +536,7 @@ if __name__ == "__main__":
         d = ROOT / "build" / sp["id"]
         m = json.loads((d / "manifest.json").read_text())
         m["lightmaps"] = encode_all(sp, d)
-        m.update({k: sp[k] for k in ("title", "status", "notice", "assumptions", "spawn", "shots", "tour") if k in sp})
+        m.update({k: sp[k] for k in ("title", "status", "notice", "assumptions", "spawn", "shots", "tour", "panos", "avatar") if k in sp})
         (d / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
         raise SystemExit
     build(a.spec, a.samples, a.size, not a.no_bake)

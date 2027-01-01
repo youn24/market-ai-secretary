@@ -125,26 +125,40 @@ export class World {
           const s = this.leafSeg(l, nt), c = closest(p.x, p.z, s);
           return Math.hypot(p.x - c[0], p.z - c[1]) < BODY_R + 0.018;
         });
-        if (hit) { d.blocked = true; break; }
+        if (hit && !(d.target === 1 && this.stepAside(d, nt, p))) { d.blocked = true; break; }
         d.t = nt; moving = true;
       }
     }
     return moving;
   }
 
+  // 開く扉に当たるときは、本人が一歩よける。よける余地がなければ動かさない（扉のほうが止まる）。
+  stepAside(d, nt, p) {
+    const t0 = d.t, [ux, uz] = d.u;
+    d.t = nt;
+    let ok = false;
+    for (const k of [1e-4, 0.04, -0.04, 0.08, -0.08]) {        // まず後ろへ。壁があれば扉に沿って横へ
+      const q = this.move(p, ux * k, uz * k);
+      if (Math.hypot(q.x - p.x, q.z - p.z) < 0.14 && this.canStand(q.x, q.z)) { p.x = q.x; p.z = q.z; ok = true; break; }
+    }
+    d.t = t0;
+    return ok;
+  }
+
   // 手の届く建具。壁の向こうの建具は選ばない。
   reachable(x, z, yaw, max = 1.7) {
     const f = forward(yaw);
-    let best = null, bd = max;
+    let best = null, bs = Infinity;                // 近さだけでなく、正面を向いている扉を優先する
     for (const d of this.doors) {
       const vx = d.center[0] - x, vz = d.center[1] - z, L = Math.hypot(vx, vz);
-      if (L > bd || (L > 0.5 && (vx * f[0] + vz * f[1]) / L < 0.35)) continue;
+      const face = L > 0.05 ? (vx * f[0] + vz * f[1]) / L : 1, score = L + (1 - face) * 0.6;
+      if (L > max || score > bs || (L > 0.5 && face < 0.35)) continue;
       let ok = true;
       for (let t = 0.1; t < L - 0.25 && ok; t += 0.05) {
         const qx = x + (vx / L) * t, qz = z + (vz / L) * t;
         for (const s of this.cam.near(qx, qz)) { const c = closest(qx, qz, s); if (Math.hypot(qx - c[0], qz - c[1]) < 0.03) { ok = false; break; } }
       }
-      if (ok) { best = d; bd = L; }
+      if (ok) { best = d; bs = score; }
     }
     return best;
   }

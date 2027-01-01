@@ -77,6 +77,7 @@ def normalize(raw: dict) -> dict:
     for c in s.get("shots", []):
         c["at"], c["look"] = pt(c["at"]), pt(c["look"])
     s["tour"] = [pt(p) for p in s.get("tour", [])]
+    s["panos"] = [{"at": pt(p[:2]), "room": p[2]} for p in s.get("panos", [])]
     s["H"] = max(r["ceiling_h"] for r in s["rooms"])
     s["defaults"] = d
     validate(s)

@@ -34,6 +34,10 @@ async function boot() {
   renderer.toneMappingExposure = 1.12;
   scene = new THREE.Scene();
   scene.background = sky();
+  if (man.photo) {
+    const b = await new THREE.TextureLoader().loadAsync(url(man.photo.sky));
+    b.mapping = THREE.EquirectangularReflectionMapping; b.colorSpace = THREE.SRGBColorSpace; scene.background = b;
+  }
   camera = new THREE.PerspectiveCamera(70, 1, 0.04, 60);
   camera.rotation.order = "YXZ";
 
@@ -59,6 +63,7 @@ async function boot() {
     const [kind, room] = name.split("|"), p = lib[kind];
     if (kind === "cap") return (mats[id] = new THREE.MeshBasicMaterial({ color: 0x3a3f45 }));
     if (kind === "lamp") return (mats[id] = new THREE.MeshBasicMaterial({ color: 0xffffff, toneMapped: false }));
+    if (p.opacity && p.translucent) return (mats[id] = new THREE.MeshBasicMaterial({ color: 0xe9eef0, transparent: true, opacity: 0.9, depthWrite: false, side: THREE.DoubleSide }));   // 曇りガラス
     const m = new THREE.MeshStandardMaterial({ roughness: p.rough, metalness: p.metal || 0 });
     m.name = name; m.userData.room = room;
     const wrap = async (f, srgb) => {
@@ -72,12 +77,14 @@ async function boot() {
     else if (lms[set]) { m.lightMap = lms[set]; m.lightMapIntensity = man.lightmaps[set].intensity; }
     return (mats[id] = m);
   };
-  const list = [];
+  const list = [], drawn = [];
+  gltf.scene.updateMatrixWorld(true);              // 扉が閉じた状態の位置。写真はこの位置に貼る
   gltf.scene.traverse((o) => o.isMesh && list.push(o));
   for (const o of list) {
     let top = o; while (top.parent !== gltf.scene) top = top.parent;
     const set = top.name.startsWith("door_") ? "doors" : "static";
     o.material = await matFor(o.material.name, set);
+    if (man.photo && top.name !== "cut") { o.material = Photo.attach(o.material, o.matrixWorld); drawn.push(o.material); }
     o.matrixAutoUpdate = true;
   }
   for (const n of [...gltf.scene.children]) { nodes[n.name] = n; scene.add(n); }
@@ -86,9 +93,15 @@ async function boot() {
   world = new World(man);
   for (const d of world.doors) for (const l of d.leaves) { l.obj = nodes[l.node]; l.obj.userData.door = d.id; l.base = l.obj.position.clone(); }
   player = new Player(world, man.spawn);
-  person = makePerson(); scene.add(person);
+  if (man.avatar) { person = makePerson(); scene.add(person); }      // 身長1.70mの縮尺人形。物件側で avatar を立てたときだけ
+  else for (const b of document.querySelectorAll('[data-mode="tp"]')) b.remove();
   step("映り込みを計算中");
-  reflections(Object.values(mats));
+  reflections([...Object.values(mats), ...drawn]);
+  if (man.photo) {
+    S.photo = new Photo(man.photo.panos);
+    step("写真を読み込み中");
+    await S.photo.near(player.x, player.z, true);
+  }
   orbitInit(); ui(); resize();
   addEventListener("resize", resize);
   S.ready = true;
@@ -114,10 +127,97 @@ function sky() {
   return t;
 }
 
+// 写真品質の360°画像を、撮影点から部屋の形へ投影する。撮影点から見えない面は、焼き付けた光の表示に自動で戻る。
+const N_PHOTO = 3;
+class Photo {
+  static U = {
+    uP: { value: Array.from({ length: N_PHOTO }, () => new THREE.Vector3()) }, uW: { value: new THREE.Vector3() }, uOn: { value: 1 },
+    ...Object.fromEntries([0, 1, 2].flatMap((i) => [["uT" + i, { value: null }], ["uD" + i, { value: null }]])),
+  };
+  static attach(base, closed) {
+    const m = base.clone(); m.userData.room = base.userData.room;
+    const uC = { value: closed.clone() };
+    m.onBeforeCompile = (s) => {
+      Object.assign(s.uniforms, Photo.U, { uC });
+      s.vertexShader = "uniform mat4 uC; varying vec3 vPW; varying vec3 vPN;\n" + s.vertexShader.replace("#include <project_vertex>",
+        "#include <project_vertex>\n vPW = (uC * vec4(position, 1.)).xyz; vPN = mat3(uC) * normal;");
+      const one = (i) => `if (uW[${i}] > 0.) {
+        vec3 r = q - uP[${i}]; float d = length(r), c = abs(dot(n, r)) / d;
+        float z = textureCube(uD${i}, r).r;
+        if (d < z + .03 + .005 * d / max(c, .05)) {
+          float w = uW[${i}] * (.1 + c);
+          sum += w * texture2D(uT${i}, vec2(atan(r.x, -r.z) * .15915494 + .5, .5 - asin(clamp(r.y / d, -1., 1.)) * .31830989)).rgb; tot += w;
+        } }`;
+      s.fragmentShader = `uniform vec3 uP[${N_PHOTO}]; uniform vec3 uW; uniform float uOn; varying vec3 vPW; varying vec3 vPN;
+        ${[0, 1, 2].map((i) => `uniform sampler2D uT${i}; uniform samplerCube uD${i};`).join("\n")}\n` + s.fragmentShader.replace("#include <dithering_fragment>",
+        `#include <dithering_fragment>
+        if (uOn > 0.) { vec3 n = normalize(vPN), q = vPW + n * .012, sum = vec3(0.); float tot = 0.;
+        ${[0, 1, 2].map(one).join("\n")}
+        if (tot > 0.) gl_FragColor = vec4(sum / tot, 1.); }`);
+    };
+    m.customProgramCacheKey = () => "photo";
+    return m;
+  }
+  constructor(list) {
+    this.list = list; this.slot = Array(N_PHOTO).fill(null); this.busy = false;
+    this.depthMat = new THREE.ShaderMaterial({
+      vertexShader: "varying vec3 w; void main() { vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }",
+      fragmentShader: "varying vec3 w; uniform vec3 o; void main() { gl_FragColor = vec4(distance(w, o), 0., 0., 1.); }",
+      uniforms: { o: { value: new THREE.Vector3() } }, side: THREE.DoubleSide,
+    });
+    const px = new THREE.DataTexture(new Uint8Array(4), 1, 1); px.needsUpdate = true;
+    const cube = new THREE.WebGLCubeRenderTarget(1);
+    for (let i = 0; i < N_PHOTO; i++) { Photo.U["uT" + i].value = px; Photo.U["uD" + i].value = cube.texture; }
+  }
+  // 今いる部屋を最優先に、近い撮影点を3枚まで持つ（iPhoneのメモリ対策）
+  want(x, z) {
+    const here = world.roomAt(x, z);
+    return this.list.map((p, i) => [Math.hypot(p.at[0] - x, p.at[1] - z) + (here && p.room === here.id ? 0 : 3), i]).sort((a, b) => a[0] - b[0]).slice(0, N_PHOTO).map((a) => a[1]);
+  }
+  settled() { return !this.busy && this.want(player.x, player.z).every((i) => this.slot.some((s) => s && s.i === i)); }
+  async near(x, z, first) {
+    if (this.busy) return;
+    const w = this.want(x, z), todo = w.filter((i) => !this.slot.some((s) => s && s.i === i));
+    if (!todo.length) return;
+    this.busy = true;
+    try { await this.load(todo[0], w); } catch (e) { console.error("写真の読み込みに失敗", e); this.list = this.list.filter((_, i) => i !== todo[0]); }
+    this.busy = false;
+    if (S.ready) apply();                          // 残りがあれば続けて読む
+  }
+  async load(i, keep) {
+    const p = this.list[i], t = await new THREE.TextureLoader().loadAsync(url(p.file));
+    t.flipY = false; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace;
+    const k = this.slot.findIndex((s) => !s || !keep.includes(s.i)), old = this.slot[k];
+    renderer.initTexture(t);
+    this.slot[k] = { i, t, d: this.depth(p), at: p.at };
+    Photo.U["uT" + k].value = t; Photo.U["uD" + k].value = this.slot[k].d.texture;
+    Photo.U.uP.value[k].set(p.at[0], p.y, p.at[1]);
+    if (old) { old.t.dispose(); old.d.dispose(); }
+  }
+  depth(p) {
+    const rt = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    const cc = new THREE.CubeCamera(0.03, 60, rt); cc.position.set(p.at[0], p.y, p.at[1]);
+    this.depthMat.uniforms.o.value.copy(cc.position);
+    const keep = world.doors.flatMap((d) => d.leaves.map((l) => [l.obj, l.obj.position.clone(), l.obj.rotation.y, l.base]));
+    for (const [o, , , b] of keep) { o.position.copy(b); o.rotation.y = 0; }
+    const bg = scene.background, cv = cut.visible, pv = person && person.visible, cl = renderer.clippingPlanes, col = renderer.getClearColor(new THREE.Color()), al = renderer.getClearAlpha();
+    scene.background = null; cut.visible = false; if (person) person.visible = false; renderer.clippingPlanes = []; renderer.setClearColor(0xffffff, 1);
+    scene.overrideMaterial = this.depthMat; scene.add(cc); cc.update(renderer, scene); scene.remove(cc); scene.overrideMaterial = null;
+    scene.background = bg; cut.visible = cv; if (person) person.visible = pv; renderer.clippingPlanes = cl; renderer.setClearColor(col, al);
+    for (const [o, q, r] of keep) { o.position.copy(q); o.rotation.y = r; }
+    return rt;
+  }
+  weigh(x, z, on) {
+    const here = world.roomAt(x, z), w = this.slot.map((s) => (s ? (here && this.list[s.i].room === here.id ? 1 : 0.02) / (0.15 + (s.at[0] - x) ** 2 + (s.at[1] - z) ** 2) ** 1.5 : 0));
+    const m = Math.max(...w, 1e-9);
+    Photo.U.uW.value.set(...w.map((v) => v / m)); Photo.U.uOn.value = on ? 1 : 0;
+  }
+}
+
 // 部屋ごとに1回だけ周囲を撮り、床や金物の映り込みに使う。
 function reflections(mats) {
   const pm = new THREE.PMREMGenerator(renderer), env = {};
-  person.visible = false;
+  if (person) person.visible = false;
   const tm = renderer.toneMapping; renderer.toneMapping = THREE.NoToneMapping;
   for (const r of man.rooms) {
     const xs = r.polygon.map((p) => p[0]), zs = r.polygon.map((p) => p[1]);
@@ -130,7 +230,7 @@ function reflections(mats) {
   renderer.toneMapping = tm;
   const any = env[man.rooms.find((r) => r.kind === "room").id];
   for (const m of mats) if (m.isMeshStandardMaterial) { m.envMap = env[m.userData.room] || any; m.envMapIntensity = 0.85; m.needsUpdate = true; }
-  S.env = env; pm.dispose(); person.visible = true;
+  S.env = env; pm.dispose();
 }
 
 // 縮尺確認を兼ねた身長1.70mの人形
@@ -187,28 +287,31 @@ function apply() {
   const doll = S.mode === "doll";
   cut.visible = doll;
   renderer.clippingPlanes = doll ? [new THREE.Plane(new THREE.Vector3(0, -1, 0), man.cut)] : [];
-  person.position.set(player.x, player.y, player.z);
-  person.rotation.y = -player.yaw;
-  const sw = Math.sin(player.dist * 4.6) * Math.min(1, (player.speed || 0) / 1.2) * 0.5;
-  person.userData.legs.forEach((l, i) => (l.rotation.x = i ? sw : -sw));
-  person.userData.arms.forEach((l, i) => (l.rotation.x = (i ? -sw : sw) * 0.7));
   const room = world.roomAt(player.x, player.z);
-  if (room && S.lastRoom !== room.id) { S.lastRoom = room.id; for (const m of person.userData.mats) { m.envMap = S.env[room.id]; m.envMapIntensity = 1.3; m.needsUpdate = true; } }
+  if (person) {
+    person.position.set(player.x, player.y, player.z);
+    person.rotation.y = -player.yaw;
+    const sw = Math.sin(player.dist * 4.6) * Math.min(1, (player.speed || 0) / 1.2) * 0.5;
+    person.userData.legs.forEach((l, i) => (l.rotation.x = i ? sw : -sw));
+    person.userData.arms.forEach((l, i) => (l.rotation.x = (i ? -sw : sw) * 0.7));
+    if (room && S.lastRoom !== room.id) { S.lastRoom = room.id; for (const m of person.userData.mats) { m.envMap = S.env[room.id]; m.envMapIntensity = 1.3; m.needsUpdate = true; } }
+  }
+  if (S.photo) { S.photo.near(player.x, player.z); S.photo.weigh(player.x, player.z, !doll && !S.plain); }
   if (doll) {
     const fit = (orbit.size * 0.62) / Math.tan((camera.fov * Math.PI) / 360) / Math.min(1, camera.aspect) / orbit.zoom;
     const c = Math.cos(orbit.pitch);
     camera.position.set(orbit.cx + Math.sin(orbit.yaw) * c * fit, Math.sin(orbit.pitch) * fit, orbit.cz + Math.cos(orbit.yaw) * c * fit);
     camera.lookAt(orbit.cx, 0.6, orbit.cz);
-    person.visible = true;
+    if (person) person.visible = true;
   } else if (S.mode === "fp") {
     camera.position.set(player.x, player.y + S.eye, player.z);
     camera.rotation.set(player.pitch, -player.yaw, 0);
-    person.visible = false;
+    if (person) person.visible = false;
   } else {
     const c = world.cameraBack({ x: player.x, y: player.y + 1.5, z: player.z }, player.yaw, player.pitch - 0.12, player.back);
     camera.position.set(c.x, c.y, c.z);
     camera.rotation.set(player.pitch - 0.12, -player.yaw, 0);
-    S.camDist = c.d; person.visible = c.d > 0.62;
+    S.camDist = c.d; if (person) person.visible = c.d > 0.62;
   }
   const near = doll ? null : world.reachable(player.x, player.z, player.yaw);
   S.near = near; const b = $("act");
@@ -258,6 +361,7 @@ function map() {
 }
 
 function setMode(m) {
+  if (m === "tp" && !person) return;
   S.mode = m;
   for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", b.dataset.mode === m);
   document.body.dataset.mode = m;
@@ -344,6 +448,7 @@ function panel() {
 
 // 試験・画像書き出し用の窓口
 window.__naiken = {
+  photoReady: () => !S.photo || S.photo.settled(), plain(v) { S.plain = v; apply(); draw(); },
   S, get man() { return man; }, get world() { return world; }, get player() { return player; },
   setMode, go, apply, draw, manual(v) { S.manual = v; },
   step(dt, input, turn) { const r = advance(dt, input || {}, turn); return r; },
@@ -351,6 +456,6 @@ window.__naiken = {
   orbit(o) { Object.assign(orbit, o); apply(); draw(); },
   info: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, dpr: S.dpr }),
   cam: () => camera.position.toArray(),
-  personHeight() { const b = new THREE.Box3(); person.traverse((o) => { if (o.isMesh && o.name !== "shadow") b.expandByObject(o); }); return b.max.y - b.min.y; },
+  personHeight() { if (!person) return null; const b = new THREE.Box3(); person.traverse((o) => { if (o.isMesh && o.name !== "shadow") b.expandByObject(o); }); return b.max.y - b.min.y; },
 };
 boot().catch((e) => { console.error(e); $("load").textContent = "読み込めませんでした: " + e.message; });

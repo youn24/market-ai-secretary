@@ -16,6 +16,9 @@ def make(pid, url=None):
     man = json.loads((src / "manifest.json").read_text())
     lib = json.loads((src / "materials.json").read_text())
     names = ["manifest.json", "materials.json", "model.glb"] + [l["file"] for l in man["lightmaps"].values()]
+    if man.get("photo"):
+        (dst / "pano").mkdir()
+        names += [man["photo"]["sky"]] + [p["file"] for p in man["photo"]["panos"]]
     raw = (src / "model.glb").read_bytes()
     gl = json.loads(raw[20:20 + int.from_bytes(raw[12:16], "little")])
     used = {m["name"].split("|")[0] for m in gl["materials"]}          # この物件で使う画像だけ入れる
@@ -26,7 +29,7 @@ def make(pid, url=None):
     subprocess.run([str(esb), str(ROOT / "viewer/app.js"), "--bundle", "--minify", "--format=esm", "--target=safari16",
                     f"--outfile={dst / 'app.js'}", "--log-level=error"], check=True)
     html = (ROOT / "viewer/index.html").read_text()
-    note = f'<meta name="claude:search" content="{man["title"]}。ブラウザで室内を歩ける3D内覧。一人称・三人称・立体間取りを切り替え、扉を開閉できる。">'
+    note = f'<meta name="claude:search" content="{man["title"]}。ブラウザで室内を歩ける3D内覧。本人の目線と立体間取りを切り替え、扉を開閉できる。">'
     html = html.replace("<!--SEARCH-->", note).replace("<title>3D内覧</title>", f"<title>{man['title']}</title>")
     (dst / "index.html").write_text(html.replace("<!--APP-->", '<script type="module" src="app.js"></script>'))
     data = {n: f"data:{mimetypes.guess_type(n)[0] or 'application/octet-stream'};base64,"
