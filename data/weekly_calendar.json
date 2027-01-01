@@ -2,38 +2,6 @@
  "saved_at": "2026-12-28",
  "events": [
   {
-   "date": "2026-12-31",
-   "time": "",
-   "event": "12月製造業PMI・非製造業PMI（10:30）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "",
-   "event": "東京証券取引所 大納会（年末年始休業入り）",
-   "country": "",
-   "importance": "high",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "",
-   "event": "ロンドン証券取引所 短縮取引",
-   "country": "",
-   "importance": "medium",
-   "category": "指標"
-  },
-  {
-   "date": "2026-12-31",
-   "time": "",
-   "event": "新規失業保険申請件数（22:30）",
-   "country": "",
-   "importance": "medium",
-   "category": "指標"
-  },
-  {
    "date": "2027-01-01",
    "time": "",
    "event": "米雇用統計（夜・原則第1金曜）",
@@ -202,6 +170,12 @@
    "code": "9984",
    "name": "ソフトバンクグループ",
    "rev_avg": 2155488100000
+  },
+  {
+   "date": "2027-02-15",
+   "code": "4004",
+   "name": "レゾナック",
+   "rev_avg": 345973500000
   }
  ]
 }
