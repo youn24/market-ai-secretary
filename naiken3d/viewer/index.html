@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>3D内覧</title>
+<!--SEARCH-->
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<style>
+:root{--ink:#23282d;--paper:#fffdf9;--line:#d8d2c8;--accent:#b3361e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:#dfe3e4;color:var(--ink);font:16px/1.5 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;outline:0}
+button,select{font:inherit;color:inherit;min-height:44px;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:0 14px;touch-action:manipulation;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid #2f7fa8;outline-offset:2px}
+#head{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));max-width:calc(100% - 158px);background:var(--paper);border-radius:12px;padding:9px 13px}
+#head b{font-size:15px;line-height:1.3}#tag{display:inline-block;font-size:13px;font-weight:700;color:var(--accent)}
+#room{font-size:20px;font-weight:700;line-height:1.35}#dim{font-size:13px;font-variant-numeric:tabular-nums}
+#map{position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));width:122px;height:170px;background:var(--paper);border-radius:12px;cursor:pointer}
+#bar{position:fixed;right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));display:grid;gap:8px;justify-items:stretch}
+#bar [aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#stick{position:fixed;left:calc(20px + env(safe-area-inset-left));bottom:calc(20px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(255,253,249,.5);border:2px solid rgba(35,40,45,.35);touch-action:none}
+#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--ink);opacity:.82;pointer-events:none}
+#act{position:fixed;left:50%;bottom:calc(228px + env(safe-area-inset-bottom));white-space:nowrap;translate:-50% 0;background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;max-width:calc(100% - 32px);padding:8px 18px}
+[data-mode=doll] #stick,[data-mode=doll] #act{display:none}
+#keys{position:fixed;left:50%;translate:-50% 0;bottom:16px;font-size:13px;background:var(--paper);padding:6px 12px;border-radius:8px;display:none}
+@media(hover:hover) and (min-width:900px){#keys{display:block}#act{bottom:72px}#map{width:150px;height:208px}}
+@media(max-height:480px){#bar{grid-template-columns:1fr 1fr}#act{bottom:calc(16px + env(safe-area-inset-bottom))}#map{width:96px;height:133px}}
+#panel{position:fixed;inset:auto 0 0 0;max-height:76%;overflow:auto;background:var(--paper);padding:18px 20px calc(20px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;max-width:620px;margin:auto;-webkit-user-select:text;user-select:text}
+#panel h2{font-size:19px;margin:0 0 6px}#panel h3{font-size:15px;margin:14px 0 2px}#panel p,#panel ul{margin:0;padding-left:0}#panel ul{padding-left:1.2em}
+#panel label{display:flex;gap:10px;align-items:center;margin-top:14px;font-weight:700}#close{width:100%;margin-top:16px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#f3efe8;font-weight:700;padding:24px;text-align:center}
+.ready #load{display:none}
+</style></head>
+<body data-mode="fp">
+<canvas id="c" aria-label="3D室内。ドラッグで見回し、左のスティックかWASDキーで歩きます"></canvas>
+<div id="head"><b id="title"></b><br><span id="tag"></span><div id="room" aria-live="polite"></div><div id="dim"></div></div>
+<canvas id="map" width="300" height="416" aria-label="間取り図。タップした場所へ移動します"></canvas>
+<div id="stick" aria-hidden="true"><div id="knob"></div></div>
+<button id="act" hidden></button>
+<div id="bar">
+<button data-mode="fp" aria-pressed="true">本人目線</button>
+<button data-mode="tp" aria-pressed="false">後ろから</button>
+<button data-mode="doll" aria-pressed="false">立体間取り</button>
+<button id="info" aria-expanded="false">寸法の根拠</button>
+</div>
+<div id="keys">WASD 移動　矢印・ドラッグ 見回す　E 扉　V 視点　Shift 早歩き</div>
+<section id="panel" hidden>
+<h2>この3Dの寸法の根拠</h2><p id="notice"></p>
+<h3>数値の出どころ</h3><p id="prov"></p>
+<h3>広さの突き合わせ（1帖＝1.62㎡、壁芯）</h3><ul id="jo"></ul>
+<h3>仮に決めたこと</h3><ul id="assume"></ul>
+<label>目の高さ <select id="eye"><option value="1.1">1.10m（座位・子ども）</option><option value="1.45">1.45m</option><option value="1.55" selected>1.55m</option><option value="1.68">1.68m</option></select></label>
+<button id="close">閉じる</button></section>
+<div id="load">読み込み中</div>
+<!--APP-->
+</body></html>

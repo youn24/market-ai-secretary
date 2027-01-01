@@ -1,0 +1,8 @@
+node_modules/
+dist/
+build/
+*.blend*
+# 実在物件の資料から起こした寸法データは、権利者の許可が出るまで公開リポジトリに入れない
+specs/private/*
+!specs/private/.gitkeep
+.pytest_cache/

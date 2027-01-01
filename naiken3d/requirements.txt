@@ -1,0 +1,13 @@
+# Python 3.13 が必要（bpy のバージョンと対応）。Windows でも同じ手順で入る。
+bpy==5.3.1
+shapely>=2.1
+numpy
+scipy
+pillow
+opencv-python-headless
+segno
+trimesh
+rtree
+mcp>=2,<3
+pytest
+pyoidn==2.5.1.0    # Intel Open Image Denoise(焼き付けのノイズ除去)。非公式バインディング・MIT
