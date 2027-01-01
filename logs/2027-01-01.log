@@ -1,0 +1,668 @@
+﻿2027-01-01 01:58:13 [INFO] gemini_budget: ✅ Gemini予算管理を有効化（1日20回・予備4回・残り20回）
+﻿2027-01-01 01:58:13 [INFO] cloud_run: ====== クラウド実行開始 [mode=morning] ======
+2027-01-01 01:58:13 [INFO] cloud_run: 実行時刻(JST): 2027-01-01 10:58:13
+2027-01-01 01:58:13 [INFO] cloud_run: --- Step 1: 価格データ取得 ---
+2027-01-01 01:58:14 [INFO] fetch_prices: === 価格データ取得開始 ===
+2027-01-01 01:58:14 [INFO] fetch_prices: [OK] 日経平均(^N225) = 61060.4609 [Yahoo直接API]
+2027-01-01 01:58:15 [WARNING] fetch_prices: 株探 失敗 [0010]: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0010
+2027-01-01 01:58:16 [WARNING] fetch_prices: Yahoo直接API 失敗 [^TOPX]: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=1d&range=5d
+2027-01-01 01:58:16 [ERROR] fetch_prices: [FAIL] TOPIX(^TOPX): 全ソースで取得失敗
+2027-01-01 01:58:16 [WARNING] fetch_prices: 株探 失敗 [0012]: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0012
+2027-01-01 01:58:16 [INFO] fetch_prices: [OK] グロース250(GROWTH250) = 568.9 [グロース250ETF(2516.T)代替]
+2027-01-01 01:58:17 [WARNING] fetch_prices: Yahoo直接API 失敗 [NIY=F]: 'close'
+2027-01-01 01:58:17 [ERROR] fetch_prices: [FAIL] 日経225先物(CME)(NIY=F): 全ソースで取得失敗
+2027-01-01 01:58:17 [INFO] fetch_prices: [OK] S&P500(^GSPC) = 7265.6099 [Yahoo直接API]
+2027-01-01 01:58:17 [WARNING] fetch_prices: Yahoo直接API 失敗 [ES=F]: 'close'
+2027-01-01 01:58:17 [ERROR] fetch_prices: [FAIL] S&P500先物(ES=F): 全ソースで取得失敗
+2027-01-01 01:58:18 [INFO] fetch_prices: [OK] NASDAQ(^IXIC) = 24493.168 [Yahoo直接API]
+2027-01-01 01:58:18 [INFO] fetch_prices: [OK] ダウ(^DJI) = 49520.7812 [Yahoo直接API]
+2027-01-01 01:58:19 [INFO] fetch_prices: [OK] 半導体SOX指数(^SOX) = 9339.9209 [Yahoo直接API]
+2027-01-01 01:58:19 [INFO] fetch_prices: [OK] VIX（恐怖指数）(^VIX) = 17.69 [Yahoo直接API]
+2027-01-01 01:58:20 [INFO] fetch_prices: [OK] 日経VI（日本版恐怖指数）(NIKKEI_VI) = 24.44 [日経公式CSV]
+2027-01-01 01:58:20 [INFO] fetch_prices: [OK] VIX9D（超短期）(^VIX9D) = 15.28 [Yahoo直接API]
+2027-01-01 01:58:20 [INFO] fetch_prices: [OK] VIX3M（3ヶ月）(^VIX3M) = 19.8 [Yahoo直接API]
+2027-01-01 01:58:21 [INFO] fetch_prices: [OK] VVIX（VIXのVIX）(^VVIX) = 88.19 [Yahoo直接API]
+2027-01-01 01:58:21 [INFO] fetch_prices: [OK] SKEW（テールリスク）(^SKEW) = 148.2 [Yahoo直接API]
+2027-01-01 01:58:22 [INFO] fetch_prices: [OK] 米10年金利(^TNX) = 5.2 [Yahoo直接API]
+2027-01-01 01:58:22 [INFO] fetch_prices: [OK] ドル円(USDJPY=X) = 162.427 [Yahoo直接API]
+2027-01-01 01:58:22 [INFO] fetch_prices: [OK] ユーロドル(EURUSD=X) = 1.0597 [Yahoo直接API]
+2027-01-01 01:58:23 [INFO] fetch_prices: [OK] ドル指数(DXY)(DX-Y.NYB) = 107.447 [Yahoo直接API]
+2027-01-01 01:58:23 [INFO] fetch_prices: [OK] ユーロ円(EURJPY=X) = 171.545 [Yahoo直接API]
+2027-01-01 01:58:23 [INFO] fetch_prices: [OK] 米3ヶ月金利(^IRX) = 4.307 [Yahoo直接API]
+2027-01-01 01:58:24 [WARNING] fetch_prices: Yahoo直接API 失敗 [2YY=F]: 'close'
+2027-01-01 01:58:24 [ERROR] fetch_prices: [FAIL] 米2年金利(2YY=F): 全ソースで取得失敗
+2027-01-01 01:58:24 [INFO] fetch_prices: [OK] 米5年金利(^FVX) = 5.031 [Yahoo直接API]
+2027-01-01 01:58:24 [INFO] fetch_prices: [OK] 米10年金利(^TNX) = 5.2 [Yahoo直接API]
+2027-01-01 01:58:26 [INFO] fetch_prices: [OK] 米30年金利(^TYX) = 5.581 [Yahoo直接API]
+2027-01-01 01:58:26 [WARNING] fetch_prices: Yahoo直接API 失敗 [GC=F]: 'close'
+2027-01-01 01:58:26 [ERROR] fetch_prices: [FAIL] 金(GOLD)(GC=F): 全ソースで取得失敗
+2027-01-01 01:58:27 [WARNING] fetch_prices: Yahoo直接API 失敗 [CL=F]: 'close'
+2027-01-01 01:58:27 [ERROR] fetch_prices: [FAIL] WTI原油(CL=F): 全ソースで取得失敗
+2027-01-01 01:58:27 [WARNING] fetch_prices: Yahoo直接API 失敗 [SI=F]: 'close'
+2027-01-01 01:58:27 [ERROR] fetch_prices: [FAIL] 銀(SILVER)(SI=F): 全ソースで取得失敗
+2027-01-01 01:58:27 [WARNING] fetch_prices: Yahoo直接API 失敗 [HG=F]: 'close'
+2027-01-01 01:58:27 [ERROR] fetch_prices: [FAIL] 銅(COPPER)(HG=F): 全ソースで取得失敗
+2027-01-01 01:58:28 [INFO] fetch_prices: [OK] Bitcoin(BTC-USD) = 49138.1094 [Yahoo直接API]
+2027-01-01 01:58:28 [INFO] fetch_prices: [OK] NVIDIA(NVDA) = 136.67 [Yahoo直接API]
+2027-01-01 01:58:29 [INFO] fetch_prices: [OK] Apple(AAPL) = 339.98 [Yahoo直接API]
+2027-01-01 01:58:29 [INFO] fetch_prices: [OK] Tesla(TSLA) = 387.54 [Yahoo直接API]
+2027-01-01 01:58:29 [INFO] fetch_prices: [OK] Microsoft(MSFT) = 462.17 [Yahoo直接API]
+2027-01-01 01:58:30 [INFO] fetch_prices: [OK] Amazon(AMZN) = 271.84 [Yahoo直接API]
+2027-01-01 01:58:30 [INFO] fetch_prices: [OK] Meta(META) = 705.19 [Yahoo直接API]
+2027-01-01 01:58:30 [INFO] fetch_prices: [OK] Alphabet(GOOGL) = 282.05 [Yahoo直接API]
+2027-01-01 01:58:31 [INFO] fetch_prices: [OK] AMD(AMD) = 473.05 [Yahoo直接API]
+2027-01-01 01:58:31 [INFO] fetch_prices: [OK] Broadcom(AVGO) = 393.69 [Yahoo直接API]
+2027-01-01 01:58:31 [INFO] fetch_prices: [OK] Micron(メモリ)(MU) = 698.22 [Yahoo直接API]
+2027-01-01 01:58:32 [INFO] fetch_prices: [OK] Arm(ARM) = 175.4 [Yahoo直接API]
+2027-01-01 01:58:32 [INFO] fetch_prices: [OK] 米半導体ETF(SMH)(SMH) = 437.14 [Yahoo直接API]
+2027-01-01 01:58:33 [INFO] fetch_prices: [OK] 米テックETF(XLK)(XLK) = 165.25 [Yahoo直接API]
+2027-01-01 01:58:33 [INFO] fetch_prices: [OK] 米金融ETF(XLF)(XLF) = 55.43 [Yahoo直接API]
+2027-01-01 01:58:34 [INFO] fetch_prices: [OK] 米エネルギーETF(XLE)(XLE) = 62.67 [Yahoo直接API]
+2027-01-01 01:58:35 [INFO] fetch_prices: [OK] 米公益ETF(XLU)(XLU) = 43.0 [Yahoo直接API]
+2027-01-01 01:58:35 [INFO] fetch_prices: [OK] トヨタ(7203.T) = 3627.0 [Yahoo直接API]
+2027-01-01 01:58:35 [INFO] fetch_prices: [OK] ソフトバンクG(9984.T) = 4387.0 [Yahoo直接API]
+2027-01-01 01:58:36 [INFO] fetch_prices: [OK] ソニーG(6758.T) = 4284.0 [Yahoo直接API]
+2027-01-01 01:58:36 [INFO] fetch_prices: [OK] 三菱UFJ(8306.T) = 3100.0 [Yahoo直接API]
+2027-01-01 01:58:37 [INFO] fetch_prices: [OK] アドバンテスト(6857.T) = 27210.0 [Yahoo直接API]
+2027-01-01 01:58:37 [INFO] fetch_prices: [OK] 信越化学(4063.T) = 5590.0 [Yahoo直接API]
+2027-01-01 01:58:37 [INFO] fetch_prices: [OK] 東京エレクトロン(8035.T) = 8136.0 [Yahoo直接API]
+2027-01-01 01:58:38 [INFO] fetch_prices: [OK] レーザーテック(6920.T) = 37700.0 [Yahoo直接API]
+2027-01-01 01:58:38 [INFO] fetch_prices: [OK] ディスコ(6146.T) = 46500.0 [Yahoo直接API]
+2027-01-01 01:58:39 [INFO] fetch_prices: [OK] 日本郵船（BDI代替）(9101.T) = 7576.0 [Yahoo直接API]
+2027-01-01 01:58:39 [INFO] fetch_prices: [OK] 商船三井（BDI代替）(9104.T) = 2587.5 [Yahoo直接API]
+2027-01-01 01:58:39 [INFO] fetch_prices: [OK] 川崎汽船（BDI代替）(9107.T) = 3542.0 [Yahoo直接API]
+2027-01-01 01:58:40 [WARNING] fetch_prices: [--] NT倍率: 計算に必要なデータが不足
+2027-01-01 01:58:40 [INFO] fetch_prices: [OK] CNN Fear & Greed: 40.8 (恐怖 😟)
+2027-01-01 01:58:40 [INFO] fetch_prices: 価格データ保存: /home/runner/work/market-ai-secretary/market-ai-secretary/data/raw/2027-01-01_prices.json
+2027-01-01 01:58:40 [INFO] fetch_prices: === 取得完了: 成功49件 / 失敗9件 ===
+2027-01-01 01:58:40 [INFO] cloud_run: 価格取得: 49件
+2027-01-01 01:58:40 [INFO] cloud_run: --- Step 1.5: データ健全性チェック ---
+2027-01-01 01:58:40 [INFO] data_integrity: データ健全性: warn / 58指標中 9件に軽微な要確認（重大な異常なし）
+2027-01-01 01:58:40 [INFO] cloud_run: ✅ 58指標中 9件に軽微な要確認（重大な異常なし）
+2027-01-01 01:58:40 [INFO] cloud_run: --- Step 1.6: 多重ソース照合 ---
+2027-01-01 01:58:41 [INFO] source_verify: [^N225] 単一ソース（未照合）: 61060.4609
+2027-01-01 01:58:41 [INFO] source_verify: [^GSPC] 単一ソース（未照合）: 7265.6099
+2027-01-01 01:58:42 [INFO] source_verify: [^IXIC] 単一ソース（未照合）: 24493.168
+2027-01-01 01:58:43 [INFO] source_verify: [USDJPY=X] 単一ソース（未照合）: 162.427
+2027-01-01 01:58:43 [INFO] source_verify: [^VIX] 単一ソース（未照合）: 17.69
+2027-01-01 01:58:44 [WARNING] source_verify: [GC=F] 全ソース取得失敗
+2027-01-01 01:58:44 [WARNING] source_verify: [CL=F] 全ソース取得失敗
+2027-01-01 01:58:45 [INFO] source_verify: [^TNX] 単一ソース（未照合）: 5.2
+2027-01-01 01:58:45 [INFO] source_verify: 多重ソース照合完了: 一致=0 単独=6 乖離=0 取得不能=2
+2027-01-01 01:58:45 [INFO] cloud_run: ✅ 多重照合OK: 一致=0件
+2027-01-01 01:58:45 [INFO] cloud_run: --- Step 2: ニュース取得 ---
+2027-01-01 01:58:45 [INFO] fetch_news: === ニュース取得開始 ===
+2027-01-01 01:58:46 [INFO] fetch_news: [OK] ニュース取得 [日銀 政策金利 利上げ]: 3件
+2027-01-01 01:58:47 [INFO] fetch_news: [OK] ニュース取得 [FRB 利上げ 利下げ 政策金利]: 3件
+2027-01-01 01:58:48 [INFO] fetch_news: [OK] ニュース取得 [米国 CPI インフレ 消費者物価]: 3件
+2027-01-01 01:58:50 [INFO] fetch_news: [OK] ニュース取得 [雇用統計 非農業部門 失業率]: 3件
+2027-01-01 01:58:51 [INFO] fetch_news: [OK] ニュース取得 [GDP 経済成長率 景気]: 3件
+2027-01-01 01:58:53 [INFO] fetch_news: [OK] ニュース取得 [PMI 製造業 景気指数]: 3件
+2027-01-01 01:58:54 [INFO] fetch_news: [OK] ニュース取得 [日経平均 株価 急落 急騰]: 3件
+2027-01-01 01:58:56 [INFO] fetch_news: [OK] ニュース取得 [米国株 ニューヨーク ダウ S&P]: 3件
+2027-01-01 01:58:57 [INFO] fetch_news: [OK] ニュース取得 [ナスダック テック株 AI株]: 3件
+2027-01-01 01:58:58 [INFO] fetch_news: [OK] ニュース取得 [ドル円 為替 円安 円高]: 3件
+2027-01-01 01:59:00 [INFO] fetch_news: [OK] ニュース取得 [米国債 長期金利 10年債]: 3件
+2027-01-01 01:59:01 [INFO] fetch_news: [OK] ニュース取得 [中東 紛争 戦争 地政学リスク]: 3件
+2027-01-01 01:59:03 [INFO] fetch_news: [OK] ニュース取得 [ウクライナ ロシア 戦争]: 3件
+2027-01-01 01:59:04 [INFO] fetch_news: [OK] ニュース取得 [中国 台湾 米中関係 対立]: 3件
+2027-01-01 01:59:06 [INFO] fetch_news: [OK] ニュース取得 [トランプ 関税 貿易 経済政策]: 3件
+2027-01-01 01:59:07 [INFO] fetch_news: [OK] ニュース取得 [米国 財政赤字 国債 予算]: 3件
+2027-01-01 01:59:08 [INFO] fetch_news: [OK] ニュース取得 [決算 増益 減益 業績予想]: 3件
+2027-01-01 01:59:10 [INFO] fetch_news: [OK] ニュース取得 [Apple Google Microsoft Meta 決算 業績]: 3件
+2027-01-01 01:59:11 [INFO] fetch_news: [OK] ニュース取得 [トヨタ ソニー ソフトバンク 決算 業績]: 3件
+2027-01-01 01:59:12 [INFO] fetch_news: [OK] ニュース取得 [エヌビディア NVIDIA 半導体 AI]: 3件
+2027-01-01 01:59:14 [INFO] fetch_news: [OK] ニュース取得 [原油 WTI 価格 OPEC]: 3件
+2027-01-01 01:59:15 [INFO] fetch_news: [OK] ニュース取得 [金 ゴールド 価格 安全資産]: 3件
+2027-01-01 01:59:17 [INFO] fetch_news: [OK] ニュース取得 [ビットコイン 仮想通貨 暗号資産]: 3件
+2027-01-01 01:59:18 [INFO] fetch_news: [OK] ニュース取得 [中国 経済 景気 不動産 不況]: 3件
+2027-01-01 01:59:19 [INFO] fetch_news: [OK] ニュース取得 [欧州 ECB ユーロ圏 景気]: 3件
+2027-01-01 01:59:21 [INFO] fetch_news: [OK] ニュース取得 [日本経済 景気 インフレ 物価上昇]: 3件
+2027-01-01 01:59:22 [INFO] fetch_news: [OK] ニュース取得 [倒産 破綻 経営危機]: 3件
+2027-01-01 01:59:23 [INFO] fetch_news: ニュース保存: /home/runner/work/market-ai-secretary/market-ai-secretary/data/news/2027-01-01_news.json (81件)
+2027-01-01 01:59:23 [INFO] fetch_news: === ニュース取得完了: 81件 ===
+2027-01-01 01:59:23 [INFO] cloud_run: --- Step 3: 追加ニュース取得 ---
+2027-01-01 01:59:23 [INFO] fetch_extra_news: === 追加ニュース・Polymarket 取得開始 ===
+2027-01-01 01:59:23 [INFO] fetch_extra_news: [OK] NHK 経済: 6件
+2027-01-01 01:59:24 [INFO] fetch_extra_news: [OK] NHK トップ: 5件
+2027-01-01 01:59:26 [INFO] fetch_extra_news: [OK] Yahoo! ファイナンス: 6件
+2027-01-01 01:59:27 [INFO] fetch_extra_news: [OK] 東洋経済: 5件
+2027-01-01 01:59:29 [INFO] fetch_extra_news: [OK] テレ東WBS（ワールドビジネスサテライト）: 6件
+2027-01-01 01:59:30 [INFO] fetch_extra_news: [OK] MarketWatch: 5件
+2027-01-01 01:59:31 [INFO] fetch_extra_news: [OK] FXStreet（FX専門）: 0件
+2027-01-01 01:59:32 [INFO] fetch_extra_news: [OK] Investing.com: 5件
+2027-01-01 01:59:33 [INFO] fetch_extra_news: [OK] Yahoo Finance: 0件
+2027-01-01 01:59:34 [INFO] fetch_extra_news: [OK] 日銀公式: 5件
+2027-01-01 01:59:35 [INFO] fetch_extra_news: [OK] 首相官邸: 4件
+2027-01-01 01:59:37 [INFO] fetch_extra_news: [OK] 財務省: 4件
+2027-01-01 01:59:38 [INFO] fetch_extra_news: [OK] トレーダーズウェブ: 5件
+2027-01-01 01:59:40 [INFO] fetch_extra_news: [OK] トレーダーズウェブFX: 4件
+2027-01-01 01:59:41 [INFO] fetch_extra_news: [OK] みんかぶ: 5件
+2027-01-01 01:59:42 [INFO] fetch_extra_news: [OK] みんかぶFX: 4件
+2027-01-01 01:59:44 [INFO] fetch_extra_news: [OK] 日経225専門: 4件
+2027-01-01 01:59:45 [INFO] fetch_extra_news: [OK] OANDA為替: 4件
+2027-01-01 01:59:47 [INFO] fetch_extra_news: [OK] 帝国データバンク: 4件
+2027-01-01 01:59:48 [INFO] fetch_extra_news: [OK] FedWatch利上げ確率: 4件
+2027-01-01 01:59:49 [INFO] fetch_extra_news: [OK] PayPay証券: 3件
+2027-01-01 01:59:51 [INFO] fetch_extra_news: [OK] Polymarket: 37件（金融・経済関連）
+2027-01-01 01:59:51 [INFO] fetch_extra_news: 追加ニュース保存: 88件 / Polymarket: 37件
+2027-01-01 01:59:51 [INFO] fetch_extra_news: === 完了: ニュース88件 / Polymarket37件 ===
+2027-01-01 01:59:51 [INFO] cloud_run: ニュース合計: 169件
+2027-01-01 01:59:51 [INFO] cloud_run: --- Step 4: 指標計算 ---
+2027-01-01 01:59:51 [INFO] indicators: リスク判定: 弱気 (リスクオフ) (スコア=-8.58) [実績較正]
+2027-01-01 01:59:51 [INFO] cloud_run: --- Step 4.5: 爆速通知 → 停止中（朝は1通の決まり。EARLY_NOTIFY=1 で再開）
+2027-01-01 01:59:51 [INFO] cloud_run: --- Step 5: 分析 ---
+2027-01-01 01:59:51 [INFO] analyze: === 分析開始 ===
+2027-01-01 01:59:51 [INFO] analyze: === 分析完了 ===
+2027-01-01 01:59:51 [INFO] cloud_run: --- Step UM: 米国ザラ場ムーバー ---
+2027-01-01 01:59:51 [INFO] us_movers: === 米国ザラ場ムーバー（市場は closed）===
+2027-01-01 01:59:51 [INFO] us_movers: ✅ 73銘柄 / 大きく動いた 1件 / セクター単位 4件
+2027-01-01 01:59:51 [INFO] cloud_run: ✅ 米国ムーバー 1件 / 業界 4件
+2027-01-01 01:59:51 [INFO] cloud_run: --- Step ADR: 日本株ADR（夜間NY） ---
+2027-01-01 01:59:52 [INFO] adr_data: ✅ ADR: 225銘柄 / 主要平均乖離=+0.19%
+2027-01-01 01:59:52 [INFO] cloud_run: ✅ ADR: 225銘柄 主要平均乖離=0.19%
+2027-01-01 01:59:52 [INFO] cloud_run: --- Step US: 米国時間外ムーバー ---
+2027-01-01 01:59:53 [INFO] us_afterhours: ✅ 米国時間外: 1銘柄が大きく変動
+2027-01-01 01:59:53 [INFO] cloud_run: ✅ 米国時間外: 1銘柄が大きく変動
+2027-01-01 01:59:53 [INFO] cloud_run: --- Step AIB: 統合AI解釈（3視点＋シナリオ＋要因）---
+2027-01-01 01:59:55 [INFO] ai_brief: ✅ 統合AI解釈（1回の呼び出しで 4項目＋シナリオ3件）
+2027-01-01 01:59:55 [INFO] cloud_run: ✅ 統合AI解釈完了
+2027-01-01 01:59:55 [INFO] cloud_run: --- Step 5b.5: 校閲ループ ---
+2027-01-01 01:59:55 [INFO] cloud_run: 校閲: 修正なし
+2027-01-01 01:59:55 [INFO] cloud_run: --- Step 5c: 経済指標分析 ---
+2027-01-01 01:59:55 [INFO] economic_indicators: === 経済指標分析開始 ===
+2027-01-01 01:59:58 [INFO] economic_indicators: 経済指標ニュース取得: 16件
+2027-01-01 01:59:58 [INFO] gemini_budget: ⏭ economic_indicators: 停止中（market_driver の入力用。market_driver 自身がニュースを読むので無くても成立）
+2027-01-01 01:59:58 [ERROR] economic_indicators: 経済指標分析エラー: Gemini予算のためスキップ（economic_indicators）
+2027-01-01 01:59:58 [INFO] cloud_run: --- Step 5d: YouTube動画要約 ---
+2027-01-01 01:59:58 [INFO] youtube_summary: === YouTube動画 本格分析開始 ===
+2027-01-01 02:00:01 [INFO] youtube_summary: YouTube最新動画: 8件（直近30時間以内）
+2027-01-01 02:00:05 [INFO] youtube_summary: ✅ 動画解析成功: 日銀はまだまだ『利上げ』する！緩和王国！ジャパン！！ #相場
+2027-01-01 02:00:24 [INFO] youtube_summary: ✅ 動画解析成功: 【エミン・ユルマズ氏】2027年相場どうなる？/2026年の
+2027-01-01 02:00:47 [INFO] youtube_summary: ✅ 動画解析成功: 年明けカウントダウン、毎年恒例ゆく株くる株
+2027-01-01 02:00:51 [INFO] youtube_summary: ✅ 動画解析成功: 【バイク・自動車などの輸送用機器メーカー】本田技研工業　執行
+2027-01-01 02:00:59 [INFO] youtube_summary: ✅ 動画解析成功: 株式投資系、おすすめのYoutube７チャンネル。投資系ユー
+2027-01-01 02:01:02 [INFO] youtube_summary: ✅ 動画解析成功: 夢のメモリMRAMが主役になれない理由、1GBで約18万円?
+2027-01-01 02:01:13 [INFO] youtube_summary: ✅ 動画解析成功: 【米国株 12/31】2027年、かなり大胆な予想です。
+2027-01-01 02:01:29 [INFO] youtube_summary: ✅ 動画解析成功: 【2026年末特別編】「嵐の1年」相場の振り返りと「変化」へ
+2027-01-01 02:01:29 [INFO] youtube_summary: ✅ YouTube本格分析完了: 8本
+2027-01-01 02:01:29 [INFO] cloud_run: ✅ YouTube分析完了 (8件)
+2027-01-01 02:01:29 [INFO] cloud_run: --- Step L3a: 自律AIエージェント ---
+2027-01-01 02:01:29 [WARNING] gemini_budget: ai_agent: 予算表に未登録。とりあえず通します
+2027-01-01 02:01:30 [ERROR] ai_agent: エージェントエラー: 400 * GenerateContentRequest.tools[0].function_declarations[0].parameters.properties[symbols].items: missing field.
+2027-01-01 02:01:30 [INFO] cloud_run: --- Step L3b: テクニカル分析 ---
+2027-01-01 02:01:30 [INFO] technical_ai: === テクニカル分析開始 ===
+2027-01-01 02:01:30 [INFO] technical_ai:   計算中: 日経平均(^N225)
+2027-01-01 02:01:30 [INFO] technical_ai:   計算中: S&P500(^GSPC)
+2027-01-01 02:01:30 [INFO] technical_ai:   計算中: ドル円(USDJPY=X)
+2027-01-01 02:01:30 [INFO] technical_ai:   計算中: Bitcoin(BTC-USD)
+2027-01-01 02:01:31 [INFO] technical_ai: ✅ テクニカルチャート: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/technical_2027-01-01.png
+2027-01-01 02:01:33 [INFO] technical_ai: ✅ テクニカル分析完了: 4銘柄
+2027-01-01 02:01:33 [INFO] cloud_run: ✅ テクニカル分析完了
+2027-01-01 02:01:33 [INFO] cloud_run: --- Step L3b2: 手法シグナル・スキャナー ---
+2027-01-01 02:01:33 [INFO] setup_scanner: ✅ 手法スキャナー完了（3銘柄・マルチタイムフレーム対応）
+2027-01-01 02:01:33 [INFO] cloud_run: ✅ 手法スキャナー完了（3銘柄）
+2027-01-01 02:01:33 [INFO] cloud_run: --- Step L3b3: 銘柄カルテ ---
+2027-01-01 02:01:33 [INFO] financial_analyzer: 財務分析: トヨタ(7203.T)
+2027-01-01 02:01:34 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:34 [WARNING] financial_analyzer: Gemini分析失敗 7203.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:34 [INFO] financial_analyzer: 財務分析: ソフトバンクG(9984.T)
+2027-01-01 02:01:34 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:34 [WARNING] financial_analyzer: Gemini分析失敗 9984.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:34 [INFO] financial_analyzer: 財務分析: ソニーG(6758.T)
+2027-01-01 02:01:35 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:35 [WARNING] financial_analyzer: Gemini分析失敗 6758.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:35 [INFO] financial_analyzer: 財務分析: 三菱UFJ(8306.T)
+2027-01-01 02:01:35 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:35 [WARNING] financial_analyzer: Gemini分析失敗 8306.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:35 [INFO] financial_analyzer: 財務分析: アドバンテスト(6857.T)
+2027-01-01 02:01:35 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:35 [WARNING] financial_analyzer: Gemini分析失敗 6857.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:36 [INFO] financial_analyzer: 財務分析: 信越化学(4063.T)
+2027-01-01 02:01:36 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:36 [WARNING] financial_analyzer: Gemini分析失敗 4063.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:36 [INFO] financial_analyzer: 財務分析: 東京エレクトロン(8035.T)
+2027-01-01 02:01:36 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:36 [WARNING] financial_analyzer: Gemini分析失敗 8035.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:36 [INFO] financial_analyzer: 財務分析: レーザーテック(6920.T)
+2027-01-01 02:01:37 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:37 [WARNING] financial_analyzer: Gemini分析失敗 6920.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:37 [INFO] financial_analyzer: 財務分析: ディスコ(6146.T)
+2027-01-01 02:01:37 [INFO] gemini_budget: ⏭ financial_analyzer: 今日は順番待ち（月曜に実行）
+2027-01-01 02:01:37 [WARNING] financial_analyzer: Gemini分析失敗 6146.T: Gemini予算のためスキップ（financial_analyzer）
+2027-01-01 02:01:37 [INFO] stock_dossier: stock_dossier 完了: 9銘柄 → 上位9件 最高スコア=3
+2027-01-01 02:01:37 [INFO] cloud_run: ✅ 銘柄カルテ完了 9銘柄 最高スコア=3
+2027-01-01 02:01:37 [INFO] cloud_run: --- Step L3c: ポートフォリオ管理 ---
+2027-01-01 02:01:37 [INFO] portfolio: === ポートフォリオ管理開始 ===
+2027-01-01 02:01:37 [INFO] portfolio: ✅ ポートフォリオチャート: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/portfolio_2027-01-01.png
+2027-01-01 02:01:37 [INFO] portfolio: ✅ ポートフォリオ完了: 2銘柄
+2027-01-01 02:01:37 [INFO] cloud_run: ✅ ポートフォリオ完了 2銘柄
+2027-01-01 02:01:37 [INFO] cloud_run: --- Step L3d: シナリオ分析 ---
+2027-01-01 02:01:37 [INFO] cloud_run: ✅ シナリオ分析完了（統合AI解釈から取得）
+2027-01-01 02:01:37 [INFO] cloud_run: --- Step L3e: 予測トラッカー（自己学習） ---
+2027-01-01 02:01:37 [INFO] prediction_tracker: === 予測トラッカー開始 ===
+2027-01-01 02:01:37 [INFO] prediction_tracker: ❌ 採点: 2026-12-30 予測=bear → 2026-12-29終値→2026-12-30終値 +0.50%（bull） ※寄り付き後に記録
+2027-01-01 02:01:37 [INFO] prediction_tracker: 📌 終値どうしで 1件を採点しました
+2027-01-01 02:01:37 [INFO] prediction_tracker: 正解率: 10日=28.6% / 30日=36.8% / Brier30日=None / 検証済=89件
+2027-01-01 02:01:37 [INFO] prediction_tracker: 予測記録: 2027-01-01 → bear (スコア:-8.58 補正後-8.58) / 信頼度C(50.0%)
+2027-01-01 02:01:37 [INFO] prediction_tracker: 正解率: 10日=28.6% / 30日=36.8% / Brier30日=None / 検証済=88件
+2027-01-01 02:01:37 [INFO] prediction_tracker: 正解率: 10日=28.6% / 30日=36.8% / Brier30日=None / 検証済=88件
+2027-01-01 02:01:39 [INFO] prediction_tracker: ✅ 学習フィードバック分析完了
+2027-01-01 02:01:39 [INFO] prediction_tracker: 正解率: 10日=28.6% / 30日=36.8% / Brier30日=None / 検証済=88件
+2027-01-01 02:01:39 [INFO] prediction_tracker: ✅ 予測トラッカー完了 (検証済:89件)
+2027-01-01 02:01:39 [INFO] cloud_run: ✅ 予測トラッカー完了 (直近10日正解率:28.6%)
+2027-01-01 02:01:39 [INFO] cloud_run: --- Step L4a: セクター分析・ローテーション ---
+2027-01-01 02:01:40 [INFO] cloud_run: ✅ セクター分析完了: 全面安
+2027-01-01 02:01:40 [INFO] cloud_run: --- Step L4a2: 日本業種別ランキング ---
+2027-01-01 02:01:40 [INFO] sector_ranking_jp: --- 日本業種別ランキング取得 ---
+2027-01-01 02:01:41 [INFO] sector_ranking_jp: ✅ docs/sector_ranking.json 書き出し（17業種）
+2027-01-01 02:01:41 [INFO] sector_ranking_jp: 首位: 情報通信・サービス他 +2.36% / 最下位: エネルギー資源 -0.72%
+2027-01-01 02:01:41 [INFO] cloud_run: ✅ セクターチャート生成: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/sector_analysis.png
+2027-01-01 02:01:41 [INFO] cloud_run: --- Step L4b: 長期歴史データ分析 ---
+2027-01-01 02:01:42 [INFO] cloud_run: ✅ 歴史分析完了: 回復途上
+2027-01-01 02:01:42 [INFO] cloud_run: --- Step L4c: FRED経済指標 ---
+2027-01-01 02:02:09 [INFO] cloud_run: ✅ FRED取得完了: FF金利4.31% / イールドカーブ0.89bp(正常)
+2027-01-01 02:02:09 [INFO] cloud_run: --- Step L4d: 相関分析 ---
+2027-01-01 02:02:09 [INFO] cloud_run: ✅ 相関分析完了: 日経-ドル円r=-0.056
+2027-01-01 02:02:09 [INFO] cloud_run: バックテスト: 月曜以外のためスキップ
+2027-01-01 02:02:09 [INFO] cloud_run: --- Step L4f: センチメントデータ ---
+2027-01-01 02:02:10 [INFO] cloud_run: ✅ センチメント: 🟡 センチメント中立
+2027-01-01 02:02:10 [INFO] cloud_run: --- Step L5f: Reddit感情分析 ---
+2027-01-01 02:02:10 [INFO] cloud_run: --- Step L5g: 決算前AI分析 ---
+2027-01-01 02:02:11 [INFO] cloud_run: ✅ 決算前分析: 今週の主要決算なし
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step L5h: グローバル市場連鎖 ---
+2027-01-01 02:02:11 [INFO] cloud_run: ✅ 市場連鎖: S&P500翌日予測=neutral (+0.14%)
+2027-01-01 02:02:11 [INFO] cloud_run: J-Quants: 月曜以外のためスキップ
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step L5a.6: 情報源クロスチェック ---
+2027-01-01 02:02:11 [INFO] cross_check: クロスチェック: 2つの分析手法のうち1つが「下落」で一致（やや割れ）
+2027-01-01 02:02:11 [INFO] cloud_run: ✅ 2つの分析手法のうち1つが「下落」で一致（やや割れ）
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step L5a.7: 較正アンサンブル ---
+2027-01-01 02:02:11 [INFO] ensemble: アンサンブル完了: neutral 一致率=71% 信頼度=mid Brier=None
+2027-01-01 02:02:11 [INFO] cloud_run: ✅ アンサンブル: neutral 一致率=71% 信頼度=mid
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step L5c: 強化学習ループ ---
+2027-01-01 02:02:11 [INFO] cloud_run: 強化学習: データ蓄積中（まだ予測データがありません）
+2027-01-01 02:02:11 [INFO] cloud_run: 週次カレンダー: 月曜以外のためスキップ
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step 5e: AI記憶更新 ---
+2027-01-01 02:02:11 [INFO] ai_memory: 記憶更新: 2027-01-01 (合計90日分)
+2027-01-01 02:02:11 [INFO] cloud_run: ✅ AI記憶を更新
+2027-01-01 02:02:11 [INFO] cloud_run: --- Step 6: チャート生成 ---
+2027-01-01 02:02:11 [INFO] visualize: === チャート生成開始（プレミアムデザイン）===
+2027-01-01 02:02:12 [INFO] visualize: ✅ overview: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/overview_2027-01-01.png
+2027-01-01 02:02:13 [INFO] visualize: チャート完了: 3件
+2027-01-01 02:02:13 [INFO] cloud_run: チャート生成: 3件
+2027-01-01 02:02:13 [INFO] cloud_run: --- Step TD: TDnet適時開示ウォッチャー ---
+2027-01-01 02:02:13 [INFO] tdnet_watcher: TDnet 20261231: 全0件取得
+2027-01-01 02:02:13 [INFO] cloud_run: --- Step SH2: 株主還元・M&A/TOB ---
+2027-01-01 02:02:13 [INFO] shareholder_actions: 開示を取得できませんでした（20261231）
+2027-01-01 02:02:13 [INFO] cloud_run: --- Step CA: 材料分析AI ---
+2027-01-01 02:02:13 [INFO] cloud_run: --- Step AN: アノマリーカレンダー ---
+2027-01-01 02:02:13 [INFO] cloud_run: ✅ アノマリー: 5件
+2027-01-01 02:02:13 [INFO] cloud_run: --- Step TR: テーマ株人気ランキング ---
+2027-01-01 02:02:17 [INFO] theme_ranker: テーマ変動: 1件（前回=2026-12-31比）
+2027-01-01 02:02:18 [INFO] cloud_run: ✅ テーマランキング完了
+2027-01-01 02:02:18 [INFO] cloud_run: --- Step SH: 業種ヒートマップ ---
+2027-01-01 02:02:22 [INFO] sector_heatmap: ✅ 業種ヒートマップ: 17業種 / 最強=情報通信・サービス
+2027-01-01 02:02:22 [INFO] cloud_run: ✅ 業種ヒートマップ: 17業種
+2027-01-01 02:02:22 [INFO] cloud_run: --- Step ND: 日経225 内部データ ---
+2027-01-01 02:02:23 [INFO] nikkei_market_data: ✅ 日経内部データ: PER15.71 配当2.775% 益回り6.37 騰落レシオ131.6 空売り41.1% 日経VI24.44
+2027-01-01 02:02:23 [INFO] cloud_run: ✅ 日経内部データ: 騰落レシオ25日=131.6 空売り41.1%
+2027-01-01 02:02:23 [INFO] cloud_run: --- Step VW: バリュエーション節目 ---
+2027-01-01 02:02:23 [INFO] valuation_watch: バリュエーション: ゾーン変化なし（4指標を監視）
+2027-01-01 02:02:23 [INFO] cloud_run: --- Step MW: 景気・信用シグナル ---
+2027-01-01 02:02:23 [INFO] macro_watch: マクロ: ゾーン変化なし（1指標を監視）
+2027-01-01 02:02:23 [INFO] cloud_run: --- Step KW: 株価注意報 ---
+2027-01-01 02:02:23 [INFO] kabutan_warning: === 株探・株価注意報 ===
+2027-01-01 02:02:23 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=3_3
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:24 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=3_4
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:24 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=3_2
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:24 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=7_2
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:25 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=7_1
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:25 [ERROR] kabutan_warning: 取得できませんでした: https://kabutan.jp/warning/?mode=8_1
+Traceback (most recent call last):
+  File "/home/runner/work/market-ai-secretary/market-ai-secretary/src/kabutan_warning.py", line 61, in _get
+    return urllib.request.urlopen(req, context=ctx, timeout=25).read().decode(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 405: Not Allowed
+2027-01-01 02:02:25 [INFO] cloud_run: --- Step GAP: 窓開けスキャン ---
+2027-01-01 02:02:25 [INFO] gap_scanner: === 窓開けスキャン ===
+2027-01-01 02:02:26 [INFO] gap_scanner: ✅ 27銘柄 / 大きな窓 0件（上0・下0）
+2027-01-01 02:02:26 [INFO] cloud_run: ✅ 窓開け 0件
+2027-01-01 02:02:26 [INFO] cloud_run: --- Step MB: 朝の3分ブリーフ ---
+2027-01-01 02:02:26 [INFO] morning_brief: === 朝の3分ブリーフ ===
+2027-01-01 02:02:26 [INFO] us_movers: === 米国ザラ場ムーバー（市場は closed）===
+2027-01-01 02:02:27 [INFO] us_movers: ✅ 73銘柄 / 大きく動いた 1件 / セクター単位 4件
+2027-01-01 02:02:27 [INFO] economic_calendar: === 週次カレンダー生成開始 ===
+2027-01-01 02:02:27 [INFO] economic_calendar: 対象週: 2026-12-28 〜 2027-01-01
+2027-01-01 02:02:27 [INFO] gemini_budget: ⏭ economic_calendar: 今日は順番待ち（木曜に実行）
+2027-01-01 02:02:27 [ERROR] economic_calendar: Geminiカレンダー取得エラー: Gemini予算のためスキップ（economic_calendar）
+2027-01-01 02:02:27 [INFO] upcoming_events: ✅ 今後のイベント: 4件（10日先まで）
+2027-01-01 02:02:27 [INFO] economic_calendar: 確定日程イベント: 3件（FOMC・SQ・雇用統計など）
+2027-01-01 02:02:28 [INFO] economic_calendar: ウォッチリスト決算: 今週0件 / 今後25件
+2027-01-01 02:02:28 [INFO] economic_calendar: 天体イベント: 今週0件 / 水星逆行中=False
+2027-01-01 02:02:29 [INFO] economic_calendar: ✅ カレンダー画像生成: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/weekly_calendar_20261228.png
+2027-01-01 02:02:29 [INFO] economic_calendar: 週次カレンダーを永続化: weekly_calendar.json (3件)
+2027-01-01 02:02:29 [INFO] economic_calendar: カレンダー完了: 3件
+2027-01-01 02:02:29 [INFO] morning_brief: ✅ リスク やや警戒
+2027-01-01 02:02:29 [INFO] cloud_run: ✅ リスク やや警戒
+2027-01-01 02:02:29 [INFO] cloud_run: --- Step AUDIT: データ正確性の監査 ---
+2027-01-01 02:02:29 [INFO] data_audit: === データ正確性の監査 ===
+2027-01-01 02:02:29 [INFO] data_audit:   業種別ランキング: 8件中 異常0件
+2027-01-01 02:02:31 [INFO] data_audit:   米国ムーバー: 8件中 異常0件
+2027-01-01 02:02:33 [INFO] data_audit:   日経寄与度: 8件中 異常0件
+2027-01-01 02:02:33 [INFO] fetch_prices: === 価格データ取得開始 ===
+2027-01-01 02:02:33 [INFO] fetch_prices: [OK] 日経平均(^N225) = 61060.4609 [Yahoo直接API]
+2027-01-01 02:02:34 [WARNING] fetch_prices: 株探 失敗 [0010]: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0010
+2027-01-01 02:02:35 [WARNING] fetch_prices: Yahoo直接API 失敗 [^TOPX]: 404 Client Error: Not Found for url: https://query1.finance.yahoo.com/v8/finance/chart/%5ETOPX?interval=1d&range=5d
+2027-01-01 02:02:35 [ERROR] fetch_prices: [FAIL] TOPIX(^TOPX): 全ソースで取得失敗
+2027-01-01 02:02:36 [WARNING] fetch_prices: 株探 失敗 [0012]: 405 Client Error: Not Allowed for url: https://kabutan.jp/stock/?code=0012
+2027-01-01 02:02:36 [INFO] fetch_prices: [OK] グロース250(GROWTH250) = 568.9 [グロース250ETF(2516.T)代替]
+2027-01-01 02:02:36 [WARNING] fetch_prices: Yahoo直接API 失敗 [NIY=F]: 'close'
+2027-01-01 02:02:36 [ERROR] fetch_prices: [FAIL] 日経225先物(CME)(NIY=F): 全ソースで取得失敗
+2027-01-01 02:02:36 [INFO] fetch_prices: [OK] S&P500(^GSPC) = 7265.6099 [Yahoo直接API]
+2027-01-01 02:02:37 [WARNING] fetch_prices: Yahoo直接API 失敗 [ES=F]: 'close'
+2027-01-01 02:02:37 [ERROR] fetch_prices: [FAIL] S&P500先物(ES=F): 全ソースで取得失敗
+2027-01-01 02:02:37 [INFO] fetch_prices: [OK] NASDAQ(^IXIC) = 24493.168 [Yahoo直接API]
+2027-01-01 02:02:37 [INFO] fetch_prices: [OK] ダウ(^DJI) = 49520.7812 [Yahoo直接API]
+2027-01-01 02:02:38 [INFO] fetch_prices: [OK] 半導体SOX指数(^SOX) = 9339.9209 [Yahoo直接API]
+2027-01-01 02:02:38 [INFO] fetch_prices: [OK] VIX（恐怖指数）(^VIX) = 17.69 [Yahoo直接API]
+2027-01-01 02:02:39 [INFO] fetch_prices: [OK] 日経VI（日本版恐怖指数）(NIKKEI_VI) = 24.44 [日経公式CSV]
+2027-01-01 02:02:39 [INFO] fetch_prices: [OK] VIX9D（超短期）(^VIX9D) = 15.28 [Yahoo直接API]
+2027-01-01 02:02:39 [INFO] fetch_prices: [OK] VIX3M（3ヶ月）(^VIX3M) = 19.8 [Yahoo直接API]
+2027-01-01 02:02:40 [INFO] fetch_prices: [OK] VVIX（VIXのVIX）(^VVIX) = 88.19 [Yahoo直接API]
+2027-01-01 02:02:40 [INFO] fetch_prices: [OK] SKEW（テールリスク）(^SKEW) = 148.2 [Yahoo直接API]
+2027-01-01 02:02:40 [INFO] fetch_prices: [OK] 米10年金利(^TNX) = 5.2 [Yahoo直接API]
+2027-01-01 02:02:41 [INFO] fetch_prices: [OK] ドル円(USDJPY=X) = 162.427 [Yahoo直接API]
+2027-01-01 02:02:41 [INFO] fetch_prices: [OK] ユーロドル(EURUSD=X) = 1.0597 [Yahoo直接API]
+2027-01-01 02:02:41 [INFO] fetch_prices: [OK] ドル指数(DXY)(DX-Y.NYB) = 107.447 [Yahoo直接API]
+2027-01-01 02:02:42 [INFO] fetch_prices: [OK] ユーロ円(EURJPY=X) = 171.545 [Yahoo直接API]
+2027-01-01 02:02:42 [INFO] fetch_prices: [OK] 米3ヶ月金利(^IRX) = 4.307 [Yahoo直接API]
+2027-01-01 02:02:43 [WARNING] fetch_prices: Yahoo直接API 失敗 [2YY=F]: 'close'
+2027-01-01 02:02:43 [ERROR] fetch_prices: [FAIL] 米2年金利(2YY=F): 全ソースで取得失敗
+2027-01-01 02:02:43 [INFO] fetch_prices: [OK] 米5年金利(^FVX) = 5.031 [Yahoo直接API]
+2027-01-01 02:02:43 [INFO] fetch_prices: [OK] 米10年金利(^TNX) = 5.2 [Yahoo直接API]
+2027-01-01 02:02:45 [INFO] fetch_prices: [OK] 米30年金利(^TYX) = 5.581 [Yahoo直接API]
+2027-01-01 02:02:45 [WARNING] fetch_prices: Yahoo直接API 失敗 [GC=F]: 'close'
+2027-01-01 02:02:45 [ERROR] fetch_prices: [FAIL] 金(GOLD)(GC=F): 全ソースで取得失敗
+2027-01-01 02:02:46 [WARNING] fetch_prices: Yahoo直接API 失敗 [CL=F]: 'close'
+2027-01-01 02:02:46 [ERROR] fetch_prices: [FAIL] WTI原油(CL=F): 全ソースで取得失敗
+2027-01-01 02:02:46 [WARNING] fetch_prices: Yahoo直接API 失敗 [SI=F]: 'close'
+2027-01-01 02:02:46 [ERROR] fetch_prices: [FAIL] 銀(SILVER)(SI=F): 全ソースで取得失敗
+2027-01-01 02:02:46 [WARNING] fetch_prices: Yahoo直接API 失敗 [HG=F]: 'close'
+2027-01-01 02:02:46 [ERROR] fetch_prices: [FAIL] 銅(COPPER)(HG=F): 全ソースで取得失敗
+2027-01-01 02:02:47 [INFO] fetch_prices: [OK] Bitcoin(BTC-USD) = 49128.5 [Yahoo直接API]
+2027-01-01 02:02:47 [INFO] fetch_prices: [OK] NVIDIA(NVDA) = 136.67 [Yahoo直接API]
+2027-01-01 02:02:47 [INFO] fetch_prices: [OK] Apple(AAPL) = 339.98 [Yahoo直接API]
+2027-01-01 02:02:48 [INFO] fetch_prices: [OK] Tesla(TSLA) = 387.54 [Yahoo直接API]
+2027-01-01 02:02:48 [INFO] fetch_prices: [OK] Microsoft(MSFT) = 462.17 [Yahoo直接API]
+2027-01-01 02:02:48 [INFO] fetch_prices: [OK] Amazon(AMZN) = 271.84 [Yahoo直接API]
+2027-01-01 02:02:49 [INFO] fetch_prices: [OK] Meta(META) = 705.19 [Yahoo直接API]
+2027-01-01 02:02:49 [INFO] fetch_prices: [OK] Alphabet(GOOGL) = 282.05 [Yahoo直接API]
+2027-01-01 02:02:50 [INFO] fetch_prices: [OK] AMD(AMD) = 473.05 [Yahoo直接API]
+2027-01-01 02:02:50 [INFO] fetch_prices: [OK] Broadcom(AVGO) = 393.69 [Yahoo直接API]
+2027-01-01 02:02:50 [INFO] fetch_prices: [OK] Micron(メモリ)(MU) = 698.22 [Yahoo直接API]
+2027-01-01 02:02:51 [INFO] fetch_prices: [OK] Arm(ARM) = 175.4 [Yahoo直接API]
+2027-01-01 02:02:51 [INFO] fetch_prices: [OK] 米半導体ETF(SMH)(SMH) = 437.14 [Yahoo直接API]
+2027-01-01 02:02:51 [INFO] fetch_prices: [OK] 米テックETF(XLK)(XLK) = 165.25 [Yahoo直接API]
+2027-01-01 02:02:52 [INFO] fetch_prices: [OK] 米金融ETF(XLF)(XLF) = 55.43 [Yahoo直接API]
+2027-01-01 02:02:52 [INFO] fetch_prices: [OK] 米エネルギーETF(XLE)(XLE) = 62.67 [Yahoo直接API]
+2027-01-01 02:02:53 [INFO] fetch_prices: [OK] 米公益ETF(XLU)(XLU) = 43.0 [Yahoo直接API]
+2027-01-01 02:02:53 [INFO] fetch_prices: [OK] トヨタ(7203.T) = 3627.0 [Yahoo直接API]
+2027-01-01 02:02:53 [INFO] fetch_prices: [OK] ソフトバンクG(9984.T) = 4387.0 [Yahoo直接API]
+2027-01-01 02:02:54 [INFO] fetch_prices: [OK] ソニーG(6758.T) = 4284.0 [Yahoo直接API]
+2027-01-01 02:02:54 [INFO] fetch_prices: [OK] 三菱UFJ(8306.T) = 3100.0 [Yahoo直接API]
+2027-01-01 02:02:55 [INFO] fetch_prices: [OK] アドバンテスト(6857.T) = 27210.0 [Yahoo直接API]
+2027-01-01 02:02:55 [INFO] fetch_prices: [OK] 信越化学(4063.T) = 5590.0 [Yahoo直接API]
+2027-01-01 02:02:55 [INFO] fetch_prices: [OK] 東京エレクトロン(8035.T) = 8136.0 [Yahoo直接API]
+2027-01-01 02:02:56 [INFO] fetch_prices: [OK] レーザーテック(6920.T) = 37700.0 [Yahoo直接API]
+2027-01-01 02:02:56 [INFO] fetch_prices: [OK] ディスコ(6146.T) = 46500.0 [Yahoo直接API]
+2027-01-01 02:02:57 [INFO] fetch_prices: [OK] 日本郵船（BDI代替）(9101.T) = 7576.0 [Yahoo直接API]
+2027-01-01 02:02:57 [INFO] fetch_prices: [OK] 商船三井（BDI代替）(9104.T) = 2587.5 [Yahoo直接API]
+2027-01-01 02:02:57 [INFO] fetch_prices: [OK] 川崎汽船（BDI代替）(9107.T) = 3542.0 [Yahoo直接API]
+2027-01-01 02:02:58 [WARNING] fetch_prices: [--] NT倍率: 計算に必要なデータが不足
+2027-01-01 02:02:58 [INFO] fetch_prices: [OK] CNN Fear & Greed: 40.8 (恐怖 😟)
+2027-01-01 02:02:58 [INFO] fetch_prices: 価格データ保存: /home/runner/work/market-ai-secretary/market-ai-secretary/data/raw/2027-01-01_prices.json
+2027-01-01 02:02:58 [INFO] fetch_prices: === 取得完了: 成功49件 / 失敗9件 ===
+2027-01-01 02:02:58 [INFO] data_audit:   主要価格: 4件中 異常0件
+2027-01-01 02:02:59 [INFO] data_audit:   窓開け: 6件中 異常0件
+2027-01-01 02:02:59 [INFO] data_audit: ✅ 検算した34件すべて一致
+2027-01-01 02:02:59 [INFO] cloud_run: --- Step NI: 日経寄与度 ---
+2027-01-01 02:02:59 [INFO] nikkei_impact: === 日経平均への寄与度 ===
+2027-01-01 02:03:00 [INFO] nikkei_impact: ✅ 30銘柄 / 押し上げ+251円 押し下げ-97円 / 上位3銘柄の割合 44%
+2027-01-01 02:03:00 [INFO] cloud_run: ✅ 日経寄与度: 差し引き 154.4円
+2027-01-01 02:03:00 [INFO] cloud_run: --- Step CS: チャートの形 ---
+2027-01-01 02:03:02 [INFO] candlestick: 形の重なり: 3件
+2027-01-01 02:03:02 [INFO] cloud_run: ✅ 形の重なり 3件
+2027-01-01 02:03:02 [INFO] cloud_run: --- Step RG: リスク計器盤 ---
+2027-01-01 02:03:02 [INFO] risk_gauges: === リスク計器盤 ===
+2027-01-01 02:03:03 [INFO] risk_gauges: 取得できず（この計器は表示しません）: 米2年金利
+2027-01-01 02:03:06 [INFO] risk_gauges: ✅ 計器 24件 / 大きく動いた 6件
+2027-01-01 02:03:06 [INFO] cloud_run: ✅ 計器24件 / 大きく動いた6件
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step RS: リスクオン/オフ判定 ---
+2027-01-01 02:03:06 [INFO] risk_sentiment: リスク選好: 通常範囲（off=0.0 on=0.0）
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step SE: 市場心理の極値・反転 ---
+2027-01-01 02:03:06 [INFO] sentiment_extreme: 市場心理: 極値・反転なし（F&G=40.8 VIX=17.69）
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step PW: 政策金利ウォッチ ---
+2027-01-01 02:03:06 [ERROR] policy_watch: 政策金利: FRB・日銀とも取得できませんでした（FRED_API_KEYが未設定（GitHub SecretsにFRED_API_KEYの登録が必要））
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step MD: 相場変動の要因分析 ---
+2027-01-01 02:03:06 [INFO] market_driver: 市場要因分析: 大きな変動なし（分析はスキップ）
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step MS: 市場内部シグナル ---
+2027-01-01 02:03:06 [INFO] market_signals: 市場内部シグナル: 変化なし（4指標を監視）
+2027-01-01 02:03:06 [INFO] cloud_run: --- Step KD: 株ドラゴン ランキング ---
+2027-01-01 02:03:17 [INFO] kabudragon: ✅ 株ドラゴン取得完了（4/4ランキング）
+2027-01-01 02:03:17 [INFO] cloud_run: ✅ 株ドラゴン: 4ランキング取得
+2027-01-01 02:03:17 [INFO] cloud_run: --- Step STW: 米国個人投資家の感情 ---
+2027-01-01 02:03:17 [INFO] stocktwits: ✅ Stocktwits: 6銘柄（基準強気率 69%）
+2027-01-01 02:03:17 [INFO] cloud_run: ✅ Stocktwits: 6銘柄
+2027-01-01 02:03:17 [INFO] cloud_run: --- Step HEAT: 個人投資家の過熱度 ---
+2027-01-01 02:03:17 [INFO] retail_heat: ✅ 個人投資家の過熱度: 71.1（過熱）
+2027-01-01 02:03:17 [INFO] cloud_run: ✅ 過熱度: 71.1（過熱）
+2027-01-01 02:03:17 [INFO] cloud_run: --- Step HOT: 話題株ウォッチ（数字×株クラ） ---
+2027-01-01 02:03:26 [INFO] kabudragon: ✅ 株ドラゴン取得完了（4/4ランキング）
+2027-01-01 02:03:31 [INFO] hot_stocks: ✅ 話題株ウォッチ: 3銘柄（Gemini不使用）
+2027-01-01 02:03:31 [INFO] cloud_run: ✅ 話題株ウォッチ: 3銘柄
+2027-01-01 02:03:31 [INFO] cloud_run: --- Step PTS: PTS夜間 急騰急落 ---
+2027-01-01 02:03:34 [WARNING] pts_data: PTS: データ取得できず → up: HTTP 405（2,541字） ／ down: HTTP 405（2,541字）
+2027-01-01 02:03:34 [INFO] cloud_run: --- Step MACRO: マクロレジーム判定 ---
+2027-01-01 02:03:34 [INFO] fundamental_signals: マクロシグナル: 該当なし（キャッシュも無し）
+2027-01-01 02:03:34 [INFO] cloud_run: --- Step CFD: CFD/24時間先物・SQ ---
+2027-01-01 02:03:36 [INFO] cfd_sq: ✅ CFD/SQ: 先物0本 商品2本 CMEギャップ=None% SQまで7日
+2027-01-01 02:03:36 [INFO] cloud_run: ✅ CFD/SQ: CMEギャップ=None% SQ=01/08(金)
+2027-01-01 02:03:36 [INFO] cloud_run: --- Step EV: 今後のイベント予定 ---
+2027-01-01 02:03:36 [INFO] upcoming_events: ✅ 今後のイベント: 4件（10日先まで）
+2027-01-01 02:03:36 [INFO] cloud_run: ✅ 今後のイベント: 4件
+2027-01-01 02:03:36 [INFO] cloud_run: --- Step DD: 下落×割安スクリーナー ---
+2027-01-01 02:03:45 [INFO] drawdown_screener: 下落×割安: 94/94銘柄を計算、下げた銘柄 46 → 割安候補 17・要注意 9・割高のまま 14
+2027-01-01 02:03:45 [INFO] cloud_run: ✅ 下落×割安: 割安候補 17・要注意 9
+2027-01-01 02:03:46 [INFO] cloud_run: ✅ 恐怖指数: 日経VI 24.44（普通）
+2027-01-01 02:03:46 [INFO] cloud_run: --- Step PH: 1ヶ月の値動きヒストリー ---
+2027-01-01 02:03:46 [INFO] price_history: ✅ ヒストリー取得: 4系列 / 23日分
+2027-01-01 02:03:46 [INFO] cloud_run: ✅ ヒストリー: 4系列／23日分
+2027-01-01 02:03:46 [INFO] cloud_run: --- Step PA: 保有銘柄の含み損益 ---
+2027-01-01 02:03:46 [INFO] cloud_run: ✅ 保有銘柄: 2銘柄／評価損益 +86,450円／アラート1件
+2027-01-01 02:03:46 [INFO] cloud_run: --- Step DTS: 今日動きやすい銘柄 ---
+2027-01-01 02:03:46 [INFO] daytrade_screener: デイトレ候補 56銘柄を分析…
+2027-01-01 02:03:47 [INFO] daytrade_screener: ✅ デイトレ抽出: 56銘柄→上位6（首位 キオクシア 67.7点）
+2027-01-01 02:03:47 [INFO] cloud_run: ✅ デイトレ候補: 56銘柄→上位6（首位 キオクシア 68点）
+2027-01-01 02:03:47 [INFO] cloud_run: --- Step CHR: AIキャラクターコメント生成（詳細材料つき） ---
+2027-01-01 02:03:57 [INFO] cloud_run: ✅ ガネーシャ＆カワウソ コメント生成完了（詳細材料反映）
+2027-01-01 02:03:57 [INFO] cloud_run: --- Step 7: HTMLレポート生成 ---
+2027-01-01 02:03:57 [INFO] cloud_run: HTMLレポート保存: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/2027-01-01_morning.html
+2027-01-01 02:03:57 [INFO] cloud_run: --- Step 7a2: デザインAIレポート（リッチ公開版） ---
+2027-01-01 02:03:59 [INFO] design_ai: ✅ デザインAIレポート生成: /home/runner/work/market-ai-secretary/market-ai-secretary/docs/daily_report.html（1,564,252バイト）
+2027-01-01 02:03:59 [INFO] cloud_run: ✅ 公開レポート更新済み（1,564,252バイト・本日の日付を確認）
+2027-01-01 02:03:59 [INFO] cloud_run: --- Step 7b: note記事生成 ---
+2027-01-01 02:03:59 [INFO] note_article: note記事: エグゼクティブサマリー生成中...
+2027-01-01 02:03:59 [INFO] gemini_budget: ⏭ note_article: 今日は順番待ち（土・日曜に実行）
+2027-01-01 02:03:59 [WARNING] note_article: Gemini サマリー生成失敗: Gemini予算のためスキップ（note_article）
+2027-01-01 02:03:59 [INFO] note_article: ✅ note記事生成完了: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/2027-01-01_note_article.md
+2027-01-01 02:03:59 [INFO] cloud_run: ✅ note記事生成完了: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/2027-01-01_note_article.md
+2027-01-01 02:03:59 [INFO] cloud_run: --- Step 7c: note カバー画像生成 ---
+2027-01-01 02:04:00 [INFO] note_cover: ✅ note カバー画像生成（HTML/gold）: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/2027-01-01_note_cover.png
+2027-01-01 02:04:00 [INFO] cloud_run: ✅ note カバー画像: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/2027-01-01_note_cover.png
+2027-01-01 02:04:00 [INFO] cloud_run: --- Step MAIL: HTMLメール ---
+2027-01-01 02:04:00 [INFO] notify_email: メール未設定のためスキップします（未設定: SMTP_HOST, SMTP_USER, SMTP_PASS, MAIL_TO）
+2027-01-01 02:04:00 [INFO] cloud_run: --- Step 8: Telegram通知 ---
+2027-01-01 02:04:01 [INFO] notify_telegram: ✅ Telegramボット有効: @maket_ai_nakada_bot
+2027-01-01 02:04:01 [INFO] morning_brief: === 朝の3分ブリーフ ===
+2027-01-01 02:04:02 [INFO] us_movers: === 米国ザラ場ムーバー（市場は closed）===
+2027-01-01 02:04:03 [INFO] us_movers: ✅ 73銘柄 / 大きく動いた 1件 / セクター単位 4件
+2027-01-01 02:04:03 [INFO] economic_calendar: === 週次カレンダー生成開始 ===
+2027-01-01 02:04:03 [INFO] economic_calendar: 対象週: 2026-12-28 〜 2027-01-01
+2027-01-01 02:04:03 [INFO] gemini_budget: ⏭ economic_calendar: 今日は順番待ち（木曜に実行）
+2027-01-01 02:04:03 [ERROR] economic_calendar: Geminiカレンダー取得エラー: Gemini予算のためスキップ（economic_calendar）
+2027-01-01 02:04:03 [INFO] upcoming_events: ✅ 今後のイベント: 4件（10日先まで）
+2027-01-01 02:04:03 [INFO] economic_calendar: 確定日程イベント: 3件（FOMC・SQ・雇用統計など）
+2027-01-01 02:04:04 [INFO] economic_calendar: ウォッチリスト決算: 今週0件 / 今後25件
+2027-01-01 02:04:04 [INFO] economic_calendar: 天体イベント: 今週0件 / 水星逆行中=False
+2027-01-01 02:04:04 [INFO] economic_calendar: ✅ カレンダー画像生成: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/weekly_calendar_20261228.png
+2027-01-01 02:04:04 [INFO] economic_calendar: 週次カレンダーを永続化: weekly_calendar.json (3件)
+2027-01-01 02:04:04 [INFO] economic_calendar: カレンダー完了: 3件
+2027-01-01 02:04:04 [INFO] morning_brief: ✅ リスク やや警戒
+2027-01-01 02:04:05 [INFO] notify_telegram: Telegram ボタン付きメッセージ送信 ✅
+2027-01-01 02:04:05 [INFO] notify_telegram: ✅ 朝レポート送信（1通）
+2027-01-01 02:04:05 [INFO] cloud_run: --- Step L5i: LINE通知 ---
+2027-01-01 02:04:05 [INFO] notify_line: LINE 未設定 — スキップ（LINE_CHANNEL_TOKEN / LINE_TO）
+2027-01-01 02:04:05 [INFO] cloud_run: --- Step 8b: note記事生成 ---
+2027-01-01 02:04:05 [INFO] note_article_generator: ✅ note記事生成完了: data/note_article_2027-01-01.md
+2027-01-01 02:04:05 [INFO] cloud_run: ✅ note記事生成完了: data/note_article_2027-01-01.md
+2027-01-01 02:04:05 [INFO] cloud_run: --- Step 8d: X自動投稿 ---
+2027-01-01 02:04:05 [ERROR] notify_x: X投稿エラー
+2027-01-01 02:04:05 [WARNING] cloud_run: X投稿失敗（API設定確認）
+2027-01-01 02:04:05 [INFO] cloud_run: --- Step VID: 要約ナレーション動画 ---
+2027-01-01 02:04:07 [INFO] summary_card: ✅ サマリーカード生成（HTML→PNG）: /home/runner/work/market-ai-secretary/market-ai-secretary/reports/charts/summary_card_2027-01-01.png
+2027-01-01 02:07:00 [INFO] cloud_run: ✅ 要約動画 準備完了: /tmp/vsum_dvyvxgu4/summary.mp4
+2027-01-01 02:07:00 [INFO] cloud_run: 📊 稼働: 16/19 機能
+2027-01-01 02:07:00 [WARNING] cloud_run: ⚠️ データ取得できず: PTS夜間, 政策金利, 要因分析
+2027-01-01 02:07:00 [INFO] cloud_run: --- Step DIAG: システム自己診断 ---
+2027-01-01 02:07:00 [INFO] publish_check: === 公開物の実地点検 (https://youn24.github.io/market-ai-secretary) ===
+2027-01-01 02:07:01 [INFO] publish_check: ✅ 公開レポート: 2026-12-31 (1,531,363バイト) / 1日前の内容（休場日なら正常）
+2027-01-01 02:07:01 [INFO] self_diagnosis: 🩺 自己診断: 異常なし（100点）
+2027-01-01 02:07:01 [WARNING] run_recorder: 📝 実行記録: 3件の失敗を記録 → last_run_report.json
+2027-01-01 02:07:01 [INFO] cloud_run: ====== クラウド実行完了 ======
