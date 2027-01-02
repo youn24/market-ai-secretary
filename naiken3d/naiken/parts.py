@@ -56,10 +56,12 @@ def kitchen_l(b, w, d, h, f):
     R, L = w / 2, -w / 2
     P = Polygon([(L + g, 0), (R, 0), (R, d), (R - k, d), (R - k, k + c), (R - k - c, k), (L + g, k)])
     b.slab(P.buffer(-.05, join_style="mitre"), 0, .09, "sash_black")
-    b.slab(P.buffer(-.021, join_style="mitre"), .09, .80, "gloss_white")
     sx, sy, hw, hd = R - .33, k + c + .40, .19, .32
+    body = P.buffer(-.021, join_style="mitre")
+    b.slab(body, .09, .62, "gloss_white")
+    b.slab(body.difference(box(sx - hw - .01, sy - hd - .01, sx + hw + .01, sy + hd + .01)), .62, .80, "gloss_white")      # 流しの底より上はくり抜く
     b.slab(P.difference(box(sx - hw, sy - hd, sx + hw, sy + hd).buffer(-.04).buffer(.04)), .80, .84, "steel")
-    b.loft([(sx, sy, .84, hw, hd, .04), (sx, sy, .83, hw - .004, hd - .004, .04), (sx, sy, .66, hw - .02, hd - .02, .05), (sx, sy, .65, hw - .05, hd - .05, .05)], "steel", cap1=True)
+    b.loft([(sx, sy, .84, hw, hd, .04), (sx, sy, .83, hw - .004, hd - .004, .04), (sx, sy, .66, hw - .02, hd - .02, .05), (sx, sy, .65, hw - .05, hd - .05, .05)], "steel_dark", cap1=True)
     b.cyl(sx, sy, .651, .055, .004, "chrome")
     for x, y, ww, dd in ((g / 2, .012, w - g, .024), (R - .012, d / 2, .024, d)):
         b.box(x, y, .84, ww, dd, .13, "steel", .006)
@@ -317,9 +319,9 @@ def shoji_panel(b, w, d, h, f):
     b.box(0, d / 2, 0, w - 2 * k, d, lo, "wood_dark")
     b.box(0, d / 2, h - hi, w - 2 * k, d, hi, "wood_dark")
     for j in range(1, 4):
-        b.box(-w / 2 + k + (w - 2 * k) * j / 4, d / 2, lo, .008, .016, h - lo - hi, "wood_dark")
+        b.box(-w / 2 + k + (w - 2 * k) * j / 4, d / 2, lo, .012, .018, h - lo - hi, "wood_dark")
     for j in range(1, 9):
-        b.box(0, d / 2, lo + (h - lo - hi) * j / 9, w - 2 * k, .016, .008, "wood_dark")
+        b.box(0, d / 2, lo + (h - lo - hi) * j / 9, w - 2 * k, .018, .012, "wood_dark")
     b.box(0, d / 2 - .009, lo, w - 2 * k, .002, h - lo - hi, "shoji")
 
 

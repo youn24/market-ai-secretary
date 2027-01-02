@@ -95,3 +95,18 @@ def test_phone_budget(m):
     assert man["triangles"] < 150_000
     size = sum((D / f).stat().st_size for f in ["model.glb", *[l["file"] for l in man["lightmaps"].values()]])
     assert size < 8e6
+
+
+def test_sink_is_hollow():
+    """L型キッチンの流しに、戸棚の箱が突き出していない（上から見て底まで17cm以上）。"""
+    from naiken import build, parts
+    b = build.Solid("kitchen")
+    parts.kitchen_l(b, 2.27, 2.05, 2.3, {})
+    k, _, c = parts.KL
+    x, y = 2.27 / 2 - .33, k + c + .40
+    top = -1
+    for pts, mat in b.faces:
+        zs = [p[2] for p in pts]
+        if max(zs) - min(zs) < 1e-6 and zs[0] < 1.0 and Polygon([p[:2] for p in pts]).buffer(0).contains(Polygon([(x + .08, y + .1), (x + .09, y + .1), (x + .09, y + .11)])):
+            top = max(top, zs[0])
+    assert 0 < top < .67, top

@@ -131,7 +131,7 @@ function sky() {
 const N_PHOTO = 3;
 class Photo {
   static U = {
-    uP: { value: Array.from({ length: N_PHOTO }, () => new THREE.Vector3()) }, uW: { value: new THREE.Vector3() }, uOn: { value: 1 },
+    uP: { value: Array.from({ length: N_PHOTO }, () => new THREE.Vector3()) }, uW: { value: new THREE.Vector3() }, uOn: { value: 1 }, uK: { value: new THREE.Vector3(1, 1, 1) },
     ...Object.fromEntries([0, 1, 2].flatMap((i) => [["uT" + i, { value: null }], ["uD" + i, { value: null }]])),
   };
   static attach(base, closed) {
@@ -143,17 +143,25 @@ class Photo {
         "#include <project_vertex>\n vPW = (uC * vec4(position, 1.)).xyz; vPN = mat3(uC) * normal;");
       const one = (i) => `if (uW[${i}] > 0.) {
         vec3 r = q - uP[${i}]; float d = length(r), c = abs(dot(n, r)) / d;
-        float z = textureCube(uD${i}, r).r;
-        if (d < z + .03 + .005 * d / max(c, .05)) {
-          float w = uW[${i}] * (.1 + c);
+        float lim = d - .03 - .005 * d / max(c, .05), v = 0.;       // 輪郭の隣は4点で見て、手前の物の色がにじむ所を除く
+        vec3 a = normalize(cross(r, abs(r.y) < .9 * d ? vec3(0., 1., 0.) : vec3(1., 0., 0.))) * d * .0022, e = normalize(cross(r, a)) * d * .0022;
+        v = step(lim, textureCube(uD${i}, r + a).r) + step(lim, textureCube(uD${i}, r - a).r) + step(lim, textureCube(uD${i}, r + e).r) + step(lim, textureCube(uD${i}, r - e).r);
+        if (v > 2.) {
+          v = v * .5 - 1.; seen = max(seen, v);
+          float w = uW[${i}] * (.1 + c) * v;
           sum += w * texture2D(uT${i}, vec2(atan(r.x, -r.z) * .15915494 + .5, .5 - asin(clamp(r.y / d, -1., 1.)) * .31830989)).rgb; tot += w;
         } }`;
-      s.fragmentShader = `uniform vec3 uP[${N_PHOTO}]; uniform vec3 uW; uniform float uOn; varying vec3 vPW; varying vec3 vPN;
-        ${[0, 1, 2].map((i) => `uniform sampler2D uT${i}; uniform samplerCube uD${i};`).join("\n")}\n` + s.fragmentShader.replace("#include <dithering_fragment>",
+      s.fragmentShader = `uniform vec3 uP[${N_PHOTO}]; uniform vec3 uW; uniform float uOn; uniform vec3 uK; vec3 raw; varying vec3 vPW; varying vec3 vPN;
+        ${[0, 1, 2].map((i) => `uniform sampler2D uT${i}; uniform samplerCube uD${i};`).join("\n")}\n` + s.fragmentShader.replace("#include <tonemapping_fragment>", "raw = gl_FragColor.rgb;\n#include <tonemapping_fragment>").replace("#include <dithering_fragment>",
         `#include <dithering_fragment>
-        if (uOn > 0.) { vec3 n = normalize(vPN), q = vPW + n * .012, sum = vec3(0.); float tot = 0.;
+        if (uOn > 0.) { vec3 n = normalize(vPN), q = vPW + n * .012, sum = vec3(0.); float tot = 0., seen = 0.;
         ${[0, 1, 2].map(one).join("\n")}
-        if (tot > 0.) gl_FragColor = vec4(sum / tot, 1.); }`);
+        if (uOn > 1.5) seen = 0.;                                   // 予備の表示だけを描く（明るさ合わせ用）
+        vec3 x = raw * uK;                                         // naiken/photo.py の develop と同じ現像
+        x = clamp(x * (1. + x / 9.) / (1. + x * .42), 0., 1.);
+        x = mix(x * 12.92, 1.055 * pow(x, vec3(1. / 2.4)) - .055, step(.0031308, x));
+        x += .10 * (x - .5) * (1. - abs(2. * x - 1.));
+        gl_FragColor = vec4(mix(x, sum / max(tot, 1e-5), seen), mix(gl_FragColor.a, 1., seen)); }`);
     };
     m.customProgramCacheKey = () => "photo";
     return m;
@@ -195,7 +203,7 @@ class Photo {
     if (old) { old.t.dispose(); old.d.dispose(); }
   }
   depth(p) {
-    const rt = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
+    const rt = new THREE.WebGLCubeRenderTarget(1024, { type: THREE.HalfFloatType, format: THREE.RedFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter });
     const cc = new THREE.CubeCamera(0.03, 60, rt); cc.position.set(p.at[0], p.y, p.at[1]);
     this.depthMat.uniforms.o.value.copy(cc.position);
     const keep = world.doors.flatMap((d) => d.leaves.map((l) => [l.obj, l.obj.position.clone(), l.obj.rotation.y, l.base]));
@@ -210,7 +218,9 @@ class Photo {
   weigh(x, z, on) {
     const here = world.roomAt(x, z), w = this.slot.map((s) => (s ? (here && this.list[s.i].room === here.id ? 1 : 0.02) / (0.15 + (s.at[0] - x) ** 2 + (s.at[1] - z) ** 2) ** 1.5 : 0));
     const m = Math.max(...w, 1e-9);
-    Photo.U.uW.value.set(...w.map((v) => v / m)); Photo.U.uOn.value = on ? 1 : 0;
+    Photo.U.uW.value.set(...w.map((v) => v / m)); Photo.U.uOn.value = on ? (S.spare ? 2 : 1) : 0;
+    const k = man.photo.keys; if (here && k[here.id]) this.key = k[here.id];      // 収納の中などは直前の部屋の現像のまま
+    Photo.U.uK.value.set(...(this.key || Object.values(k)[0]));
   }
 }
 
@@ -449,6 +459,7 @@ function panel() {
 // 試験・画像書き出し用の窓口
 window.__naiken = {
   photoReady: () => !S.photo || S.photo.settled(), plain(v) { S.plain = v; apply(); draw(); },
+  spare(v) { S.spare = v; apply(); draw(); },                            // tools/match.cjs 用
   S, get man() { return man; }, get world() { return world; }, get player() { return player; },
   setMode, go, apply, draw, manual(v) { S.manual = v; },
   step(dt, input, turn) { const r = advance(dt, input || {}, turn); return r; },

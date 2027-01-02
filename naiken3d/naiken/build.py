@@ -181,13 +181,13 @@ def railing(s):
         u, n, L = specmod.frame_of(w)
         q, k = b.sub(), max(1, round(L / 1.05))
         for i in range(k):
-            q.box(-L / 2 + L * i / k, 0, .10, .06, .06, 1.0 if i else 2.28, "sash_black")
+            q.box(-L / 2 + L * i / k, 0, .10, .06, .06, 1.0 if i else 2.11, "sash_black")
             span, c = L / k - .06, -L / 2 + L * (i + .5) / k
             m = max(1, int(span / .195))
             for j in range(m):
                 for z in range(3):
                     q.box(c + (j - (m - 1) / 2) * .195, 0, .24 + z * .2, .178, .07, .182, "glassblock", .012)
-        for z, h, dd in ((1.08, .05, .09), (.88, .04, .05), (.18, .04, .05), (2.33, .09, .07)):
+        for z, h, dd in ((1.08, .05, .09), (.88, .04, .05), (.18, .04, .05), (2.16, .09, .07)):
             q.box(0, 0, z, L + .04, dd, h, "sash_black")
         b.add(q, ((w["from"][0] + w["to"][0]) / 2, (w["from"][1] + w["to"][1]) / 2), math.degrees(math.atan2(u[1], u[0])))
     for r in s["rooms"] if walls else []:
@@ -233,7 +233,7 @@ def leaf_faces(d, i):
             b.box(w / 2, 0, z, w - .036, .026, .018, "wood_dark")
         for sg in (-1, 1):                          # 丸い引手
             for r, e, m2 in ((.034, .0125, "pull_dark"), (.024, .0135, "steel")):
-                P = [(w - .075 if i == 0 else .075) + r * math.cos(k * math.pi / 10) * -sg for k in range(20)]
+                P = [(.075 if i == 0 and len(d["leaves"]) == 2 else w - .075) + r * math.cos(k * math.pi / 10) * -sg for k in range(20)]
                 b.faces.append(([(x, sg * e, .90 + r * 1.15 * math.sin(k * math.pi / 10)) for k, x in enumerate(P)], f"{m2}|move"))
     elif m == "bath_door":
         sash(b, w / 2, 0, .004, w, h - .004, "sash_silver", pane="frost_in")
@@ -441,7 +441,7 @@ def encode_all(s, out):
     norm = s.get("exposure", .56) / float(np.median(a[..., :3].mean(-1)[a[..., 3] > .5]))
     m = np.median(a[..., :3][a[..., 3] > .5], axis=0)          # 木の床の照り返しで全体が黄ばむのを半分だけ戻す
     norm = norm * (m.mean() / m) ** .55
-    return {k: encode(v, norm, out, f"lm_{k}.jpg") for k, v in raw.items()}
+    return {k: {**encode(v, norm, out, f"lm_{k}.jpg"), "norm": norm.tolist()} for k, v in raw.items()}
 
 
 def assemble(path):

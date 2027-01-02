@@ -8,9 +8,9 @@ from scipy.ndimage import gaussian_filter
 
 # color は sRGB(0-1)。tex があるものは画像の平均色が使われる。tile は画像1枚の実寸(m)。
 LIB = {
-    "wallpaper": dict(color=(.93, .92, .90), rough=.92, normal="paper", tile=.5, nscale=.35),
+    "wallpaper": dict(color=(.925, .905, .875), rough=.92, normal="paper", tile=.5, nscale=.35),
     "wallpaper_warm": dict(color=(.93, .89, .82), rough=.92, normal="paper", tile=.5, nscale=.35),
-    "ceiling": dict(color=(.95, .95, .94), rough=.95, normal="paper", tile=.5, nscale=.3),
+    "ceiling": dict(color=(.935, .92, .895), rough=.95, normal="paper", tile=.5, nscale=.3),
     "floor_oak": dict(tex="oak", rough=.38, tile=1.818, normal="oak_n", nscale=.5),
     "floor_white": dict(tex="whitewood", rough=.27, tile=1.818, normal="whitewood_n", nscale=.4),
     "cushion_floor": dict(color=(.80, .72, .62), rough=.55),
@@ -37,13 +37,14 @@ LIB = {
     "door_oak": dict(tex="oak", rough=.45, tile=1.818),
     "door_black": dict(color=(.09, .08, .08), rough=.45),
     "fusuma": dict(tex="fusuma", rough=.85, tile=.5),
-    "shoji": dict(color=(.96, .94, .88), rough=.95, translucent=.55),
+    "shoji": dict(color=(.96, .94, .88), rough=.95, translucent=.28),
     "sash_black": dict(color=(.06, .06, .065), rough=.4, metal=.5),
     "sash_silver": dict(color=(.72, .73, .74), rough=.35, metal=.7),
     "glass": dict(color=(.85, .93, .93), rough=.03, opacity=.10),
     "frost": dict(color=(.93, .95, .95), rough=.5, opacity=.82, translucent=.9),
     "frost_in": dict(color=(.90, .92, .92), rough=.45, translucent=.5),
     "steel": dict(color=(.74, .74, .74), rough=.17, metal=1.0),
+    "steel_dark": dict(color=(.36, .355, .35), rough=.34, metal=.9),
     "chrome": dict(color=(.85, .85, .86), rough=.1, metal=1.0),
     "mirror": dict(color=(.92, .93, .93), rough=.03, metal=1.0),
     "gloss_white": dict(color=(.94, .94, .935), rough=.12),
@@ -103,7 +104,7 @@ def make_textures(out: Path) -> dict:
     T, n = {}, 1024
     T["oak"], h = _planks(rng, n, 18, (.72, .635, .53), .038)
     T["oak_n"] = _normal(gaussian_filter(h, .8, mode="wrap"), 1.2)
-    T["whitewood"], h = _planks(rng, n, 12, (.905, .88, .835), .013, .78)
+    T["whitewood"], h = _planks(rng, n, 12, (.895, .865, .81), .008, .70)
     T["whitewood_n"] = _normal(gaussian_filter(h, .8, mode="wrap"), .9)
     T["walnut"], _ = _planks(rng, n, 6, (.40, .27, .18), .09, .8)
     m = 512
@@ -134,11 +135,11 @@ def make_textures(out: Path) -> dict:
     rows, cols = 10, 5
     for r in range(rows):
         for c in range(cols):
-            col = np.array([(.36, .26, .25), (.42, .28, .25), (.52, .31, .24), (.33, .26, .26)][rng.integers(4)]) * rng.normal(1, .05)
+            col = np.array([(.27, .20, .20), (.31, .215, .205), (.42, .25, .20), (.24, .195, .20)][rng.integers(4)]) * rng.normal(1, .05)
             ys, xs = slice(r * m // rows, (r + 1) * m // rows), (np.arange(m // cols) + c * m // cols + (r % 2) * m // (2 * cols)) % m
             b[ys, xs] = col
-            b[r * m // rows:r * m // rows + 4] = (.46, .44, .43)
-            b[ys, xs[0]:xs[0] + 4] = (.46, .44, .43)
+            b[r * m // rows:r * m // rows + 4] = (.33, .31, .30)
+            b[ys, xs[0]:xs[0] + 4] = (.33, .31, .30)
     T["brick"] = np.clip(b * (1 + _noise(rng, m, 2, 2)[..., None] * .04), 0, 1)
     mean = {}
     for k, a in T.items():

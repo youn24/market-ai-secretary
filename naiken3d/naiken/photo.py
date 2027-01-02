@@ -69,7 +69,7 @@ def shade(m, out):
         tr.inputs[0].default_value = (*lin(p["color"]), 1)
         mix.inputs[0].default_value = p["translucent"]
         if "opacity" in p:
-            L(dim(lin(p["color"]), .42), tr.inputs[0])
+            L(dim(lin(p["color"]), .30), tr.inputs[0])
         L(surf, mix.inputs[1]); L(tr.outputs[0], mix.inputs[2])
         surf = mix.outputs[0]
     elif "opacity" in p:                                  # 透明ガラス: 屈折を省き、映り込みだけ残す
@@ -196,14 +196,17 @@ def render(w, h, samples):
     return a.reshape(h, w, 4)[::-1, :, :3].copy()
 
 
-def develop(a, key=None, balance=.45, level=.72):
+WARM = np.array([1.014, 1.0, .965], np.float32)            # 掲載写真の暖かい白に合わせる
+
+
+def develop(a, key=None, balance=.45, level=.60):
     """現像: 露出と白を部屋に合わせ、窓の白飛びをなだらかにする。key=(露出, 白) を渡すと同じ条件で現像する。"""
     Y = a @ np.array([.2126, .7152, .0722], np.float32)
     if key is None:
         lo, hi = np.percentile(Y, [25, 75])
         mid = a[(Y > lo) & (Y < hi)]
         m = np.median(mid, axis=0)
-        key = (level / float(np.median(Y)), (m.mean() / m) ** balance)
+        key = (level / float(np.median(Y)), (m.mean() / m) ** balance * WARM)
     x = a * key[0] * key[1]
     x = x * (1 + x / 9) / (1 + x * .42)                    # 肩をつけて白飛びを抑える
     x = np.clip(x, 0, 1)
@@ -252,7 +255,7 @@ def develop_all(path):
     d = ROOT / "build" / s["id"] / "pano"
     raw = [np.load(d / f"raw_{i}.npy").astype(np.float32) for i in range(len(s["panos"]))]
     kind = {r["id"]: r["kind"] for r in s["rooms"]}
-    keys = [develop(a[::4, ::4], level=.34 if kind[p["room"]] == "outdoor" else .72)[1] for p, a in zip(s["panos"], raw)]
+    keys = [develop(a[::4, ::4], level=.27 if kind[p["room"]] == "outdoor" else .60)[1] for p, a in zip(s["panos"], raw)]
     by = {}
     for p, k in zip(s["panos"], keys):
         by.setdefault(p["room"], []).append(k)
@@ -262,9 +265,12 @@ def develop_all(path):
         k = (float(np.exp(np.mean([np.log(q[0]) for q in ks]))), np.mean([q[1] for q in ks], 0))      # 同じ部屋は同じ現像
         save(develop(a, k)[0], d / f"p{i}.jpg")
         out.append({"file": f"pano/p{i}.jpg", "at": p["at"], "y": next(r["floor_z"] for r in s["rooms"] if r["id"] == p["room"]) + 1.45, "room": p["room"]})
-    save(develop(np.load(d / "raw_sky.npy").astype(np.float32), (.34 / .72 * by[s["panos"][0]["room"]][0][0], np.ones(3)))[0], d / "sky.jpg")
+    save(develop(np.load(d / "raw_sky.npy").astype(np.float32), (.27 / .60 * by[s["panos"][0]["room"]][0][0], np.ones(3)))[0], d / "sky.jpg")
     m = json.loads((d.parent / "manifest.json").read_text())
-    m["photo"] = {"panos": out, "sky": "pano/sky.jpg"}
+    # 撮影点から見えない隙間は焼き付けた光で描く。写真と同じ現像をかけて色をそろえる
+    n = np.array(m["lightmaps"]["static"]["norm"])
+    keys = {r: (float(np.exp(np.mean([np.log(q[0]) for q in k]))) * np.mean([q[1] for q in k], 0) / n).tolist() for r, k in by.items()}
+    m["photo"] = {"panos": out, "sky": "pano/sky.jpg", "keys": keys}
     (d.parent / "manifest.json").write_text(json.dumps(m, ensure_ascii=False, indent=1))
 
 
@@ -276,7 +282,7 @@ def still(path, ids, w, h, samples, dst):
         t = time.time()
         cam.location = (q["at"][0], -q["at"][1], 1.45)
         d = Vector((q["look"][0] - q["at"][0], -(q["look"][1] - q["at"][1]), 0)).normalized()
-        d.z = -.1
+        d.z = -math.tan(math.radians(q.get("tilt", 6)))
         cam.rotation_euler = d.to_track_quat("-Z", "Y").to_euler()
         cam.data.angle = 2 * math.atan(math.tan(math.radians(q["fov"]) / 2) * w / h)
         x, k = develop(render(w, h, samples))
